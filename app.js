@@ -1,4 +1,4 @@
-window.KORD_BUILD = '20261130-164638';
+window.KORD_BUILD = '20261130-165657';
 (function () {
   'use strict';
   var APPNAME = 'Delicious Deals';   /* working name shown on the welcome and school screens; change it here */
@@ -1006,7 +1006,7 @@ window.KORD_BUILD = '20261130-164638';
     if (price != null) h += '<div class="orderbox"><span class="demo">Demo order</span><div class="qtyrow"><span class="lab">How many</span><span class="qty"><button data-qty="-1" aria-label="One less">−</button><b>' + q + '</b><button data-qty="1" aria-label="One more">+</button></span></div>' +
       '<input class="search" id="ordNote" type="text" maxlength="80" placeholder="Anything else? (sauce on the side, well done)" aria-label="Order note" value="' + esc(S.note || '') + '">' +
       (c.text ? '<p class="note" id="custLine">' + esc(c.text) + (c.extra ? ' · extras ' + usd(c.extra) : '') + '</p>' : '') +
-      '<button class="btn hot bigbtn" id="addCart" data-id="' + esc(id) + '" data-name="' + esc(m.n) + '" data-price="' + c.unit + '" data-opt="' + esc(c.text) + '"' + (c.need || notToday ? ' disabled' : '') + '>' + (notToday ? 'Come back ' + esc(DAYNAME[dl.days[0]]) + ' for this deal' : c.need ? 'Pick your ' + esc(c.need.toLowerCase()) + ' first' : 'Add to order · ' + usd(c.unit * q)) + '</button>' +
+      '<button class="btn hot bigbtn" id="addCart" data-id="' + esc(id) + '" data-name="' + esc(m.n) + '" data-price="' + c.unit + '" data-opt="' + esc(c.text) + '"' + (c.need || notToday || !MENUS ? ' disabled' : '') + '>' + (!MENUS ? 'Loading choices…' : notToday ? 'Come back ' + esc(DAYNAME[dl.days[0]]) + ' for this deal' : c.need ? 'Pick your ' + esc(c.need.toLowerCase()) + ' first' : 'Add to order · ' + usd(c.unit * q)) + '</button>' +
       '</div>';
     else h += '<p class="note">No set price on the menu for this one, so order it at the restaurant.</p>';
     if (notToday) h += '<button class="btn ghost bigbtn" id="backItem2">See what you can order today</button>';

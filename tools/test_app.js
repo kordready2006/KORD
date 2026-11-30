@@ -35,6 +35,7 @@ async function rate(p, n) {
 }
 // some dishes make you choose (wing sauce, bread...) before they can be ordered: pick the first of each
 async function pickAll(p) {
+  await p.waitForFunction(() => { const b = document.querySelector('#addCart'); return !b || !/Loading/.test(b.textContent); });
   for (let i = 0; i < 6; i++) {
     const g = p.locator('.igroup:has([data-choice]):not(:has([data-choice][aria-pressed="true"]))').first();
     if (!(await g.count())) break;
