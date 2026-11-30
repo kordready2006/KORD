@@ -69,3 +69,9 @@ and writes to `admin_log`.
 Run `server/stage3.sql` after `stage2.sql`. It adds posts (with optional photo), community-rules acceptance, post reports (three
 hide a post), follows, blocks (which also remove follows both ways and hide posts in both directions), follow notifications, the
 leaderboard, public member pages, and extends account deletion and the admin moderation queue to cover posts.
+
+## Stage 4: restaurant cover photos
+
+Run `server/stage4.sql` after `stage3.sql`. An admin can then open any restaurant in the app and set its cover photo from their
+phone; the picture shows on that restaurant's card, its page and its deal cards for everyone. Only use photos you took or have
+written permission to use.

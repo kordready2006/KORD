@@ -15,6 +15,7 @@ const photos = [];
 const flags = [['comments', 'Comments on dishes'], ['photos', 'Student photos'], ['standings', 'Standings and leaderboards'], ['perks', 'Perks and deal redemptions'], ['community', 'Community feed'], ['friends', 'Friends and following']].map(([key, label]) => ({ key, label, enabled: true }));
 const flagOn = (k) => (flags.find((f) => f.key === k) || { enabled: true }).enabled;
 const perks = [], unlocks = [], merch = [], log = [], views = new Set();
+const covers = new Map();
 const posts = [], follows = new Set(), blocks = new Set(), notes = [];
 const rated = (uid, town) => [...ratings.values()].filter((r) => r.uid === uid && (!town || r.town === town));
 const board = (town) => [...users.values()].map((u) => ({ user_id: u.id, username: u.username, rated: rated(u.id, town).length })).filter((x) => x.rated).sort((x, y) => y.rated - x.rated).map((x, i) => ({ pos: i + 1, ...x }));
@@ -103,6 +104,7 @@ http.createServer(async (req, res) => {
   if (req.method === 'GET' && url.pathname === '/rest/v1/feature_flags') return send(res, 200, flags);
   if (req.method === 'GET' && url.pathname === '/rest/v1/perks') return send(res, 200, perks.filter((k) => k.active && (!k.ends_at || new Date(k.ends_at) > new Date())));
   if (req.method === 'GET' && url.pathname === '/rest/v1/merch') return send(res, 200, merch);
+  if (req.method === 'GET' && url.pathname === '/rest/v1/place_photos') return send(res, 200, [...covers].map(([place_id, path]) => ({ place_id, path })));
   if (req.method === 'GET' && url.pathname === '/rest/v1/place_standings') {
     const agg = new Map();
     for (const r of ratings.values()) { if (r.town !== eq('town')) continue; const a = agg.get(r.place_id) || { place_id: r.place_id, votes: 0, idx: 0 }; a.votes += 1; a.idx += r.stars; agg.set(r.place_id, a); }
@@ -193,6 +195,8 @@ http.createServer(async (req, res) => {
       if (!me.is_admin) return send(res, 400, { message: 'not admin' });
       log.unshift({ action: fn.replace('admin_', ''), detail: b, at: new Date().toISOString(), by_name: me.username });
       if (fn === 'admin_stats') { log.shift(); return send(res, 200, { users: users.size, active_7d: new Set(votes.map((v) => v.uid)).size, ratings: ratings.size, ratings_7d: votes.length, comments: comments.length, photos: photos.length, views_30d: views.size, order_clicks_30d: clicks.length, perk_unlocks: unlocks.length, perk_redemptions: unlocks.filter((u) => u.redeemed_at).length, open_reports: comments.filter((c) => (c.reports || []).length).length + photos.filter((c) => (c.reports || []).length).length, vote_cap: cap, top_dishes: [], top_viewed: [] }); }
+      if (fn === 'admin_set_place_photo') { if (!files.has(b.p_path) || !b.p_path.startsWith(me.id + '/')) return send(res, 400, { message: 'bad input' }); covers.set(b.p_place, b.p_path); return send(res, 204); }
+      if (fn === 'admin_clear_place_photo') { covers.delete(b.p_place); return send(res, 204); }
       if (fn === 'admin_set_flag') { const f = flags.find((x) => x.key === b.p_key); if (f) f.enabled = !!b.p_enabled; return send(res, 204); }
       if (fn === 'admin_set_vote_cap') { cap = +b.p_cap; return send(res, 204); }
       if (fn === 'admin_perks') { log.shift(); return send(res, 200, perks); }

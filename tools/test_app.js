@@ -329,6 +329,19 @@ async function openFirstDeal(p) {
     check(await b.locator('#adminBtn').count() === 0, 'a non-admin sees the admin button');
     check(await b.evaluate(async () => { const au = JSON.parse(localStorage.getItem('kord.auth')); const r = await fetch('http://localhost:8799/rest/v1/rpc/admin_set_flag', { method: 'POST', headers: { apikey: 'dev', Authorization: 'Bearer ' + au.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_key: 'comments', p_enabled: false }) }); return !r.ok; }), 'a non-admin could flip a switch by calling the server directly');
     await a.click('[data-tab="you"]'); await a.waitForTimeout(700);
+    // the admin sets a restaurant's cover photo from its page; everyone then sees it, and a non-admin cannot
+    await a.click('[data-tab="places"]'); await a.waitForTimeout(900); await a.click('.pcard >> nth=0'); await a.waitForSelector('#coverLabel');
+    const coverPlace = await a.locator('#coverFile').getAttribute('data-id');
+    await a.setInputFiles('#coverFile', require('path').join(__dirname, '..', 'stock', 'burger-1.jpg'));
+    await a.waitForSelector('.banner img[src*="dish-photos"]', { timeout: 10000 }).catch(() => {});
+    check(await a.locator('.banner img[src*="dish-photos"]').count() === 1, 'admin cover photo did not show on the restaurant page');
+    await a.click('.x');
+    await b.click('[data-tab="places"]'); await b.waitForTimeout(1500);
+    check(await b.locator('.pcard[data-spot="' + coverPlace + '"] img[src*="dish-photos"]').count() === 1, 'other people do not see the restaurant photo the admin set');
+    await b.locator('.pcard[data-spot="' + coverPlace + '"]').click(); await b.waitForSelector('#menuBox');
+    check(await b.locator('#coverLabel').count() === 0, 'a non-admin sees the set-photo button');
+    check(!(await call(b, 'admin_set_place_photo', { p_place: coverPlace, p_path: 'x/y.jpg' })), 'a non-admin could set a restaurant photo by calling the server directly');
+    await b.click('.x'); await a.click('[data-tab="you"]'); await a.waitForTimeout(600);
     await a.click('#adminBtn'); await a.waitForSelector('#admBody .stats');
     check((await a.locator('#admBody .stat >> nth=0').innerText()).startsWith('2'), 'admin overview does not count 2 accounts');
     await a.click('[data-adm="perks"]'); await a.waitForSelector('#pkTitle');

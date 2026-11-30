@@ -781,13 +781,16 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
     var best = null; Object.keys(PHOTOS[id] || {}).forEach(function (k) { var r = dishCover(id, k); if (r && (!best || (r.featured ? 1 : 0) > (best.featured ? 1 : 0) || likes(r) > likes(best))) best = r; });
     return best ? photoUrl(best.path) : '';
   }
+  var COVERS = {}, HASCOVERS = false;   /* a cover photo an admin set for a restaurant: placeId -> file path */
+  function coverUrl(id) { return COVERS[id] ? photoUrl(COVERS[id]) : ''; }
   var FLAGS = {}, STAND = {}, PERKS = [], MYPERKS = {}, MERCH = [], HAS2 = false;
   function flag(k) { return FLAGS[k] !== false; }
   function quiet(pr) { return pr.catch(function () { return null; }); }
   function loadExtras(then) {
     var t = DATA && town(); if (!SERVER) return;
     Promise.all([quiet(api('feature_flags?select=key,label,enabled&order=key.asc')), t ? quiet(api('place_standings?select=place_id,votes,avg,idx&order=idx.desc&town=eq.' + encodeURIComponent(t.id))) : null,
-      quiet(api('perks?select=*&order=votes_required.asc')), quiet(api('merch?select=*&order=sort.asc,id.desc')), AUTH ? quiet(api('rpc/my_perks', {})) : null]).then(function (r) {
+      quiet(api('perks?select=*&order=votes_required.asc')), quiet(api('merch?select=*&order=sort.asc,id.desc')), AUTH ? quiet(api('rpc/my_perks', {})) : null, quiet(api('place_photos?select=place_id,path'))]).then(function (r) {
+      if (r[5]) { HASCOVERS = true; COVERS = {}; r[5].forEach(function (x) { COVERS[x.place_id] = x.path; }); }
       if (r[0]) { HAS2 = true; FLAGS = {}; r[0].forEach(function (f) { FLAGS[f.key] = f.enabled; }); FLAGS._list = r[0]; }
       if (r[1] && t) STAND[t.id] = r[1];
       PERKS = r[2] || []; MERCH = r[3] || []; MYPERKS = {}; (r[4] || []).forEach(function (x) { MYPERKS[x.perk_id] = x; });
@@ -982,6 +985,7 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
     if (mine) { ph = photoUrl(mine.path); kind = 'Student photo'; }
     else if (d && d.photo) ph = d.photo;
     else if (!(d && d.nophoto) && sp.photo) ph = sp.photo;
+    else if (coverUrl(sp.id)) ph = coverUrl(sp.id);          /* the restaurant's own picture, set by an admin, beats an example */
     else if (!d && placePhoto(sp.id)) { ph = placePhoto(sp.id); kind = 'Student photo'; }
     else if (d && sp.local && (ph = stock(d.title, sp.category, sp.id + d.title))) kind = 'Example photo';
     else ph = street(sp);
@@ -1645,11 +1649,12 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
   function spotSheet(id, deal) {
     var sp = SPOTS[id]; if (!sp) return;
     var web = safeUrl(sp.website);
-    var bph = sp.photo || placePhoto(sp.id) || street(sp), btag = !sp.photo && placePhoto(sp.id) ? '<span class="ptag">Student photo</span>' : '';
+    var bph = sp.photo || coverUrl(sp.id) || placePhoto(sp.id) || street(sp), btag = !sp.photo && !coverUrl(sp.id) && placePhoto(sp.id) ? '<span class="ptag">Student photo</span>' : '';
     var banner = bph ? '<div class="banner"><img alt="" src="' + esc(bph) + '">' + btag + '</div>' : '';
     var h = '<div class="spothead">' + (sp.logo ? logo(sp, 'big') : '') + '<div><span class="kick rust">' + esc(sp.category) + (sp.price ? ' · ' + esc(sp.price) : '') + '</span><h2>' + esc(sp.name) + '</h2>' + tagsHtml(sp) + '</div></div>';
     if (sp.address) h += '<p class="sub" style="margin-top:-6px">' + esc(sp.address) + (travel(sp) ? ' · about ' + travel(sp) + ' from campus' : '') + '</p>';
     h += banner;
+    if (ME && ME.is_admin && HASCOVERS) h += '<div class="btnrow admrow"><label class="btn ghost sm" for="coverFile" id="coverLabel">' + (COVERS[id] ? 'Admin: change photo' : 'Admin: add a photo of this restaurant') + '</label><input id="coverFile" type="file" accept="image/*" hidden data-id="' + esc(id) + '">' + (COVERS[id] ? '<button class="lnk" data-coverclear="' + esc(id) + '" style="color:var(--muted)">Remove photo</button>' : '') + '</div>';
     if (sp.blurb) h += '<p style="margin:0">' + esc(sp.blurb) + '</p>';
     var order = safeUrl(sp.order), look = 'https://www.google.com/search?q=' + encodeURIComponent(sp.name + ' ' + (sp.address || town().name + ' Ohio'));
     h += '<div class="btnrow">' +
@@ -1707,6 +1712,7 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
         infoSheet('Redeemed', pk2 ? pk2.title : 'Perk', '<div class="done"><span class="tick">✓</span><p class="sub">Show this screen to staff.</p><h2>' + esc(new Date(when || Date.now()).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit' })) + '</h2><p class="note">' + esc((ME && ME.username) || '') + '</p></div>');
       }).catch(function (e) { toast(/already/.test(e.message) ? 'This perk was already redeemed.' : /switched off/.test(e.message) ? 'Redeeming is switched off right now.' : 'Could not redeem. Try again.'); t.disabled = false; });
       return; }
+    if (t.dataset.coverclear) { var cc = t.dataset.coverclear; return api('rpc/admin_clear_place_photo', { p_place: cc }).then(function () { delete COVERS[cc]; toast('Photo removed'); render(); if (S.open === cc) spotSheet(cc); }).catch(function () { toast('Could not remove it.'); }); }
     if (t.id === 'adminBtn') return adminSheet('overview');
     if (t.dataset.adm) return adminSheet(t.dataset.adm);
     if (t.dataset.flag) return admDo(api('rpc/admin_set_flag', { p_key: t.dataset.flag, p_enabled: t.dataset.on === '1' }), 'Saved');
@@ -1821,6 +1827,12 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (t.id === 'nameIn') render();
+    if (t.id === 'coverFile' && t.files && t.files[0] && SERVER && AUTH) {
+      var cid = t.dataset.id, cl = document.getElementById('coverLabel'); if (cl) cl.textContent = 'Uploading…';
+      shrinkUpload(t.files[0]).then(function (path) { return api('rpc/admin_set_place_photo', { p_place: cid, p_path: path }).then(function () { COVERS[cid] = path; }); })
+        .then(function () { toast('Photo set for ' + SPOTS[cid].name); render(); if (S.open === cid) spotSheet(cid); })
+        .catch(function (e) { toast(/not admin/.test(e.message) ? 'This account is not an admin.' : 'Could not set that photo. Try again.'); if (cl) cl.textContent = 'Admin: add a photo of this restaurant'; });
+    }
     if (t.id === 'postFile' && t.files && t.files[0]) { POSTFILE = t.files[0]; var pl = document.getElementById('postFileLabel'); if (pl) pl.textContent = 'Photo added ✓'; }
     if (t.id === 'phFile' && t.files && t.files[0] && SERVER && AUTH) {
       var pid = t.dataset.id, dish = t.dataset.dish, lab = document.getElementById('phLabel'), rd = new FileReader();
