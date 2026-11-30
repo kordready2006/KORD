@@ -29,6 +29,7 @@ async function join(p, name) {
   await p.waitForSelector('#menuBox .dish.open');
 }
 // rating lives behind a link at the bottom of a dish's page: open it if needed, then tap a score
+const nav = [];
 async function rate(p, n) {
   if (!(await p.$('.dishbody'))) await p.click('#rateToggle');
   await p.click('.dishbody [data-rate="' + n + '"]');
@@ -42,9 +43,17 @@ async function pickAll(p) {
     await g.locator('[data-choice]').first().click();
   }
 }
+// tapping a deal opens the restaurant with that deal on top; one more tap opens the deal's own page
+async function openHero(p) {
+  await p.click('.dcard.hero'); await p.waitForSelector('.featured [data-dish]');
+  await p.click('.featured [data-dish]'); await p.waitForSelector('.itemview');
+}
 async function openFirstDeal(p) {
   await p.click('[data-town="athens"]');
   await p.click('.dcard.hero');
+  await p.waitForSelector('.featured [data-dish]');
+  nav.push(await p.evaluate(() => ({ featured: !!document.querySelector('.featured'), menuBelow: !!document.querySelector('.featured ~ #menuBox, .featured ~ div #menuBox, #menuBox'), aboutLast: !!document.querySelector('#menuBox ~ .sechead') })));
+  await p.click('.featured [data-dish]');
   await p.waitForSelector('#menuBox .dish.open');
 }
 
@@ -84,6 +93,7 @@ async function openFirstDeal(p) {
   check(await p.locator('[data-sec="Top rated"]').count() === 1, 'no Top rated chip after rating');
   check(await p.evaluate(() => { const w = document.querySelector('.week'); return w ? w.offsetHeight > 40 : true; }), 'weekly deals box is collapsed');
   check(await p.evaluate(() => getComputedStyle(document.querySelector('#menuBox .cattile, #menuBox .chip')).borderRadius !== '0px'), 'category buttons are unstyled');
+  await p.click('.addmore summary');
   await p.fill('#addItem', 'Buffalo chicken dip');
   await p.click('#addItemBtn');
   await p.fill('#menuSearch', 'buffalo');
@@ -144,7 +154,7 @@ async function openFirstDeal(p) {
   // a deal from another day is shown but cannot be ordered today, and is not in the orderable menu
   await p.click('.x'); await p.click('[data-tab="deals"]'); await p.click('[data-day="Tue"]');
   const tue = await p.evaluate(async () => { const d = await (await fetch('data/kord.json')).json(); for (const sp of d.towns.find((t) => t.id === 'oxford').spots) for (const x of sp.deals) if (x.days.includes('Tue') && !x.days.includes('Wed')) return [sp.id, x.title]; return null; });
-  await p.evaluate(([id, title]) => [...document.querySelectorAll('.dcard')].find((c) => c.dataset.spot === id && c.dataset.deal === title).click(), tue); await p.waitForSelector('.itemview');
+  await p.evaluate(([id, title]) => [...document.querySelectorAll('.dcard')].find((c) => c.dataset.spot === id && c.dataset.deal === title).click(), tue); await p.waitForSelector('.featured [data-dish]'); await p.click('.featured [data-dish]'); await p.waitForSelector('.itemview');
   check(await p.locator('#addCart:not([disabled])').count() === 0 && await p.locator('.runs', { hasText: 'Tuesday' }).count() === 1, 'a Tuesday deal can be ordered on a Wednesday');
   await p.click('#backItem2'); await p.waitForSelector('#menuBox');
   check(await p.locator('#menuBox .msec', { hasText: "Today's deals" }).count() <= 1 && await p.locator('#menuBox .msec', { hasText: "Tuesday" }).count() === 0, 'another day\'s deals are listed in the menu');
@@ -154,7 +164,7 @@ async function openFirstDeal(p) {
   p = await phone(browser, base);
   await p.click('[data-town="athens"]');
   await p.click('.dcard:has(.price:has-text("$")) >> nth=0');
-  await p.waitForSelector('.orderbox');
+  await p.click('.featured [data-dish]'); await p.waitForSelector('.orderbox');
   await pickAll(p);
   await p.click('[data-qty="1"]');
   await p.fill('#ordNote', 'extra ranch');
@@ -201,7 +211,7 @@ async function openFirstDeal(p) {
   await p.screenshot({ path: `${out}/r-rewards.png`, fullPage: true });
   await p.click('[data-tab="deals"]');
   await p.click('.dcard:has(.price:has-text("$")) >> nth=0');
-  await p.waitForSelector('.orderbox');
+  await p.click('.featured [data-dish]'); await p.waitForSelector('.orderbox');
   await pickAll(p);
   const u2 = parseFloat(await p.getAttribute('#addCart', 'data-price'));
   await pickAll(p);
@@ -262,8 +272,7 @@ async function openFirstDeal(p) {
     await a.waitForSelector('.pbig img', { timeout: 8000 }).catch(() => {});
     check(await a.locator('.pbig img').count() === 1, 'photo did not upload on phone A');
     await b.click('.x');
-    await b.click('.dcard.hero');
-    await b.waitForSelector('#menuBox .dish');
+    await openHero(b);
     await b.waitForSelector('#menuBox img[src*="dish-photos"]', { timeout: 8000 }).catch(() => {});
     check(await b.locator('#menuBox img[src*="dish-photos"]').count() >= 1, 'phone B does not see phone A photo');
     check(await b.evaluate(async () => { const i = document.querySelector('#menuBox img[src*="dish-photos"]'); if (!i) return false; const r = await fetch(i.src); return r.ok && (await r.blob()).size > 5000; }), 'shared photo file is not served');
@@ -273,7 +282,7 @@ async function openFirstDeal(p) {
     check(await b.locator('.pcard img[src*="dish-photos"]').count() === 0, 'an unapproved photo became the cover');
     await b.click('[data-tab="deals"]');
     const like = async (p) => {
-      await p.click('.dcard.hero'); await p.waitForSelector('.itemview');
+      await openHero(p);
       if (!(await p.$('.dishbody'))) await p.click('#rateToggle');
       await p.waitForSelector('#menuBox .dish.open [data-like]');
       await p.click('#menuBox [data-like]');
@@ -355,9 +364,9 @@ async function openFirstDeal(p) {
     await a.click('.x');
     await b.click('[data-tab="deals"]'); await b.waitForTimeout(1500);
     check(await b.locator('.perk', { hasText: 'Free cookie' }).count() === 1, 'the new perk does not show on the Deals tab');
-    await b.click('.dcard.hero'); await b.waitForSelector('.itemview'); await b.click('#rateToggle'); await b.waitForSelector('.tens');
+    await openHero(b); await b.click('#rateToggle'); await b.waitForSelector('.tens');
     check(await b.locator('#cmtIn').count() === 0, 'comment box still shows after comments were switched off');
-    await b.click('#backItem'); await b.waitForSelector('#menuBox .dishhead');
+    await b.click('#backItem'); await b.waitForSelector('#menuBox .dishhead, #menuBox .cattile');
     check(await b.locator('.saying').count() === 0, 'comments still show on the restaurant page after being switched off');
     await b.click('.x');
     await b.click('[data-unlock]'); await b.waitForSelector('[data-redeem]');
@@ -375,12 +384,12 @@ async function openFirstDeal(p) {
     check((await a.locator('.stat >> nth=0').innerText()).startsWith('1'), 'Last 12 hours is not 1 after one rating');
     check((await a.locator('.stat >> nth=1').innerText()).startsWith('2'), 'Remaining is not 2 of 3');
     await a.screenshot({ path: `${out}/c-account.png` });
-    await a.click('[data-tab="deals"]'); await a.click('.dcard.hero'); await a.waitForSelector('.itemview'); await a.click('#backItem'); await a.waitForSelector('#menuBox .dishhead');
+    await a.click('[data-tab="deals"]'); await openHero(a); await a.click('#backItem'); await a.waitForSelector('#menuBox .dishhead, #menuBox .cattile');
     await a.waitForTimeout(1500); await a.click('#menuBox .chip:has-text("All")').catch(() => {}); await a.waitForTimeout(600);
     if (await a.$('.cattile:not([data-sec="Top rated"])')) await a.click('.cattile:not([data-sec="Top rated"]) >> nth=0');
     const names = (await a.evaluate(() => [...document.querySelectorAll('#menuBox .dishhead')].map((d) => d.dataset.dish))).filter((n) => n !== dish).slice(0, 3);
     const rateByName = async (name, v) => { await a.locator('#menuBox .dishhead').filter({ has: a.locator('xpath=self::*[@data-dish=' + JSON.stringify(name) + ']') }).first().click(); await a.waitForSelector('.itemview'); await rate(a, v); await a.waitForTimeout(600); };
-    const backToMenu = async () => { await a.click('#backItem'); await a.waitForSelector('#menuBox [data-sec], #menuBox .dishhead'); if (await a.$('.cattile:not([data-sec="Top rated"])')) await a.click('.cattile:not([data-sec="Top rated"]) >> nth=0'); await a.waitForSelector('#menuBox .dishhead'); };
+    const backToMenu = async () => { await a.click('#backItem'); await a.waitForSelector('#menuBox [data-sec], #menuBox .dishhead'); if (await a.$('.cattile:not([data-sec="Top rated"])')) await a.click('.cattile:not([data-sec="Top rated"]) >> nth=0'); await a.waitForSelector('#menuBox .dishhead, #menuBox .cattile'); };
     await rateByName(names[0], 7); await backToMenu(); await rateByName(names[1], 8); await backToMenu();
     await rateByName(names[2], 9); await a.waitForTimeout(700);
     check(await a.locator('.toast', { hasText: 'used your ratings' }).count() === 1, 'fourth new rating in 12 hours was not refused');
@@ -422,6 +431,7 @@ async function openFirstDeal(p) {
     }
     await a.close(); await b.close();
   }
+  check(nav.length > 0 && nav.every((x) => x.featured && x.menuBelow && x.aboutLast), 'a tapped deal should open the restaurant with the deal on top, the menu under it and the details last');
   console.log('errors', JSON.stringify(errs));
   await browser.close();
 })();

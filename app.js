@@ -1,4 +1,4 @@
-window.KORD_BUILD = '20261130-173404';
+window.KORD_BUILD = '20261130-180321';
 (function () {
   'use strict';
   var APPNAME = 'Delicious Deals';   /* working name shown on the welcome and school screens; change it here */
@@ -513,8 +513,11 @@ window.KORD_BUILD = '20261130-173404';
   }
   function placeBig(sp) {
     var m = media(sp, null), n = (sp.deals || []).length, lo = spotLow(sp);
+    var meta = esc([travel(sp), sp.price, n ? n + ' deal' + (n > 1 ? 's' : '') + ' this week' : ''].filter(Boolean).join(' · '));
+    if (!m.has && !sp.logo) return '<button class="pcard compact" data-spot="' + esc(sp.id) + '" style="--c:' + color(sp.category) + '"><span class="pico" aria-hidden="true">' + (TILE[sp.category] || TILE.Other)[1] + '</span>' +
+      '<span class="pinfo"><span><span class="kick rust">' + esc(sp.category) + '</span><span class="pname">' + esc(sp.name) + '</span><span class="pmeta">' + meta + '</span></span>' + (scoreBox(sp.id) || (lo != null ? '<span class="scorebox"><b>' + money(lo) + '</b><small>from</small></span>' : '')) + '</span></button>';
     return '<button class="pcard" data-spot="' + esc(sp.id) + '" style="--c:' + color(sp.category) + '"><span class="ph' + (m.has ? '' : ' nophoto') + '">' + m.html + (lo != null ? '<span class="price">from ' + money(lo) + '</span>' : '') + '</span>' +
-      '<span class="pinfo"><span><span class="kick rust">' + esc(sp.category) + '</span><span class="pname">' + esc(sp.name) + '</span><span class="pmeta">' + esc([travel(sp), sp.price, n ? n + ' deal' + (n > 1 ? 's' : '') + ' this week' : ''].filter(Boolean).join(' · ')) + '</span></span>' + scoreBox(sp.id) + '</span></button>';
+      '<span class="pinfo"><span><span class="kick rust">' + esc(sp.category) + '</span><span class="pname">' + esc(sp.name) + '</span><span class="pmeta">' + meta + '</span></span>' + scoreBox(sp.id) + '</span></button>';
   }
   function spotRow(sp) {
     var lo = spotLow(sp), n = (sp.deals || []).length, r = spotScore(sp.id);
@@ -725,7 +728,7 @@ window.KORD_BUILD = '20261130-173404';
       return '<button class="row" data-spot="' + esc(r.sp.id) + '"><span class="rank">' + (i == null ? '·' : i + 1) + '</span>' + logo(r.sp) + '<span class="mid"><h3>' + esc(r.x.item) + '</h3><p>' + esc(r.sp.name) + '</p></span>' +
         '<span class="end"><b>' + r.x.avg.toFixed(1) + '</b>' + r.x.n + ' vote' + (r.x.n > 1 ? 's' : '') + '</span></button>';
     }
-    if (!rows.length) h += '<div class="empty"><b>No dishes rated yet</b>Be the first. Open any place, find what you ate and tap Rate.</div>';
+    if (!rows.length) h += '<div class="empty"><b>No dishes rated yet</b>Be the first. Order something, then rate it once you have eaten.</div>';
     else {
       h += ranked.length ? '<div class="list">' + ranked.map(function (r, i) { return bestRow(r, i); }).join('') + '</div>' : '<div class="empty"><b>No dish has ' + MINVOTES + ' votes yet</b>Rate what you ate to get the standings started.</div>';
       if (waiting.length) h += '<div class="sechead"><h2>Needs more votes</h2><span>' + waiting.length + '</span></div><p class="sub">A dish joins the standings once ' + MINVOTES + ' students have rated it.</p><div class="list">' + waiting.slice(0, 40).map(function (r) { return bestRow(r, null); }).join('') + '</div>';
@@ -815,7 +818,7 @@ window.KORD_BUILD = '20261130-173404';
       '<div class="btnrow"><a class="btn ghost" target="_blank" rel="noopener" href="privacy.html">Privacy policy</a><a class="btn ghost" target="_blank" rel="noopener" href="terms.html">Terms of use</a></div>';
     document.getElementById('sheetRoot').innerHTML = '<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="Sources and credits"><div class="sheethead"><button class="x" data-close aria-label="Close">×</button></div><div class="sheetbody" id="sheetBody">' + h + '</div></div></div>';
   }
-  function closeSheet() { document.getElementById('sheetRoot').innerHTML = ''; clearInterval(POLL); S.open = null; S.item = null; }
+  function closeSheet() { S.feat = null; document.getElementById('sheetRoot').innerHTML = ''; clearInterval(POLL); S.open = null; S.item = null; }
   /* ---- Points, levels and rewards. Kept on this phone. ---- */
   U.pts = U.pts || 0; U.life = U.life || 0; U.awarded = U.awarded || {}; U.ledger = U.ledger || []; U.stats = U.stats || { ratings: 0, comments: 0, orders: 0 };
   U.streak = U.streak || { last: '', n: 0 }; U.waivers = U.waivers || 0; U.credits = U.credits || 0;
@@ -950,15 +953,16 @@ window.KORD_BUILD = '20261130-173404';
       '<p class="note" style="text-align:center">You earned ' + earned + ' points for ordering. You can also rate later from the You tab.</p><button class="btn bigbtn" id="doneBtn">Done</button>';
     body.scrollTop = 0; paintCart();
   }
-  function menuItems(sp) {
+  function menuItems(sp, all) {
     var out = [], seen = {};
     function add(n, p, sec, d) { var k = String(n || '').trim().toLowerCase(); if (!k || seen[k]) return; seen[k] = 1; out.push({ n: String(n).trim(), p: p || '', s: sec, d: d || '' }); }
     (sp.deals || []).forEach(function (d) { if (d.days.indexOf(S.day) >= 0) add(d.title, d.price, 'Deals', d.details); else seen[String(d.title).trim().toLowerCase()] = 1; });
+    var hideFeat = !all && S.feat && S.feat.id === sp.id && S.step !== 'item' ? S.feat.deal : null;
     ((MENUS || {})[sp.id] || []).forEach(function (m) { add(m.n, m.p, m.s || 'Menu', m.d); });
     var extra = (U.custom[sp.id] || []).concat(Object.keys(U.items[sp.id] || {}), Object.keys(COMMUNITY[sp.id] || {}));
     cmtsFor(sp.id).forEach(function (c) { extra.push(c.dish); });
     extra.forEach(function (n) { add(n, '', 'Added by students'); });
-    return out;
+    return hideFeat ? out.filter(function (m) { return !(m.s === 'Deals' && m.n === hideFeat); }) : out;
   }
   /* A reported comment disappears for the person who reported it at once; the server hides it for everyone after 3 reports. */
   function cmtKey(c) { return c.id != null ? 'id' + c.id : (c.dish + '|' + c.body).slice(0, 80); }
@@ -989,7 +993,7 @@ window.KORD_BUILD = '20261130-173404';
   /* One dish on its own page: what is in it, the choices to make, extras, how many, add to order.
      Rating sits at the bottom behind a link, because you rate food after you have eaten it. */
   function itemView(id) {
-    var sp = SPOTS[id], body = document.getElementById('sheetBody'), m = sp && menuItems(sp).filter(function (x) { return x.n === S.item; })[0];
+    var sp = SPOTS[id], body = document.getElementById('sheetBody'), m = sp && menuItems(sp, true).filter(function (x) { return x.n === S.item; })[0];
     if (!m || !body) { S.step = ''; S.item = null; return; }
     S.step = 'item';
     var price = priceNum(m.p), parts = ingredients(m), groups = groupsFor(id, m), adds = addonsFor(id, m), c = custom(id, m), q = S.qty || 1;
@@ -1075,9 +1079,11 @@ window.KORD_BUILD = '20261130-173404';
         return '<h3 class="msec">' + esc(label(sec)) + '</h3><div class="dishes">' + items.filter(function (m) { return m.s === sec; }).map(function (m) { return dishRow(id, m); }).join('') + '</div>';
       }).join('');
       else h += (S.sec !== 'All' && !q ? '<h3 class="msec">' + esc(label(S.sec)) + '</h3>' : '') + (list.length ? '<div class="dishes">' + list.slice(0, 80).map(function (m) { return dishRow(id, m); }).join('') + '</div>' :
-        '<p class="note">' + (q ? 'No dish matches. Add it below.' : 'We do not have this menu yet. Add what you ordered below.') + '</p>');
+        '<p class="note">' + (q ? 'No dish matches that search.' : 'Nothing to show here yet.') + '</p>');
     }
-    h += '<div class="addrow"><input class="search" id="addItem" type="text" maxlength="60" placeholder="Not listed? Type what you got" aria-label="Add a dish"><button class="btn ghost" id="addItemBtn" data-id="' + esc(id) + '">Add</button></div>';
+    var full = MENUS && MENUS[id];
+    if (MENUS && !full) h += '<p class="note">We do not have ' + esc(sp.name) + '\'s full menu yet, only its deals. Tap Website below to see everything they serve.</p>';
+    h += '<details class="addmore"><summary>Ate something that is not listed?</summary><p class="note">Add it here so you and other students can rate it.</p><div class="addrow"><input class="search" id="addItem" type="text" maxlength="60" placeholder="Name of the dish" aria-label="Add a dish"><button class="btn ghost" id="addItemBtn" data-id="' + esc(id) + '">Add</button></div></details>';
     box.innerHTML = h;
     var again = document.getElementById('cmtIn'); if (again && draft) again.value = draft;
   }
@@ -1090,6 +1096,15 @@ window.KORD_BUILD = '20261130-173404';
     if (sp.address) h += '<p class="sub" style="margin-top:-6px">' + esc(sp.address) + (travel(sp) ? ' · about ' + travel(sp) + ' from campus' : '') + '</p>';
     h += banner;
     if (ME && ME.is_admin && HASCOVERS) h += '<div class="btnrow admrow"><label class="btn ghost sm" for="coverFile" id="coverLabel">' + (COVERS[id] ? 'Admin: change photo' : 'Admin: add a photo of this restaurant') + '</label><input id="coverFile" type="file" accept="image/*" hidden data-id="' + esc(id) + '">' + (COVERS[id] ? '<button class="lnk" data-coverclear="' + esc(id) + '" style="color:var(--muted)">Remove photo</button>' : '') + '</div>';
+    /* Order of the page: the deal you tapped, then the whole menu, then the restaurant's details. Food first. */
+    if (deal) S.feat = { id: id, deal: deal };
+    var fd = S.feat && S.feat.id === id ? (sp.deals || []).filter(function (x) { return x.title === S.feat.deal; })[0] : null;
+    if (fd) { var fp = priceNum(fd.price || fd.title), fnow = fd.days.indexOf(TODAY) >= 0;
+      h += '<div class="featured"><span class="kick rust">' + (fnow ? 'Today\'s deal' : 'Deal · ' + fd.days.map(function (d) { return DAYNAME[d] + 's'; }).join(', ')) + '</span><h3>' + esc(fd.title) + '</h3><p>' + esc(fd.details) + '</p>' +
+        '<button class="btn hot bigbtn" data-dish="' + esc(fd.title) + '">' + (fp != null && fnow ? 'Order this deal' : 'See this deal') + '</button></div>'; }
+    var hasMenu = !MENUS || !!MENUS[id];
+    h += '<div><div class="sechead"><h2>' + (fd ? 'Add more to your order' : 'The menu') + '</h2></div><p class="sub" id="menuNote">Tap Order on anything to see what is in it and make it yours.</p></div><div id="menuBox"></div>';
+    h += '<div class="sechead"><h2>About ' + esc(sp.name) + '</h2></div>';
     if (sp.blurb) h += '<p style="margin:0">' + esc(sp.blurb) + '</p>';
     var order = safeUrl(sp.order), look = 'https://www.google.com/search?q=' + encodeURIComponent(sp.name + ' ' + (sp.address || town().name + ' Ohio'));
     h += '<div class="btnrow">' +
@@ -1097,7 +1112,7 @@ window.KORD_BUILD = '20261130-173404';
       (web && web !== order ? '<a class="btn ' + (order ? 'ghost' : 'hot') + '" target="_blank" rel="noopener" data-order="' + esc(id) + '" href="' + esc(outLink(web)) + '">Website</a>' : '') +
       (!web && !order ? '<a class="btn hot" target="_blank" rel="noopener" href="' + esc(look) + '">Look it up</a>' : '') +
       '<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sp.name + ' ' + (sp.address || town().name + ' Ohio')) + '">Directions</a></div>';
-    h += '<div class="sechead"><h2>Deals this week</h2></div>';
+    h += '<div class="sechead"><h2 style="font-size:20px">Deals this week</h2></div>';
     var withDeals = DAYS.filter(function (d) { return (sp.deals || []).some(function (x) { return x.days.indexOf(d) >= 0; }); });
     if (withDeals.length) {
       h += '<div class="week">' + withDeals.map(function (d) {
@@ -1108,10 +1123,8 @@ window.KORD_BUILD = '20261130-173404';
         }).join('') + '</div></div>';
       }).join('') + '</div>';
     } else h += '<div class="empty">No weekly deal found here yet.</div>';
-    h += '<div><div class="sechead"><h2>The menu</h2><span>Rated by students</span></div><p class="sub">Tap Order on anything to see what is in it and make it yours.</p></div><div id="menuBox"></div>';
     document.getElementById('sheetRoot').innerHTML = '<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(sp.name) + '"><div class="sheethead"><button class="x" data-close aria-label="Close">×</button></div><div class="sheetbody" id="sheetBody">' + h + '</div><div id="cartBar"></div></div></div>';
     S.mq = ''; S.sec = 'All'; S.item = null; S.rm = {}; S.add = {}; S.ch = {}; S.note = ''; S.qty = 1; S.step = ''; S.rateOpen = false; S.open = id; fillMenu(id); paintCart();
-    if (deal) openItem(id, deal);
     clearInterval(POLL);
     if (SERVER) { api('rpc/log_view', { p_town: S.town, p_place: id, p_viewer: U.device }).catch(function () {}); loadComments(id); loadScores(function () { softFill(id); }); POLL = setInterval(function () { if (S.open === id && !document.hidden) loadComments(id); }, 12000); }
     if (!MENUS) fetch('data/menus.json?v=' + (window.KORD_BUILD || '')).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (m) { MENUS = m || {}; if (S.open === id) fillMenu(id); });
@@ -1209,7 +1222,7 @@ window.KORD_BUILD = '20261130-173404';
     if (t.dataset.dish) return openItem(S.open, t.dataset.dish);
     if (t.id === 'backItem' || t.id === 'backItem2') { S.step = ''; S.item = null; if (t.id === 'backItem2') S.day = TODAY; var sid0 = S.open; if (t.id === 'backItem2') render(); spotSheet(sid0); return toMenu(); }
     if (t.id === 'rateToggle') { S.rateOpen = !S.rateOpen; itemView(S.open); if (S.rateOpen) { var rb = document.querySelector('.dishbody'); if (rb) rb.scrollIntoView({ block: 'start' }); } return; }
-    if (t.dataset.choice) { var gc = t.dataset.choice.split('|'), it0 = menuItems(SPOTS[S.open]).filter(function (x) { return x.n === S.item; })[0], g0 = it0 && groupsFor(S.open, it0)[+gc[0]]; if (g0) { S.ch = S.ch || {}; S.ch[g0.g] = g0.c[+gc[1]]; } return fillMenu(S.open); }
+    if (t.dataset.choice) { var gc = t.dataset.choice.split('|'), it0 = menuItems(SPOTS[S.open], true).filter(function (x) { return x.n === S.item; })[0], g0 = it0 && groupsFor(S.open, it0)[+gc[0]]; if (g0) { S.ch = S.ch || {}; S.ch[g0.g] = g0.c[+gc[1]]; } return fillMenu(S.open); }
     if (t.dataset.rateorder) { var ro = U.orders[+t.dataset.rateorder]; if (ro && SPOTS[ro.place]) { spotSheet(ro.place); openItem(ro.place, ro.lines[0].n, true); } return; }
     if (t.dataset.rmv) { S.rm = S.rm || {}; if (S.rm[t.dataset.rmv]) delete S.rm[t.dataset.rmv]; else S.rm[t.dataset.rmv] = 1; return fillMenu(S.open); }
     if (t.dataset.addon) { S.add = S.add || {}; if (S.add[t.dataset.addon]) delete S.add[t.dataset.addon]; else S.add[t.dataset.addon] = 1; return fillMenu(S.open); }
