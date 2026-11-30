@@ -15,7 +15,9 @@ async function phone(browser, url, scheme) {
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
   // single-phone flows never write to the real ratings server
-  await p.goto(/[?&]server=/.test(url) ? url : url + (url.includes('?') ? '&' : '?') + 'server=off');
+  // tests always run as a Wednesday so they do not depend on the day they are run
+  url += (url.includes('?') ? '&' : '?') + 'day=Wed';
+  await p.goto(/[?&]server=/.test(url) ? url : url + '&server=off');
   await p.waitForSelector('.tile, .welcome');
   return p;
 }
@@ -41,7 +43,6 @@ async function pickAll(p) {
 }
 async function openFirstDeal(p) {
   await p.click('[data-town="athens"]');
-  await p.click('[data-day="Wed"]');
   await p.click('.dcard.hero');
   await p.waitForSelector('#menuBox .dish.open');
 }
@@ -53,7 +54,6 @@ async function openFirstDeal(p) {
   let p = await phone(browser, base);
   await p.screenshot({ path: `${out}/a-pick.png` });
   await p.click('[data-town="athens"]');
-  await p.click('[data-day="Wed"]');
   check((await p.$$('.dcard .hook')).length >= 3, 'deal cards have no value line');
   check(await p.locator('.sechead h2', { hasText: 'Under $5' }).count() === 1, 'no Under $5 section');
   const order = await p.$$eval('.sechead h2', (hs) => hs.map((h) => h.innerText));
@@ -79,10 +79,10 @@ async function openFirstDeal(p) {
   check(await p.locator('.dishbody .cmt', { hasText: 'huge portion' }).count() === 0, 'reported comment is still shown');
   await p.fill('#cmtIn', 'Get these, huge portion again');
   await p.click('#cmtBtn');
-  await p.click('#backItem'); await p.waitForSelector('#menuBox .chip');
-  check(await p.locator('.chip', { hasText: 'Top rated' }).count() === 1, 'no Top rated chip after rating');
+  await p.click('#backItem'); await p.waitForSelector('#menuBox [data-sec]');
+  check(await p.locator('[data-sec="Top rated"]').count() === 1, 'no Top rated chip after rating');
   check(await p.evaluate(() => { const w = document.querySelector('.week'); return w ? w.offsetHeight > 40 : true; }), 'weekly deals box is collapsed');
-  check(await p.evaluate(() => getComputedStyle(document.querySelector('#menuBox .chip')).borderRadius !== '0px'), 'category chips are unstyled');
+  check(await p.evaluate(() => getComputedStyle(document.querySelector('#menuBox .cattile, #menuBox .chip')).borderRadius !== '0px'), 'category buttons are unstyled');
   await p.fill('#addItem', 'Buffalo chicken dip');
   await p.click('#addItemBtn');
   await p.fill('#menuSearch', 'buffalo');
@@ -120,7 +120,9 @@ async function openFirstDeal(p) {
   // 1a. Customizing a dish: the ingredient list comes from the menu description; leaving one off shows on the order
   p = await phone(browser, base);
   await p.click('[data-town="oxford"]'); await p.click('[data-tab="places"]');
-  await p.click('.pcard:has-text("Bagel & Deli")'); await p.waitForSelector('#menuBox .dish .ddesc', { timeout: 15000 });
+  await p.click('.pcard:has-text("Bagel & Deli")'); await p.waitForSelector('#menuBox .cattile', { timeout: 15000 });
+  check(await p.locator('.cattile').count() >= 3, 'a big menu does not open as category tiles');
+  await p.click('.cattile:has-text("Turkey")');
   const withDesc = p.locator('#menuBox .dish:has(.ddesc):has(.dprice)').first();
   await withDesc.locator('.dishhead').click();
   await p.waitForSelector('.itemview .opt.ing');
@@ -134,14 +136,22 @@ async function openFirstDeal(p) {
   console.log('add-ons offered on the test dish:', adds);
   await p.screenshot({ path: `${out}/g-customize.png` });
   await pickAll(p);
-  await p.click('#addCart'); await p.click('#cartBtn');
+  await p.click('#addCart');
+  check(await p.locator('.added').count() === 1 && await p.locator('.cattile').count() >= 3, 'after adding, the menu by category with a prompt to add more does not show');
+  await p.click('#cartBtn');
   check((await p.locator('#sheetBody').innerText()).toLowerCase().includes('no ' + left.toLowerCase()), 'the removed ingredient is missing from the cart');
+  // a deal from another day is shown but cannot be ordered today, and is not in the orderable menu
+  await p.click('.x'); await p.click('[data-tab="deals"]'); await p.click('[data-day="Tue"]');
+  const tue = await p.evaluate(async () => { const d = await (await fetch('data/kord.json')).json(); for (const sp of d.towns.find((t) => t.id === 'oxford').spots) for (const x of sp.deals) if (x.days.includes('Tue') && !x.days.includes('Wed')) return [sp.id, x.title]; return null; });
+  await p.evaluate(([id, title]) => [...document.querySelectorAll('.dcard')].find((c) => c.dataset.spot === id && c.dataset.deal === title).click(), tue); await p.waitForSelector('.itemview');
+  check(await p.locator('#addCart:not([disabled])').count() === 0 && await p.locator('.runs', { hasText: 'Tuesday' }).count() === 1, 'a Tuesday deal can be ordered on a Wednesday');
+  await p.click('#backItem2'); await p.waitForSelector('#menuBox');
+  check(await p.locator('#menuBox .msec', { hasText: "Today's deals" }).count() <= 1 && await p.locator('#menuBox .msec', { hasText: "Tuesday" }).count() === 0, 'another day\'s deals are listed in the menu');
   await p.context().close();
 
   // 1b. Demo order: tap a priced deal, customize, check out. Totals must add up: tax 7.25%, fee $0.50 under $10 else $1.
   p = await phone(browser, base);
   await p.click('[data-town="athens"]');
-  await p.click('[data-day="Wed"]');
   await p.click('.dcard:has(.price:has-text("$")) >> nth=0');
   await p.waitForSelector('.orderbox');
   await pickAll(p);
@@ -189,7 +199,6 @@ async function openFirstDeal(p) {
   check(pts === 50, 'redeeming 100 + 250 from 400 should leave 50, got ' + pts);
   await p.screenshot({ path: `${out}/r-rewards.png`, fullPage: true });
   await p.click('[data-tab="deals"]');
-  await p.click('[data-day="Wed"]');
   await p.click('.dcard:has(.price:has-text("$")) >> nth=0');
   await p.waitForSelector('.orderbox');
   await pickAll(p);
@@ -237,7 +246,7 @@ async function openFirstDeal(p) {
     await b.click('#backItem');
     await b.waitForSelector('.saying', { timeout: 8000 }).catch(() => {});
     check(await b.locator('.saying', { hasText: 'Phone A says' }).count() === 1, 'phone B does not see phone A comment');
-    await b.click('.chip:has-text("Top rated")');
+    await b.click('[data-sec="Top rated"]');
     check(await b.locator('.dmeta', { hasText: '5.0' }).count() >= 1, 'phone B does not see phone A rating');
     await b.click('#menuBox .dishhead >> nth=0'); await b.waitForSelector('.itemview');
     await rate(b, 3);
@@ -354,9 +363,10 @@ async function openFirstDeal(p) {
     await a.screenshot({ path: `${out}/c-account.png` });
     await a.click('[data-tab="deals"]'); await a.click('.dcard.hero'); await a.waitForSelector('.itemview'); await a.click('#backItem'); await a.waitForSelector('#menuBox .dishhead');
     await a.waitForTimeout(1500); await a.click('#menuBox .chip:has-text("All")').catch(() => {}); await a.waitForTimeout(600);
+    if (await a.$('.cattile:not([data-sec="Top rated"])')) await a.click('.cattile:not([data-sec="Top rated"]) >> nth=0');
     const names = (await a.evaluate(() => [...document.querySelectorAll('#menuBox .dishhead')].map((d) => d.dataset.dish))).filter((n) => n !== dish).slice(0, 3);
     const rateByName = async (name, v) => { await a.locator('#menuBox .dishhead').filter({ has: a.locator('xpath=self::*[@data-dish=' + JSON.stringify(name) + ']') }).first().click(); await a.waitForSelector('.itemview'); await rate(a, v); await a.waitForTimeout(600); };
-    const backToMenu = async () => { await a.click('#backItem'); await a.waitForSelector('#menuBox .dishhead'); await a.click('#menuBox .chip:has-text("All")').catch(() => {}); };
+    const backToMenu = async () => { await a.click('#backItem'); await a.waitForSelector('#menuBox [data-sec], #menuBox .dishhead'); if (await a.$('.cattile:not([data-sec="Top rated"])')) await a.click('.cattile:not([data-sec="Top rated"]) >> nth=0'); await a.waitForSelector('#menuBox .dishhead'); };
     await rateByName(names[0], 7); await backToMenu(); await rateByName(names[1], 8); await backToMenu();
     await rateByName(names[2], 9); await a.waitForTimeout(700);
     check(await a.locator('.toast', { hasText: 'used your ratings' }).count() === 1, 'fourth new rating in 12 hours was not refused');

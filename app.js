@@ -1,4 +1,4 @@
-window.KORD_BUILD = '20261130-163503';
+window.KORD_BUILD = '20261130-164638';
 (function () {
   'use strict';
   var APPNAME = 'Delicious Deals';   /* working name shown on the welcome and school screens; change it here */
@@ -9,6 +9,7 @@ window.KORD_BUILD = '20261130-163503';
     'Mediterranean': 'teal', 'Healthy & Bowls': 'mint', 'Fast Food': 'hot', 'Other': 'grape' };
   var NOLOGO = /(^|\.)(facebook|instagram|x|twitter|linktr|toasttab|google|yelp|tripadvisor|doordash|grubhub|ubereats|square|wixsite|wordpress|business|spoton|toast)\./;
   var TODAY = DAYS[(new Date().getDay() + 6) % 7];
+  var forcedDay = /[?&]day=(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(&|$)/.exec(location.search); if (forcedDay) TODAY = forcedDay[1];   /* for testing a given weekday */
   var DATA = null, SPOTS = {};
   var S = load('kord.prefs', { town: '', tab: 'deals' });
   S.day = TODAY; S.localOnly = false; S.q = ''; S.picking = false;
@@ -940,7 +941,7 @@ window.KORD_BUILD = '20261130-163503';
   function menuItems(sp) {
     var out = [], seen = {};
     function add(n, p, sec, d) { var k = String(n || '').trim().toLowerCase(); if (!k || seen[k]) return; seen[k] = 1; out.push({ n: String(n).trim(), p: p || '', s: sec, d: d || '' }); }
-    (sp.deals || []).forEach(function (d) { add(d.title, d.price, 'Deals', d.details); });
+    (sp.deals || []).forEach(function (d) { if (d.days.indexOf(S.day) >= 0) add(d.title, d.price, 'Deals', d.details); else seen[String(d.title).trim().toLowerCase()] = 1; });
     ((MENUS || {})[sp.id] || []).forEach(function (m) { add(m.n, m.p, m.s || 'Menu', m.d); });
     var extra = (U.custom[sp.id] || []).concat(Object.keys(U.items[sp.id] || {}), Object.keys(COMMUNITY[sp.id] || {}));
     cmtsFor(sp.id).forEach(function (c) { extra.push(c.dish); });
@@ -980,12 +981,15 @@ window.KORD_BUILD = '20261130-163503';
     if (!m || !body) { S.step = ''; S.item = null; return; }
     S.step = 'item';
     var price = priceNum(m.p), parts = ingredients(m), groups = groupsFor(id, m), adds = addonsFor(id, m), c = custom(id, m), q = S.qty || 1;
+    var dl = m.s === 'Deals' ? (sp.deals || []).filter(function (d) { return d.title === m.n; })[0] : null, notToday = dl && dl.days.indexOf(TODAY) < 0;
+    var runs = dl ? (dl.days.length === 7 ? 'every day' : dl.days.map(function (d) { return DAYNAME[d] + 's'; }).join(', ')) : '';
     var sc = itemScore(id, m.n), nc = cmtsFor(id, m.n).length, pics = dishPhotos(id, m.n), mine = myRate(id, m.n), keep = body.scrollTop, draft = document.getElementById('cmtIn');
     draft = draft ? draft.value : '';
     var h = '<button class="btn ghost sm" id="backItem" style="align-self:flex-start">← ' + esc(sp.name) + '</button>' +
       '<div id="menuBox" class="itemview"><div class="dish open">' +
       '<span class="kick rust">' + esc(m.s === 'Deals' ? 'Deal at ' + sp.name : sp.name) + '</span><h2 class="iname">' + esc(m.n) + '</h2>' +
-      (price != null ? '<span class="iprice">' + usd(price) + '</span>' : '') + (m.d ? '<p class="ddesc">' + esc(m.d) + '</p>' : '');
+      (price != null ? '<span class="iprice">' + usd(price) + '</span>' : '') + (m.d ? '<p class="ddesc">' + esc(m.d) + '</p>' : '') +
+      (dl ? '<p class="note runs">Runs ' + esc(runs) + '.' + (notToday ? ' Today is ' + DAYNAME[TODAY] + ', so it cannot be ordered right now.' : '') + '</p>' : '');
     if (pics.length) h += '<div class="pstrip">' + pics.slice(0, 6).map(function (r) { return '<img alt="Student photo of ' + esc(m.n) + '" loading="lazy" src="' + esc(photoUrl(r.path)) + '">'; }).join('') + '</div>';
     if (parts.length) h += '<div class="igroup"><span class="lab">What is in it' + (price != null ? ' · tap to leave something off' : '') + '</span><div class="opts">' + parts.map(function (x) {
       var off = !!(S.rm || {})[x];
@@ -1002,8 +1006,10 @@ window.KORD_BUILD = '20261130-163503';
     if (price != null) h += '<div class="orderbox"><span class="demo">Demo order</span><div class="qtyrow"><span class="lab">How many</span><span class="qty"><button data-qty="-1" aria-label="One less">−</button><b>' + q + '</b><button data-qty="1" aria-label="One more">+</button></span></div>' +
       '<input class="search" id="ordNote" type="text" maxlength="80" placeholder="Anything else? (sauce on the side, well done)" aria-label="Order note" value="' + esc(S.note || '') + '">' +
       (c.text ? '<p class="note" id="custLine">' + esc(c.text) + (c.extra ? ' · extras ' + usd(c.extra) : '') + '</p>' : '') +
-      '<button class="btn hot bigbtn" id="addCart" data-id="' + esc(id) + '" data-name="' + esc(m.n) + '" data-price="' + c.unit + '" data-opt="' + esc(c.text) + '"' + (c.need ? ' disabled' : '') + '>' + (c.need ? 'Pick your ' + esc(c.need.toLowerCase()) + ' first' : 'Add to order · ' + usd(c.unit * q)) + '</button></div>';
+      '<button class="btn hot bigbtn" id="addCart" data-id="' + esc(id) + '" data-name="' + esc(m.n) + '" data-price="' + c.unit + '" data-opt="' + esc(c.text) + '"' + (c.need || notToday ? ' disabled' : '') + '>' + (notToday ? 'Come back ' + esc(DAYNAME[dl.days[0]]) + ' for this deal' : c.need ? 'Pick your ' + esc(c.need.toLowerCase()) + ' first' : 'Add to order · ' + usd(c.unit * q)) + '</button>' +
+      '</div>';
     else h += '<p class="note">No set price on the menu for this one, so order it at the restaurant.</p>';
+    if (notToday) h += '<button class="btn ghost bigbtn" id="backItem2">See what you can order today</button>';
     var photoBox = !SERVER || !HASPHOTOS || !flag('photos') ? '' : '<div class="pbig">' + pics.slice(0, 8).map(function (r) {
         return '<figure><img alt="Student photo of ' + esc(m.n) + '" loading="lazy" src="' + esc(photoUrl(r.path)) + '"><span class="pact"><button class="rm" data-like="' + r.id + '"' + (U.liked['ph' + r.id] ? ' disabled' : '') + '>' + (U.liked['ph' + r.id] ? 'You said it looks right' : 'Looks right') + (likes(r) ? ' · ' + likes(r) : '') + '</button><button class="rm" data-report="ph' + r.id + '">Report photo</button></span></figure>';
       }).join('') + '</div><label class="btn ghost sm" for="phFile" id="phLabel">' + (pics.length ? 'Add your photo' : 'Add a photo of this') + '</label><input id="phFile" type="file" accept="image/*" hidden data-id="' + esc(id) + '" data-dish="' + esc(m.n) + '">';
@@ -1016,6 +1022,8 @@ window.KORD_BUILD = '20261130-163503';
     var again = document.getElementById('cmtIn'); if (again && draft) again.value = draft;
     paintCart();
   }
+  /* after adding something, land on the menu itself rather than back at the top of the restaurant page */
+  function toMenu() { var mb = document.getElementById('menuBox'), bd = document.getElementById('sheetBody'); if (mb && bd) bd.scrollTop = Math.max(0, mb.offsetTop - bd.offsetTop - 70); }
   function openItem(id, name, rate) { S.item = name; S.rm = {}; S.add = {}; S.ch = {}; S.note = ''; S.qty = 1; S.rateOpen = !!rate; itemView(id); var b = document.getElementById('sheetBody'); if (b) b.scrollTop = 0; }
   /* Refresh after new scores arrive, but never while someone is typing: a redraw would close the phone keyboard. */
   function softFill(id) { var el = document.activeElement; if (S.open !== id || S.step === 'checkout' || S.step === 'done' || (el && /^(cmtIn|ordNote|addItem|menuSearch)$/.test(el.id))) return; fillMenu(id); }
@@ -1034,12 +1042,25 @@ window.KORD_BUILD = '20261130-163503';
       items.filter(function (m) { return m.s === S.sec; });
     var h = '<div id="sayBox">' + sayingHtml(id) + '</div>' +
       '<input class="search" id="menuSearch" type="search" placeholder="Search the menu" value="' + esc(S.mq || '') + '" aria-label="Search the menu">';
-    if (!q && secs.length > 2) h += '<div class="chips">' + secs.map(function (c) { return '<button class="chip" data-sec="' + esc(c) + '" aria-pressed="' + (S.sec === c) + '">' + esc(c) + '</button>'; }).join('') + '</div>';
-    if (!q && S.sec === 'All') h += real.map(function (sec) {
-      return '<h3 class="msec">' + esc(sec) + '</h3><div class="dishes">' + items.filter(function (m) { return m.s === sec; }).map(function (m) { return dishRow(id, m); }).join('') + '</div>';
-    }).join('');
-    else h += list.length ? '<div class="dishes">' + list.slice(0, 80).map(function (m) { return dishRow(id, m); }).join('') + '</div>' :
-      '<p class="note">' + (q ? 'No dish matches. Add it below.' : 'We do not have this menu yet. Add what you ordered below.') + '</p>';
+    var dealName = S.day === TODAY ? 'Today\'s deals' : DAYNAME[S.day] + '\'s deals', label = function (c) { return c === 'Deals' ? dealName : c === 'All' ? 'All categories' : c; };
+    var cats = real.filter(function (c) { return c !== 'Deals'; }), tiles = !q && S.sec === 'All' && cats.length >= 3;
+    if (S.justAdded) { h = '<div class="added" role="status"><b>Added to your order.</b> Want anything else? Pick a category below.</div>' + h; S.justAdded = false; }
+    if (tiles) {
+      /* the menu by category: today's deals first, then one tile per part of the menu */
+      var deals = items.filter(function (m) { return m.s === 'Deals'; });
+      if (deals.length) h += '<h3 class="msec">' + esc(dealName) + '</h3><div class="dishes">' + deals.map(function (m) { return dishRow(id, m); }).join('') + '</div>';
+      h += '<h3 class="msec">The full menu</h3><div class="cattiles">' + (top.length ? '<button class="cattile" data-sec="Top rated"><b>Top rated</b><span>' + top.length + ' dish' + (top.length > 1 ? 'es' : '') + ' students scored</span></button>' : '') + cats.map(function (c) {
+        var its = items.filter(function (m) { return m.s === c; }), lo = null; its.forEach(function (m) { var pr = priceNum(m.p); if (pr != null && (lo == null || pr < lo)) lo = pr; });
+        return '<button class="cattile" data-sec="' + esc(c) + '"><b>' + esc(c) + '</b><span>' + its.length + ' item' + (its.length > 1 ? 's' : '') + (lo != null ? ' · from ' + money(lo) : '') + '</span><small>' + esc(its.slice(0, 3).map(function (m) { return m.n; }).join(', ')) + '</small></button>';
+      }).join('') + '</div>';
+    } else {
+      if (!q && secs.length > 2) h += '<div class="chips">' + secs.map(function (c) { return '<button class="chip" data-sec="' + esc(c) + '" aria-pressed="' + (S.sec === c) + '">' + esc(label(c)) + '</button>'; }).join('') + '</div>';
+      if (!q && S.sec === 'All') h += real.map(function (sec) {
+        return '<h3 class="msec">' + esc(label(sec)) + '</h3><div class="dishes">' + items.filter(function (m) { return m.s === sec; }).map(function (m) { return dishRow(id, m); }).join('') + '</div>';
+      }).join('');
+      else h += (S.sec !== 'All' && !q ? '<h3 class="msec">' + esc(label(S.sec)) + '</h3>' : '') + (list.length ? '<div class="dishes">' + list.slice(0, 80).map(function (m) { return dishRow(id, m); }).join('') + '</div>' :
+        '<p class="note">' + (q ? 'No dish matches. Add it below.' : 'We do not have this menu yet. Add what you ordered below.') + '</p>');
+    }
     h += '<div class="addrow"><input class="search" id="addItem" type="text" maxlength="60" placeholder="Not listed? Type what you got" aria-label="Add a dish"><button class="btn ghost" id="addItemBtn" data-id="' + esc(id) + '">Add</button></div>';
     box.innerHTML = h;
     var again = document.getElementById('cmtIn'); if (again && draft) again.value = draft;
@@ -1168,7 +1189,7 @@ window.KORD_BUILD = '20261130-163503';
     if (t.dataset.food) { S.food = t.dataset.food; return render(); }
     if (t.dataset.sec) { S.sec = t.dataset.sec; S.item = null; return fillMenu(S.open); }
     if (t.dataset.dish) return openItem(S.open, t.dataset.dish);
-    if (t.id === 'backItem') { S.step = ''; S.item = null; return spotSheet(S.open); }
+    if (t.id === 'backItem' || t.id === 'backItem2') { S.step = ''; S.item = null; if (t.id === 'backItem2') S.day = TODAY; var sid0 = S.open; if (t.id === 'backItem2') render(); spotSheet(sid0); return toMenu(); }
     if (t.id === 'rateToggle') { S.rateOpen = !S.rateOpen; itemView(S.open); if (S.rateOpen) { var rb = document.querySelector('.dishbody'); if (rb) rb.scrollIntoView({ block: 'start' }); } return; }
     if (t.dataset.choice) { var gc = t.dataset.choice.split('|'), it0 = menuItems(SPOTS[S.open]).filter(function (x) { return x.n === S.item; })[0], g0 = it0 && groupsFor(S.open, it0)[+gc[0]]; if (g0) { S.ch = S.ch || {}; S.ch[g0.g] = g0.c[+gc[1]]; } return fillMenu(S.open); }
     if (t.dataset.rateorder) { var ro = U.orders[+t.dataset.rateorder]; if (ro && SPOTS[ro.place]) { spotSheet(ro.place); openItem(ro.place, ro.lines[0].n, true); } return; }
@@ -1179,7 +1200,7 @@ window.KORD_BUILD = '20261130-163503';
       if (CART.place !== t.dataset.id) CART = { place: t.dataset.id, lines: [] };
       var nt = document.getElementById('ordNote');
       CART.lines.push({ n: t.dataset.name, price: +t.dataset.price, qty: S.qty || 1, opt: t.dataset.opt || '', note: nt ? nt.value.trim() : '' });
-      S.step = ''; S.item = null; spotSheet(t.dataset.id); toast('Added to your order'); return;
+      S.step = ''; S.item = null; S.justAdded = true; spotSheet(t.dataset.id); return toMenu();
     }
     if (t.id === 'cartBtn') return checkout();
     if (t.dataset.rm) { CART.lines.splice(+t.dataset.rm, 1); return checkout(); }
