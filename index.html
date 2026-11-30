@@ -525,6 +525,12 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
 .cattile small { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .added { background: var(--ink); color: var(--bg); border-radius: 8px; padding: 12px 14px; font-size: 14.5px; }
 .runs { font-weight: 600; color: var(--ink); }
+.flav { background: var(--card); border: 2px solid var(--ink); border-radius: 8px; padding: 14px; }
+.flavhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.flavhead b { font: 700 20px/1.15 var(--display); }
+.flavhead span { font: 600 10.5px/1.3 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--hot); text-align: right; }
+.opts.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opts.grid2 .opt { border-radius: 8px; padding: 12px 10px; text-align: center; font-size: 14.5px; }
 .acct { background: var(--card); border: 2px solid var(--ink); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
 .acct h2 { font-size: 30px; overflow-wrap: anywhere; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 3px double var(--ink); border-bottom: 1px solid var(--line); }
@@ -574,6 +580,6 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
 <div id="sheetRoot"></div>
 <input id="postFile" type="file" accept="image/*" hidden>
 
-<script src="app.js?v=20261130-165657"></script>
+<script src="app.js?v=20261130-171111"></script>
 </body>
 </html>

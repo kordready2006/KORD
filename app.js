@@ -1,4 +1,4 @@
-window.KORD_BUILD = '20261130-165657';
+window.KORD_BUILD = '20261130-171111';
 (function () {
   'use strict';
   var APPNAME = 'Delicious Deals';   /* working name shown on the welcome and school screens; change it here */
@@ -884,7 +884,14 @@ window.KORD_BUILD = '20261130-165657';
     var n = m.n.toLowerCase();
     return (((MENUS || {})._opts || {})[id] || []).filter(function (g) {
       var kw = g.k || [];
-      return kw.length ? kw.some(function (k) { return n.indexOf(k) >= 0; }) : (g.a === m.s || (g.a === 'all' && m.s !== 'Deals'));
+      if (kw.some(function (k) { return n.indexOf(k) >= 0 || (k.length > 3 && n.indexOf(k.replace(/s$/, '')) >= 0); })) return true;
+      /* a deal is not in any menu section, so a list named after the food ("Wing sauce") follows a deal that names it ("Wing special") */
+      if (m.s === 'Deals') return g.g.toLowerCase().split(/[^a-z]+/).some(function (w) { return w.length >= 4 && !/^(sauce|size|style|side|choice|type|flavor)s?$/.test(w) && n.indexOf(w.replace(/s$/, '')) >= 0; });
+      return kw.length ? false : (g.a === m.s || g.a === 'all');
+    }).filter(function (g, i, arr) {
+      /* a deal sets its own price and portion, so regular size choices do not apply; and never show the same list twice */
+      if (m.s === 'Deals' && /size|portion|piece/i.test(g.g)) return false;
+      return arr.findIndex(function (z) { return z.g === g.g; }) === i;
     }).slice(0, 5);
   }
   function custom(id, m) {
@@ -997,14 +1004,18 @@ window.KORD_BUILD = '20261130-165657';
     }).join('') + '</div></div>';
     else if (m.s !== 'Deals') h += '<p class="note">The restaurant\'s menu does not list what is in this one.</p>';
     groups.forEach(function (g, gi) {
-      h += '<div class="igroup"><span class="lab">Pick your ' + esc(g.g.toLowerCase()) + ((S.ch || {})[g.g] ? '' : ' · required') + '</span><div class="opts">' + g.c.map(function (x, ci) {
+      var picked = (S.ch || {})[g.g];
+      h += '<div class="igroup flav"><span class="flavhead"><b>Pick your ' + esc(g.g.toLowerCase()) + '</b><span>' + (picked ? '✓ ' + esc(picked) : g.c.length + ' to choose from') + '</span></span><div class="opts' + (g.c.length > 4 ? ' grid2' : '') + '">' + g.c.map(function (x, ci) {
         var up = (g.u || {})[x];
         return '<button class="opt" data-choice="' + gi + '|' + ci + '" aria-pressed="' + ((S.ch || {})[g.g] === x) + '">' + esc(x) + (up && priceNum(up) ? ' +' + esc(up) : '') + '</button>'; }).join('') + '</div></div>';
     });
+    var flavory = /wing|tender|boneless|taco|burrito|bowl|sub\b|sandwich|pizza|burger/i.exec(m.n), needAsk = !groups.length && MENUS && flavory && price != null && !notToday;
+    if (needAsk) h += '<div class="igroup flav"><span class="flavhead"><b>How do you want it?</b><span>their list is not online</span></span><p class="note" style="margin:0">' + esc(sp.name) + ' has not posted its ' + (/wing|tender|boneless/i.test(m.n) ? 'sauces and flavors' : 'options') + ' online. Type what you want and they will sort it at the counter.</p>' +
+      '<input class="search" id="ordNote" type="text" maxlength="80" placeholder="' + (/wing|tender|boneless/i.test(m.n) ? 'Sauce or flavor, for example hot, BBQ, garlic parm' : 'For example no onions, extra cheese') + '" aria-label="How you want it" value="' + esc(S.note || '') + '"></div>';
     if (price != null && adds.length) h += '<div class="igroup"><span class="lab">Add extras · the restaurant\'s prices</span><div class="opts">' + adds.map(function (a, i) {
       return '<button class="opt" data-addon="' + i + '" aria-pressed="' + !!(S.add || {})[i] + '">' + esc(a.n) + (priceNum(a.p) ? ' +' + esc(a.p) : ' · free') + '</button>'; }).join('') + '</div></div>';
     if (price != null) h += '<div class="orderbox"><span class="demo">Demo order</span><div class="qtyrow"><span class="lab">How many</span><span class="qty"><button data-qty="-1" aria-label="One less">−</button><b>' + q + '</b><button data-qty="1" aria-label="One more">+</button></span></div>' +
-      '<input class="search" id="ordNote" type="text" maxlength="80" placeholder="Anything else? (sauce on the side, well done)" aria-label="Order note" value="' + esc(S.note || '') + '">' +
+      (needAsk ? '' : '<input class="search" id="ordNote" type="text" maxlength="80" placeholder="Anything else? (sauce on the side, well done)" aria-label="Order note" value="' + esc(S.note || '') + '">') +
       (c.text ? '<p class="note" id="custLine">' + esc(c.text) + (c.extra ? ' · extras ' + usd(c.extra) : '') + '</p>' : '') +
       '<button class="btn hot bigbtn" id="addCart" data-id="' + esc(id) + '" data-name="' + esc(m.n) + '" data-price="' + c.unit + '" data-opt="' + esc(c.text) + '"' + (c.need || notToday || !MENUS ? ' disabled' : '') + '>' + (!MENUS ? 'Loading choices…' : notToday ? 'Come back ' + esc(DAYNAME[dl.days[0]]) + ' for this deal' : c.need ? 'Pick your ' + esc(c.need.toLowerCase()) + ' first' : 'Add to order · ' + usd(c.unit * q)) + '</button>' +
       '</div>';

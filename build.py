@@ -347,6 +347,20 @@ def main():
                 got.append({"id": sp["id"], "n": i["n"], "p": float(m.group(1)), "d": i.get("d", "")})
             rows += sorted(got, key=lambda r: (0 if r["d"] else 1, r["p"]))[:4]
         t["cheap"] = sorted(rows, key=lambda r: (r["p"], r["n"]))[:40]
+    done_opts = set()
+    for path in sorted(glob.glob(os.path.join(ROOT, "data", "menus", "*.json"))):
+        done_opts.update(json.load(open(path)).keys())
+    for key, v in opt_files.items():
+        if key in done_opts:
+            continue
+        tid, _, nm = key.partition("|")
+        sid = names.get(tid + "|" + norm(base_name(nm))) or names.get(tid + "|" + norm(nm))
+        for g in (v.get("groups") or []) if sid else []:
+            ch = list(dict.fromkeys(str(c).strip() for c in g.get("choices", []) if 1 <= len(str(c).strip()) <= 40))[:25]
+            if len(ch) >= 2 and g.get("name"):
+                opts.setdefault(sid, []).append({"g": str(g["name"]).strip()[:30], "c": ch, "a": "all",
+                                                 "k": [str(k).lower().strip() for k in g.get("keywords", []) if str(k).strip()][:6]})
+    menus_opts_extra = {k: v[:8] for k, v in opts.items() if v}
     # "Order online" links: an online-ordering page found while reading the menu, a chain's own site, or a partner
     # link from data/partners.json ({"town-id|Place name": "https://order-link-with-your-partner-code"}).
     partners = json.load(open(os.path.join(ROOT, "data", "partners.json"))) if os.path.exists(os.path.join(ROOT, "data", "partners.json")) else {}
@@ -366,7 +380,7 @@ def main():
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(sum(1 for t in live for sp in t["spots"] if sp.get("order")), "places with an order link; shared server", "ON" if out.get("server") else "not configured")
     menus["_mods"] = {k: v[:25] for k, v in mods.items() if v}
-    menus["_opts"] = {k: v[:8] for k, v in opts.items() if v}
+    menus["_opts"] = menus_opts_extra
     with open(os.path.join(ROOT, "data", "menus.json"), "w") as f:
         json.dump(menus, f, ensure_ascii=False, separators=(",", ":"))
     del menus["_mods"], menus["_opts"]

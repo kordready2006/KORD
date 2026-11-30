@@ -1,0 +1,96 @@
+{
+ "athens|Stephen's On Court": {
+  "source": "https://stephens66.com/dinner-menu/",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Inferno",
+     "Buffalo",
+     "Sweet habanero",
+     "Asian ginger",
+     "BBQ"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Wing size",
+    "choices": [
+     "6 wings ($6)",
+     "12 wings ($12)"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "columbus|Bodega": {
+  "source": "https://www.columbusbodega.com/dinner",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Chili passion fruit",
+     "Blackberry teriyaki"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "oxford|Buffalo Wild Wings": {
+  "source": "https://www.buffalowildwings.com/sauces-flavors/",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Hot BBQ",
+     "Buffalo ranch",
+     "Lemon pepper hot",
+     "Golden fire",
+     "Honey garlic",
+     "Blazin' knockout",
+     "Wild",
+     "Mango habanero",
+     "Lemon pepper",
+     "Hot",
+     "Original buffalo",
+     "Thai curry",
+     "Jammin' jalapeño",
+     "Asian zing",
+     "Spicy garlic",
+     "Medium",
+     "Honey BBQ",
+     "Parmesan garlic",
+     "Mild",
+     "Teriyaki"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Dry rub",
+    "choices": [
+     "Desert heat",
+     "Buffalo",
+     "Chipotle BBQ",
+     "Lemon pepper",
+     "Salt & vinegar"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   }
+  ]
+ }
+}
