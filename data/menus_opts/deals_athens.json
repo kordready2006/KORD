@@ -1,0 +1,137 @@
+{
+ "athens|Courtside Pizza": {
+  "source": "https://courtsidepizza.com/food/",
+  "groups": [
+   {
+    "name": "Topping",
+    "choices": [
+     "Pepperoni",
+     "Fresh mushrooms",
+     "Sausage",
+     "Red onion",
+     "Green peppers",
+     "Ham",
+     "Banana peppers",
+     "Green olives",
+     "Black olives",
+     "Tomato",
+     "Bacon",
+     "Pineapple",
+     "Jalapeños"
+    ],
+    "applies": "all",
+    "keywords": [
+     "one-topping",
+     "monday-thursday pizza"
+    ]
+   }
+  ]
+ },
+ "athens|North End Kitchen + Bar": {
+  "source": "https://northendathens.com/wp-content/uploads/2021/11/Copy-of-Copy-of-cv-zccz.pdf",
+  "groups": [
+   {
+    "name": "Taco filling",
+    "choices": [
+     "Chicken tinga",
+     "Pork carnitas",
+     "Ground beef"
+    ],
+    "applies": "all",
+    "keywords": [
+     "taco"
+    ]
+   },
+   {
+    "name": "Tortilla",
+    "choices": [
+     "Flour tortilla",
+     "Corn tortilla"
+    ],
+    "applies": "all",
+    "keywords": [
+     "taco"
+    ]
+   }
+  ]
+ },
+ "athens|The Pigskin Bar and Grille": {
+  "source": "https://www.thepigskin.com/category/burgers",
+  "groups": [
+   {
+    "name": "Specialty burger",
+    "choices": [
+     "Pigskin breakfast",
+     "Black & blue",
+     "Coach Smith",
+     "Cowboy",
+     "Frisco burger",
+     "Mac attack",
+     "Smash burger",
+     "38 North Court",
+     "Goat cheese burger",
+     "Aioli",
+     "Hot & tangy",
+     "Smokey",
+     "Crunch burger",
+     "XXX burger",
+     "Sunny side burger",
+     "Brew burger"
+    ],
+    "applies": "all",
+    "keywords": [
+     "burger"
+    ]
+   }
+  ]
+ },
+ "athens|Plus 1 Pizza": {
+  "source": "https://cdn.prod.website-files.com/61895cb4664971ff52c82cf7/69a66195476bfd51bc167bfd_Menu-March-2026.pdf",
+  "groups": [
+   {
+    "name": "Topping",
+    "choices": [
+     "Pepperoni",
+     "Old World pepperoni",
+     "Italian sausage",
+     "Rib-eye steak",
+     "Premium bacon",
+     "Premium ham",
+     "Anchovies",
+     "Roasted chicken",
+     "Lean ground beef",
+     "Italian meatballs",
+     "Salami",
+     "Fresh mushrooms",
+     "Green peppers",
+     "Onions",
+     "Banana peppers",
+     "Pineapple",
+     "Black olives",
+     "Green olives",
+     "Jalapeno peppers",
+     "Roma tomatoes",
+     "Fresh spinach",
+     "Tater tots",
+     "Cheddar cheese"
+    ],
+    "applies": "all",
+    "keywords": [
+     "1-topping"
+    ]
+   },
+   {
+    "name": "Crust",
+    "choices": [
+     "Regular homemade crust",
+     "Thin crust",
+     "Seasoned crust"
+    ],
+    "applies": "all",
+    "keywords": [
+     "1-topping"
+    ]
+   }
+  ]
+ }
+}

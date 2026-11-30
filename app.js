@@ -1,4 +1,4 @@
-window.KORD_BUILD = '20261130-171111';
+window.KORD_BUILD = '20261130-172554';
 (function () {
   'use strict';
   var APPNAME = 'Delicious Deals';   /* working name shown on the welcome and school screens; change it here */
@@ -886,6 +886,7 @@ window.KORD_BUILD = '20261130-171111';
       var kw = g.k || [];
       if (kw.some(function (k) { return n.indexOf(k) >= 0 || (k.length > 3 && n.indexOf(k.replace(/s$/, '')) >= 0); })) return true;
       /* a deal is not in any menu section, so a list named after the food ("Wing sauce") follows a deal that names it ("Wing special") */
+      if (m.s === 'Deals' && kw.some(function (k) { return n.split(/[^a-z]+/).some(function (w) { return w.length >= 5 && !/^(special|night|happy|monday|tuesday|wednesday|thursday|friday|saturday|sunday|price|students?)$/.test(w) && /^[a-z]+$/.test(k) && k.indexOf(w.replace(/s$/, '')) >= 0; }); })) return true;
       if (m.s === 'Deals') return g.g.toLowerCase().split(/[^a-z]+/).some(function (w) { return w.length >= 4 && !/^(sauce|size|style|side|choice|type|flavor)s?$/.test(w) && n.indexOf(w.replace(/s$/, '')) >= 0; });
       return kw.length ? false : (g.a === m.s || g.a === 'all');
     }).filter(function (g, i, arr) {

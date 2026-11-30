@@ -291,8 +291,9 @@ def main():
     opts, opt_files = {}, {}
     for path in sorted(glob.glob(os.path.join(ROOT, "data", "menus_opts", "*.json"))):
         try:
-            opt_files.update(json.load(open(path)))
-        except ValueError:
+            for k, v in json.load(open(path)).items():      # a restaurant can appear in more than one file: keep all its lists
+                opt_files.setdefault(k, {"groups": []})["groups"] += v.get("groups") or []
+        except (ValueError, AttributeError):
             print("skipped unreadable", path)
     for path in sorted(glob.glob(os.path.join(ROOT, "data", "menus", "*.json"))):
         for key, m in json.load(open(path)).items():
@@ -360,7 +361,7 @@ def main():
             if len(ch) >= 2 and g.get("name"):
                 opts.setdefault(sid, []).append({"g": str(g["name"]).strip()[:30], "c": ch, "a": "all",
                                                  "k": [str(k).lower().strip() for k in g.get("keywords", []) if str(k).strip()][:6]})
-    menus_opts_extra = {k: v[:8] for k, v in opts.items() if v}
+    menus_opts_extra = {k: v[:14] for k, v in opts.items() if v}
     # "Order online" links: an online-ordering page found while reading the menu, a chain's own site, or a partner
     # link from data/partners.json ({"town-id|Place name": "https://order-link-with-your-partner-code"}).
     partners = json.load(open(os.path.join(ROOT, "data", "partners.json"))) if os.path.exists(os.path.join(ROOT, "data", "partners.json")) else {}

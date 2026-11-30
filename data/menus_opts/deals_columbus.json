@@ -1,0 +1,350 @@
+{
+ "columbus|Ethyl & Tank": {
+  "source": "https://ethylandtank.com/menu/lunch-dinner",
+  "groups": [
+   {
+    "name": "Taco",
+    "choices": [
+     "Carnitas tacos",
+     "Chicken tacos",
+     "Quesabirria tacos",
+     "Steak tacos"
+    ],
+    "applies": "all",
+    "keywords": [
+     "taco"
+    ]
+   }
+  ]
+ },
+ "columbus|Varsity Club Restaurant & Bar": {
+  "source": "https://theoriginalvarsityclub.com/columbus-osu-campus-varsity-club-restaurant-and-bar-food-menu",
+  "groups": [
+   {
+    "name": "Appetizer",
+    "choices": [
+     "Fried mozzarella sticks",
+     "Basket of zucchini sticks",
+     "Basket of onion rings",
+     "Basket of fried mushrooms",
+     "Wings",
+     "Garlic bread",
+     "Jalapeno poppers",
+     "Chicken tenders",
+     "Tavern chips"
+    ],
+    "applies": "all",
+    "keywords": [
+     "appetizer",
+     "appetizers"
+    ]
+   }
+  ]
+ },
+ "columbus|Condado Tacos (Short North)": {
+  "source": "https://condadotacos.com/menu-food/",
+  "groups": [
+   {
+    "name": "Taco",
+    "choices": [
+     "Chicken bacon ranch",
+     "Lucy's fire",
+     "Ooey-gooey",
+     "Yuzu butter shrimp",
+     "Purple haze",
+     "Pineapple BBQ",
+     "Blue dream",
+     "Basic B",
+     "Prime time",
+     "Street corn",
+     "Braised + confused",
+     "Sweet heat",
+     "Rango tango",
+     "Power plant"
+    ],
+    "applies": "all",
+    "keywords": [
+     "taco",
+     "tacos"
+    ]
+   }
+  ]
+ },
+ "columbus|Arch City Tavern": {
+  "source": "https://archcitytavern.com/burger-mondays/",
+  "groups": [
+   {
+    "name": "Burger",
+    "choices": [
+     "Fat goat burger",
+     "Jalapeño burger",
+     "Fried egg burger"
+    ],
+    "applies": "all",
+    "keywords": [
+     "burger"
+    ]
+   },
+   {
+    "name": "Pizza",
+    "choices": [
+     "Pepperoni pizza",
+     "Margherita pizza"
+    ],
+    "applies": "all",
+    "keywords": [
+     "pizza",
+     "pizzas"
+    ]
+   }
+  ]
+ },
+ "columbus|Plaza Mexican Grill": {
+  "source": "https://plazamexicangrill.com/columbus-ohio-state-university-main-campus-plaza-mexican-grill-food-menu",
+  "groups": [
+   {
+    "name": "Taco protein",
+    "choices": [
+     "Carne asada (grilled steak)",
+     "Al pastor (marinated pork)",
+     "Pollo marinado (marinated chicken)",
+     "Carnitas (roasted pork)",
+     "Chavo (chicken, chorizo and pineapple)",
+     "Camaron (breaded shrimp)"
+    ],
+    "applies": "all",
+    "keywords": [
+     "taco",
+     "tacos"
+    ]
+   },
+   {
+    "name": "Nachos",
+    "choices": [
+     "Classic nachos with shredded chicken",
+     "Classic nachos with ground beef",
+     "Brisket nachos",
+     "Nachos supreme"
+    ],
+    "applies": "all",
+    "keywords": [
+     "nacho",
+     "nachos"
+    ]
+   }
+  ]
+ },
+ "columbus|Forno Kitchen + Bar": {
+  "source": "https://fornoshortnorth.com/wp-content/uploads/Forno_Dinner-10.8.pdf",
+  "groups": [
+   {
+    "name": "Pizza",
+    "choices": [
+     "Margherita",
+     "Prosciutto",
+     "Four cheese",
+     "Pepperoni",
+     "Garden",
+     "Chicken Alfredo",
+     "Carne",
+     "Meatball",
+     "Breakfast",
+     "Hawaiian",
+     "White",
+     "Midwest",
+     "Buffalo chicken",
+     "Pesto"
+    ],
+    "applies": "all",
+    "keywords": [
+     "pizza",
+     "pizzas"
+    ]
+   }
+  ]
+ },
+ "columbus|The Pearl": {
+  "source": "https://thepearlrestaurant.com/locations-menus/short-north/menus/dinner-menu/",
+  "groups": [
+   {
+    "name": "Snack, starter or burger",
+    "choices": [
+     "Spice bag fries",
+     "Devils on horseback",
+     "Tater tots",
+     "Old fashioned deviled eggs",
+     "Fried pickles",
+     "Smoked whitefish spread",
+     "Creamy clam chowder",
+     "Jalapeño corn spoon bread",
+     "House smoked salmon",
+     "Chicken wing confit",
+     "Garlic shrimp",
+     "Thai curry mussels",
+     "Pub burger"
+    ],
+    "applies": "all",
+    "keywords": [
+     "snacks",
+     "starters",
+     "burgers"
+    ]
+   }
+  ]
+ },
+ "columbus|Bodega": {
+  "source": "https://www.columbusbodega.com/dinner",
+  "groups": [
+   {
+    "name": "Taco filling",
+    "choices": [
+     "Steak",
+     "Chicken",
+     "Pork belly"
+    ],
+    "applies": "all",
+    "keywords": [
+     "taco"
+    ]
+   }
+  ]
+ },
+ "columbus|Local Cantina": {
+  "source": "https://www.localcantina.com/menu",
+  "groups": [
+   {
+    "name": "House taco",
+    "choices": [
+     "Americano",
+     "Carnitas",
+     "Cali chicken",
+     "Tinga chicken",
+     "Cantina fish",
+     "Saucy pig",
+     "Blackened fish",
+     "Crispy potato",
+     "Truck style"
+    ],
+    "applies": "all",
+    "keywords": [
+     "taco"
+    ]
+   }
+  ]
+ },
+ "columbus|Cazuelas Mexican Cantina": {
+  "source": "https://cazuelasmexicancantina.com/specials/",
+  "groups": [
+   {
+    "name": "Taco filling",
+    "choices": [
+     "Shredded chicken",
+     "Ground beef",
+     "Al pastor",
+     "Vegetarian"
+    ],
+    "applies": "all",
+    "keywords": [
+     "taco"
+    ]
+   }
+  ]
+ },
+ "columbus|The O on Lane": {
+  "source": "https://theoonlane.com/columbus-osu-campus-the-o-on-lane-food-menu",
+  "groups": [
+   {
+    "name": "Appetizer or basket",
+    "choices": [
+     "Buffalo chicken dip",
+     "Fried cauliflower",
+     "Fried Brussels",
+     "Abrielle's deep-fried ravioli",
+     "Tater kegs",
+     "Fried shrimp",
+     "Potato skins",
+     "Loaded fries",
+     "Chips & salsa",
+     "Victoria's chicken nacho deluxe",
+     "Mac & cheese bites",
+     "Autumn's pretzel bites",
+     "House-made garlic cheesy breadsticks",
+     "Mozzarella sticks",
+     "Pickle fries",
+     "Chicken finger basket"
+    ],
+    "applies": "all",
+    "keywords": [
+     "appetizers",
+     "baskets"
+    ]
+   },
+   {
+    "name": "Pizza",
+    "choices": [
+     "Spicy Italian",
+     "White pizza",
+     "Pepperoni",
+     "Margherita",
+     "Just say cheese",
+     "Veggie",
+     "Will & Max's spinach",
+     "Cheesy garlic",
+     "BBQ chicken",
+     "Pork out",
+     "The Big Island",
+     "Philly flop",
+     "For love of peppers",
+     "Buffalo chicken",
+     "The works",
+     "Build your own"
+    ],
+    "applies": "all",
+    "keywords": [
+     "pizza"
+    ]
+   },
+   {
+    "name": "Wing style",
+    "choices": [
+     "Traditional (bone-in)",
+     "Boneless"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "columbus|Fourth Street Taproom & Kitchen": {
+  "source": "https://fourthstreetcolumbus.com/menu",
+  "groups": [
+   {
+    "name": "Taco",
+    "choices": [
+     "Chop chop taco",
+     "Kickin chickin taco",
+     "Lone star taco",
+     "Vegan taco"
+    ],
+    "applies": "all",
+    "keywords": [
+     "taco"
+    ]
+   },
+   {
+    "name": "Wing style",
+    "choices": [
+     "Wings",
+     "Boneless wings",
+     "Vegan wings"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wings"
+    ]
+   }
+  ]
+ }
+}
