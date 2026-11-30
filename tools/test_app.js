@@ -103,13 +103,32 @@ async function openFirstDeal(p) {
   await p.screenshot({ path: `${out}/a-sheet-dark.png` });
   await p.context().close();
 
+  // 1a. Customizing a dish: the ingredient list comes from the menu description; leaving one off shows on the order
+  p = await phone(browser, base);
+  await p.click('[data-town="oxford"]'); await p.click('[data-tab="places"]');
+  await p.click('.pcard:has-text("Bagel & Deli")'); await p.waitForSelector('#menuBox .dish .ddesc', { timeout: 15000 });
+  const withDesc = p.locator('#menuBox .dish:has(.ddesc):has(.dprice)').first();
+  await withDesc.locator('.dishhead').click();
+  await p.waitForSelector('.orderbox .opt.ing');
+  check(await p.locator('.orderbox .opt.ing').count() >= 2, 'no list of what is in the dish');
+  const left = await p.locator('.orderbox .opt.ing').first().innerText();
+  await p.locator('.orderbox .opt.ing').first().click();
+  check(await p.locator('.orderbox .opt.ing.off').count() === 1, 'tapping an ingredient did not leave it off');
+  check((await p.locator('#custLine').innerText()).toLowerCase().includes('no ' + left.toLowerCase()), 'the change is not written on the order');
+  const adds = await p.locator('.orderbox [data-addon]').count(), before = parseFloat(await p.getAttribute('#addCart', 'data-price'));
+  if (adds) { await p.locator('.orderbox [data-addon]').first().click(); check(parseFloat(await p.getAttribute('#addCart', 'data-price')) > before, 'adding an extra did not raise the price'); }
+  console.log('add-ons offered on the test dish:', adds);
+  await p.screenshot({ path: `${out}/g-customize.png` });
+  await p.click('#addCart'); await p.click('#cartBtn');
+  check((await p.locator('#sheetBody').innerText()).toLowerCase().includes('no ' + left.toLowerCase()), 'the removed ingredient is missing from the cart');
+  await p.context().close();
+
   // 1b. Demo order: tap a priced deal, customize, check out. Totals must add up: tax 7.25%, fee $0.50 under $10 else $1.
   p = await phone(browser, base);
   await p.click('[data-town="athens"]');
   await p.click('[data-day="Wed"]');
   await p.click('.dcard:has(.price:has-text("$")) >> nth=0');
   await p.waitForSelector('.orderbox');
-  if (await p.locator('.orderbox .opt').count() > 1) await p.locator('.orderbox .opt').nth(1).click();
   await p.click('[data-qty="1"]');
   await p.fill('#ordNote', 'extra ranch');
   await p.screenshot({ path: `${out}/o-customize.png` });
@@ -332,7 +351,7 @@ async function openFirstDeal(p) {
     await a.click('[data-auth="in"]'); await a.fill('#auEmail', 'alex@test.dev'); await a.fill('#auPass', 'wrongpass1'); await a.click('#auGo'); await a.waitForSelector('.autherr');
     check(await a.locator('.autherr', { hasText: 'do not match' }).count() === 1, 'wrong password has no friendly message');
     await a.fill('#auPass', 'password1'); await a.click('#auGo'); await a.waitForSelector('.tile, .dcard');
-    check(await a.locator('.tile').count() === 15 && await a.locator('.dcard').count() === 0, 'signing in did not open the list of all 15 schools');
+    check(await a.locator('.tile').count() === 3 && await a.locator('.dcard').count() === 0, 'signing in did not open the list of schools');
     await a.click('[data-town="athens"]'); await a.click('[data-tab="you"]'); await a.waitForSelector('.acct h2:has-text("Alex")');
     check((await a.locator('.stat >> nth=0').innerText()).startsWith('3'), 'ratings did not come back after signing in again');
     await a.click('[data-auth="del"]'); await a.fill('#auConfirm', 'DELETE'); await a.click('#auGo'); await a.waitForSelector('.autherr');

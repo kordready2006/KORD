@@ -36,6 +36,9 @@ SCHOOLS = [
     ("findlay", "University of Findlay", "UF", "#F47920", "#1A1A1A", "https://www.findlay.edu", ""),
 ]
 
+# Schools the app shows right now. The research for the others stays in data/ and comes back by adding its id here.
+LIVE_TOWNS = ("athens", "columbus", "oxford")
+
 
 # Dish keywords for deal-specific photos (photos/<host>--<dish>.jpg). First match wins.
 DISHES = [("dips", r"crostini|guac|queso|salsa|hummus|\bdips?\b"), ("hotsandwich", r"roast beef|sloppy joe|reuben"),
@@ -121,6 +124,17 @@ def clean_deal(d, national=False):
     return out
 
 
+def add_mod(mods, sid, name, price, applies):
+    """One add-on a restaurant publishes a price for. "Add bacon" becomes "Bacon"; duplicates are dropped."""
+    name = re.sub(r"(?i)^add(\s+on)?[:\s]+", "", name).strip(" -:")
+    if not re.match(r"\$\d+(\.\d\d)?$", price) or not 2 <= len(name) <= 40 or float(price[1:]) > 15:
+        return
+    name = name[0].upper() + name[1:]
+    rows = mods.setdefault(sid, [])
+    if not any(r["n"].lower() == name.lower() and r["a"] == applies for r in rows):
+        rows.append({"n": name, "p": price, "a": applies})
+
+
 def clean_desc(d):
     """One tidy ingredient line: single spaces, no trailing price, at most 160 characters."""
     d = re.sub(r"\s+", " ", str(d or "")).strip()
@@ -182,6 +196,8 @@ def main():
     permitted = rights.get("permitted", {})
     live, far, unknown = [], 0, 0
     for tid, name, abbr, col, ink, url, also in SCHOOLS:
+        if tid not in LIVE_TOWNS:
+            continue
         t = towns[tid]
         keep = []
         for sp in t["spots"]:
@@ -264,6 +280,13 @@ def main():
                 descs[key] = {k.strip().lower(): clean_desc(d) for k, d in (v.get("desc") or {}).items()}
         except (ValueError, AttributeError):
             print("skipped unreadable", path)
+    # Add-on prices researched from each restaurant's own menu: data/menus_mods/<town>.json.
+    mods, mod_files = {}, {}
+    for path in sorted(glob.glob(os.path.join(ROOT, "data", "menus_mods", "*.json"))):
+        try:
+            mod_files.update(json.load(open(path)))
+        except ValueError:
+            print("skipped unreadable", path)
     for path in sorted(glob.glob(os.path.join(ROOT, "data", "menus", "*.json"))):
         for key, m in json.load(open(path)).items():
             dd = descs.get(key, {})
@@ -275,6 +298,16 @@ def main():
                      and not re.match(r"(?i)\s*(add|extra|substitute|sub)\b|.*\b(gift card|party tray|catering|gratuity|t-shirt)\b", i["name"])][:120]
             if sid and items:
                 menus[sid] = items
+            if sid:
+                secs = {i["s"] for i in items}
+                for i in m.get("items", []):
+                    nm, pr, sec = (i.get("name") or "").strip(), (i.get("price") or "").strip(), (i.get("section") or "").strip()
+                    if not re.match(r"\$\d+(\.\d\d)?$", pr) or not 2 <= len(nm) <= 40:
+                        continue
+                    if re.match(r"(?i)(add|extra)\b", nm) or re.search(r"(?i)add[- ]?ons?|extras|toppings|additions|modifiers", sec):
+                        add_mod(mods, sid, nm, pr, "all")
+                for a in (mod_files.get(key, {}).get("addons") or []):
+                    add_mod(mods, sid, str(a.get("name", "")).strip(), str(a.get("price", "")).strip(), a.get("applies") if a.get("applies") in secs else "all")
             if sid and ORDER_RX.search(m.get("source") or ""):
                 order[sid] = m["source"]
     # Cheap any day: full-meal items at $9 or less on local restaurants' regular menus, cheapest first.
@@ -315,8 +348,11 @@ def main():
     with open(os.path.join(ROOT, "data", "kord.json"), "w") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(sum(1 for t in live for sp in t["spots"] if sp.get("order")), "places with an order link; shared server", "ON" if out.get("server") else "not configured")
+    menus["_mods"] = {k: v[:25] for k, v in mods.items() if v}
     with open(os.path.join(ROOT, "data", "menus.json"), "w") as f:
         json.dump(menus, f, ensure_ascii=False, separators=(",", ":"))
+    del menus["_mods"]
+    print(len(mods), "places with add-on prices,", sum(len(v) for v in mods.values()), "add-ons")
     print(len(menus), "menus,", sum(len(v) for v in menus.values()), "dishes")
 
     # The hosted page loads the app script from its own file; the Claude preview keeps it inline in app/kord.html.

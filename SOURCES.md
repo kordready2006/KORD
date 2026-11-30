@@ -45,3 +45,9 @@
 ordering page or menu PDF. Each restaurant entry records the `source` URL it came from. Lines were trimmed to 140 characters and put
 in sentence case; nothing was added that the menu did not say. About 9,400 of 16,500 dishes have one; the rest are menus that list
 names and prices only, or that could not be read (image-only menus and script-only ordering pages).
+
+## Add-on prices
+
+`data/menus_mods/<town>.json` holds the extras each restaurant publishes a price for (for example "Extra cheese $1.25"), read from
+the restaurant's own menu page or PDF; each entry records its `source` URL and the menu section it applies to. Restaurants that
+publish no add-on prices have none in the app. The "what is in it" list on a dish is split out of that dish's own menu description.

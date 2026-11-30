@@ -1,0 +1,708 @@
+{
+ "athens|Bagel Street Deli": {
+  "source": "https://www.order-bsd.com/uploads/b/767ad490-f682-11ea-b7f7-0b32e7ad992b/b3aa31a0-86c9-11f1-8959-95224b132030.pdf",
+  "addons": [
+   {
+    "name": "Gluten-free plain bagel",
+    "price": "$1",
+    "applies": "Bagelwiches"
+   },
+   {
+    "name": "Focaccia bread",
+    "price": "$0.50",
+    "applies": "Bagelwiches"
+   },
+   {
+    "name": "Asiago bagel",
+    "price": "$0.50",
+    "applies": "Bagelwiches"
+   },
+   {
+    "name": "Jalapeno cheddar bagel",
+    "price": "$0.50",
+    "applies": "Bagelwiches"
+   },
+   {
+    "name": "Nacho Doritos",
+    "price": "$1",
+    "applies": "Bagelwiches"
+   },
+   {
+    "name": "Plain Ruffles",
+    "price": "$1",
+    "applies": "Bagelwiches"
+   },
+   {
+    "name": "Croutons",
+    "price": "$0.25",
+    "applies": "Salads"
+   },
+   {
+    "name": "Bacon",
+    "price": "$1",
+    "applies": "Salads"
+   },
+   {
+    "name": "Chips/pickle and small drink",
+    "price": "$3",
+    "applies": "all"
+   },
+   {
+    "name": "Chips/pickle and large drink",
+    "price": "$4",
+    "applies": "all"
+   }
+  ]
+ },
+ "athens|Casa Nueva": {
+  "source": "https://casanueva.com/menu/",
+  "addons": [
+   {
+    "name": "Ground beef",
+    "price": "$4",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Chicken",
+    "price": "$4",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Chorizo",
+    "price": "$4",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Peanut soy tofu",
+    "price": "$4",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Black beans",
+    "price": "$3",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Refried beans",
+    "price": "$3",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Vegetarian chili",
+    "price": "$3",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Onions",
+    "price": "$2",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Black olives",
+    "price": "$2",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Bell peppers",
+    "price": "$2",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Jalapeños",
+    "price": "$2",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Tomatoes",
+    "price": "$2",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Rice",
+    "price": "$2",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Green chiles",
+    "price": "$2",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Guacamole",
+    "price": "$5",
+    "applies": "Lunch & Dinner"
+   },
+   {
+    "name": "Bacon",
+    "price": "$4",
+    "applies": "Breakfast"
+   },
+   {
+    "name": "Chorizo",
+    "price": "$4",
+    "applies": "Breakfast"
+   },
+   {
+    "name": "Sausage",
+    "price": "$4",
+    "applies": "Breakfast"
+   },
+   {
+    "name": "Tofu bacon",
+    "price": "$4",
+    "applies": "Breakfast"
+   },
+   {
+    "name": "Soysage",
+    "price": "$4",
+    "applies": "Breakfast"
+   },
+   {
+    "name": "Upgrade to Cajun home fries",
+    "price": "$1.50",
+    "applies": "Breakfast"
+   },
+   {
+    "name": "Upgrade to veggies of the day",
+    "price": "$1.50",
+    "applies": "Breakfast"
+   },
+   {
+    "name": "Upgrade to fresh fruit",
+    "price": "$1.50",
+    "applies": "Breakfast"
+   },
+   {
+    "name": "Scoop of house made ice cream",
+    "price": "$4",
+    "applies": "Breakfast"
+   }
+  ]
+ },
+ "athens|Courtside Pizza": {
+  "source": "https://courtsidepizza.com/food/",
+  "addons": [
+   {
+    "name": "Chicken (small pizza)",
+    "price": "$2",
+    "applies": "Pizza"
+   },
+   {
+    "name": "Grilled chicken",
+    "price": "$3",
+    "applies": "Salads"
+   }
+  ]
+ },
+ "athens|El Tenampa": {
+  "source": "https://eltenampa-mexican.com/wp-content/uploads/2026/08/El-Tenampa-Mexican-08-2026-Menu.pdf",
+  "addons": [
+   {
+    "name": "Cheese sauce instead of red sauce",
+    "price": "$1.99",
+    "applies": "all"
+   },
+   {
+    "name": "Sour cream",
+    "price": "$1.45",
+    "applies": "all"
+   },
+   {
+    "name": "Pico de gallo",
+    "price": "$1.50",
+    "applies": "all"
+   },
+   {
+    "name": "Shredded cheese",
+    "price": "$1.75",
+    "applies": "all"
+   },
+   {
+    "name": "Side of tomatoes",
+    "price": "$0.99",
+    "applies": "all"
+   },
+   {
+    "name": "Side of homemade salsa",
+    "price": "$0.99",
+    "applies": "all"
+   },
+   {
+    "name": "Chiles toreados",
+    "price": "$2.50",
+    "applies": "all"
+   },
+   {
+    "name": "Side of avocados sliced",
+    "price": "$2.99",
+    "applies": "all"
+   }
+  ]
+ },
+ "athens|Fluff Bakery": {
+  "source": "https://fluffbakery.com/current-food-menu",
+  "addons": [
+   {
+    "name": "Bacon",
+    "price": "$1.50",
+    "applies": "Scramblers"
+   },
+   {
+    "name": "Hummus",
+    "price": "$1.50",
+    "applies": "Scramblers"
+   },
+   {
+    "name": "Cream cheese",
+    "price": "$1.50",
+    "applies": "Scramblers"
+   },
+   {
+    "name": "Peppers & onions",
+    "price": "$1.50",
+    "applies": "Scramblers"
+   },
+   {
+    "name": "Tofu",
+    "price": "$1.50",
+    "applies": "Scramblers"
+   },
+   {
+    "name": "Bagel or biscuit with spread",
+    "price": "$3.50",
+    "applies": "Scramblers"
+   },
+   {
+    "name": "Hot sauce",
+    "price": "$1",
+    "applies": "Scramblers"
+   },
+   {
+    "name": "Sour cream",
+    "price": "$1",
+    "applies": "Scramblers"
+   },
+   {
+    "name": "Bacon",
+    "price": "$1.50",
+    "applies": "Breakfast Burritos"
+   },
+   {
+    "name": "Hummus",
+    "price": "$1.50",
+    "applies": "Breakfast Burritos"
+   },
+   {
+    "name": "Cream cheese",
+    "price": "$1.50",
+    "applies": "Breakfast Burritos"
+   },
+   {
+    "name": "Peppers & onions",
+    "price": "$1.50",
+    "applies": "Breakfast Burritos"
+   },
+   {
+    "name": "Tofu",
+    "price": "$1.50",
+    "applies": "Breakfast Burritos"
+   },
+   {
+    "name": "Scrambled egg",
+    "price": "$2",
+    "applies": "Breakfast Sandwiches"
+   },
+   {
+    "name": "Flavor",
+    "price": "$0.50",
+    "applies": "Espresso and Specialty Drinks"
+   },
+   {
+    "name": "Roasted chicken",
+    "price": "$3",
+    "applies": "Salads"
+   },
+   {
+    "name": "Tofu",
+    "price": "$3",
+    "applies": "Salads"
+   },
+   {
+    "name": "Pickled serranos",
+    "price": "$0.50",
+    "applies": "Rice Bowls"
+   }
+  ]
+ },
+ "athens|Ginger Asian Kitchen": {
+  "source": "https://order.gingerathens.com/menu",
+  "addons": [
+   {
+    "name": "Eel sauce",
+    "price": "$0.75",
+    "applies": "all"
+   },
+   {
+    "name": "Spicy mayo sauce",
+    "price": "$0.75",
+    "applies": "all"
+   },
+   {
+    "name": "Yum yum sauce",
+    "price": "$0.75",
+    "applies": "all"
+   },
+   {
+    "name": "Ginger sauce",
+    "price": "$0.75",
+    "applies": "all"
+   },
+   {
+    "name": "Teriyaki sauce",
+    "price": "$0.75",
+    "applies": "all"
+   },
+   {
+    "name": "General Tso's sauce",
+    "price": "$0.75",
+    "applies": "all"
+   },
+   {
+    "name": "Thai curry sauce",
+    "price": "$0.75",
+    "applies": "all"
+   }
+  ]
+ },
+ "athens|Hot Box Chicken Fingers & Tots": {
+  "source": "https://hotboxathens.com/",
+  "addons": [
+   {
+    "name": "Sauce",
+    "price": "$0.75",
+    "applies": "all"
+   },
+   {
+    "name": "Chicken tender",
+    "price": "$1.89",
+    "applies": "all"
+   }
+  ]
+ },
+ "athens|Little Fish Brewing Company": {
+  "source": "https://docs.google.com/document/d/1fUc-rQ5sJZqlkDB07pieOoIbT2PB-nVFrs5iPyH8mkQ/edit?usp=sharing",
+  "addons": [
+   {
+    "name": "Sub dressed local salad greens",
+    "price": "$3",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Sub sweet potato fries with garlic aioli",
+    "price": "$3",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Substitute blue cheese",
+    "price": "$2",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Substitute Swiss cheese",
+    "price": "$2",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Substitute house beer cheese",
+    "price": "$2",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Bacon jam",
+    "price": "$2",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Sunny egg",
+    "price": "$2",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Local Creekside chevre",
+    "price": "$2",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Anchovy",
+    "price": "$2",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Pub burger",
+    "price": "$6",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Veggie burger",
+    "price": "$5",
+    "applies": "Sandwiches & Salads"
+   },
+   {
+    "name": "Pepperoni (build your own pizza)",
+    "price": "$2",
+    "applies": "Detroit-Style Pizzas"
+   },
+   {
+    "name": "Bacon lardon (build your own pizza)",
+    "price": "$2",
+    "applies": "Detroit-Style Pizzas"
+   },
+   {
+    "name": "Anchovy (build your own pizza)",
+    "price": "$2",
+    "applies": "Detroit-Style Pizzas"
+   },
+   {
+    "name": "House sausage (build your own pizza)",
+    "price": "$2",
+    "applies": "Detroit-Style Pizzas"
+   },
+   {
+    "name": "House ricotta (build your own pizza)",
+    "price": "$2",
+    "applies": "Detroit-Style Pizzas"
+   },
+   {
+    "name": "Mushroom (build your own pizza)",
+    "price": "$1",
+    "applies": "Detroit-Style Pizzas"
+   },
+   {
+    "name": "Kalamata olive (build your own pizza)",
+    "price": "$1",
+    "applies": "Detroit-Style Pizzas"
+   },
+   {
+    "name": "Pickled jalapeño (build your own pizza)",
+    "price": "$1",
+    "applies": "Detroit-Style Pizzas"
+   },
+   {
+    "name": "Pepperoncini (build your own pizza)",
+    "price": "$1",
+    "applies": "Detroit-Style Pizzas"
+   },
+   {
+    "name": "Red onion (build your own pizza)",
+    "price": "$1",
+    "applies": "Detroit-Style Pizzas"
+   },
+   {
+    "name": "Extra meat or cheese (charcuterie)",
+    "price": "$4",
+    "applies": "Bar Snacks & Shareables"
+   },
+   {
+    "name": "Tillamook vanilla ice cream",
+    "price": "$3",
+    "applies": "Desserts"
+   }
+  ],
+  "free_removals": true
+ },
+ "athens|Miller's Chicken": {
+  "source": "https://millerschicken.com/",
+  "addons": [
+   {
+    "name": "Cheese",
+    "price": "$0.30",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Tomato",
+    "price": "$0.25",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Bacon",
+    "price": "$3.00",
+    "applies": "Sandwiches"
+   }
+  ]
+ },
+ "athens|O'Betty's Red Hot": {
+  "source": "https://www.obettys.com/menu.html",
+  "addons": [
+   {
+    "name": "Fresh sauerkraut",
+    "price": "$0.25",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Diced jalapeno peppers",
+    "price": "$0.25",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Fresh tomatoes",
+    "price": "$0.25",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Dill pickle spear",
+    "price": "$0.25",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Chicago sport peppers",
+    "price": "$0.25",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Fresh mixed organic lettuce",
+    "price": "$0.25",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Mayo",
+    "price": "$0.25",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Shredded aged sharp cheddar cheese",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Shredded Big Eye Swiss cheese",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Home-made sweet coleslaw",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Casa Nueva's hot habanero salsa",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Veggie chili sauce",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Spicy meat chili sauce",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Home-made vegetarian baked beans",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Spicy cheese sauce",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Bacon slice",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Bacon bits",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Veggie bacon bits",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Sauteed mushrooms",
+    "price": "$0.75",
+    "applies": "The Hot Dog Menu"
+   },
+   {
+    "name": "Chipotle ranch",
+    "price": "$0.75",
+    "applies": "Fries and Sides"
+   },
+   {
+    "name": "Ranch dressing",
+    "price": "$0.75",
+    "applies": "Fries and Sides"
+   },
+   {
+    "name": "Sour cream",
+    "price": "$0.75",
+    "applies": "Fries and Sides"
+   },
+   {
+    "name": "Wasabi mayonnaise",
+    "price": "$0.75",
+    "applies": "Fries and Sides"
+   },
+   {
+    "name": "Roasted garlic & rosemary mayonnaise",
+    "price": "$0.75",
+    "applies": "Fries and Sides"
+   },
+   {
+    "name": "Jalapeno mustard",
+    "price": "$0.75",
+    "applies": "Fries and Sides"
+   }
+  ]
+ },
+ "athens|Plus 1 Pizza": {
+  "source": "https://cdn.prod.website-files.com/61895cb4664971ff52c82cf7/69a66195476bfd51bc167bfd_Menu-March-2026.pdf",
+  "addons": [
+   {
+    "name": "Extra topping (build your stromboli)",
+    "price": "$1.35",
+    "applies": "Stromboli & Calzones"
+   }
+  ]
+ },
+ "athens|Purple Chopstix": {
+  "source": "https://www.purplechopstix.com/menu",
+  "addons": [
+   {
+    "name": "Upgrade your salad (feta, dried cranberries, candied walnuts)",
+    "price": "$3",
+    "applies": "Starters"
+   }
+  ]
+ },
+ "athens|Shade on State Street": {
+  "source": "https://www.shaderestaurants.com/just-getting-started-3",
+  "addons": [
+   {
+    "name": "Additional topping",
+    "price": "$2.29",
+    "applies": "Pizza"
+   },
+   {
+    "name": "Chicken",
+    "price": "$3.99",
+    "applies": "Pizza"
+   }
+  ]
+ },
+ "athens|The Pub": {
+  "source": "https://www.thepubathens.com/menu.html",
+  "addons": [
+   {
+    "name": "Ranch or bleu cheese",
+    "price": "$0.50",
+    "applies": "Nibblers"
+   }
+  ]
+ }
+}

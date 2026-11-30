@@ -1,0 +1,892 @@
+{
+ "oxford|Bagel & Deli Shop": {
+  "source": "https://www.bagelanddeli.com/uploads/1/3/7/0/13702275/2026_fall_semester_menu.pdf",
+  "addons": [
+   {
+    "name": "Extra meat",
+    "price": "$2.00",
+    "applies": "all"
+   },
+   {
+    "name": "Extra cheese",
+    "price": "$1.25",
+    "applies": "all"
+   },
+   {
+    "name": "Fresh avocado",
+    "price": "$1.25",
+    "applies": "all"
+   },
+   {
+    "name": "Banana peppers",
+    "price": "$0.25",
+    "applies": "all"
+   },
+   {
+    "name": "Cucumbers",
+    "price": "$0.25",
+    "applies": "all"
+   },
+   {
+    "name": "Green peppers",
+    "price": "$0.25",
+    "applies": "all"
+   },
+   {
+    "name": "Onions",
+    "price": "$0.25",
+    "applies": "all"
+   },
+   {
+    "name": "Pickles",
+    "price": "$0.25",
+    "applies": "all"
+   },
+   {
+    "name": "Spinach",
+    "price": "$0.25",
+    "applies": "all"
+   },
+   {
+    "name": "Tomatoes",
+    "price": "$0.25",
+    "applies": "all"
+   }
+  ]
+ },
+ "oxford|Mac & Joe's": {
+  "source": "https://irp.cdn-website.com/c1092a55/files/uploaded/MJMenu2025.pdf",
+  "addons": [
+   {
+    "name": "Bacon",
+    "price": "$1",
+    "applies": "Chargrilled Steakburgers"
+   },
+   {
+    "name": "Substitute French fries for chips",
+    "price": "$3",
+    "applies": "Chargrilled Steakburgers"
+   },
+   {
+    "name": "Substitute tater tots for chips",
+    "price": "$3",
+    "applies": "Chargrilled Steakburgers"
+   },
+   {
+    "name": "Substitute side salad for chips",
+    "price": "$3",
+    "applies": "Chargrilled Steakburgers"
+   },
+   {
+    "name": "Substitute onion rings for chips",
+    "price": "$4",
+    "applies": "Chargrilled Steakburgers"
+   },
+   {
+    "name": "Substitute mac & cheese for chips",
+    "price": "$5",
+    "applies": "Chargrilled Steakburgers"
+   },
+   {
+    "name": "Substitute French fries for chips",
+    "price": "$3",
+    "applies": "Subs & Sandwiches"
+   },
+   {
+    "name": "Substitute tater tots for chips",
+    "price": "$3",
+    "applies": "Subs & Sandwiches"
+   },
+   {
+    "name": "Substitute side salad for chips",
+    "price": "$3",
+    "applies": "Subs & Sandwiches"
+   },
+   {
+    "name": "Substitute onion rings for chips",
+    "price": "$4",
+    "applies": "Subs & Sandwiches"
+   },
+   {
+    "name": "Substitute mac & cheese for chips",
+    "price": "$5",
+    "applies": "Subs & Sandwiches"
+   },
+   {
+    "name": "Guacamole (fish tacos)",
+    "price": "$2",
+    "applies": "Starters"
+   },
+   {
+    "name": "Large blue cheese or ranch",
+    "price": "$0.89",
+    "applies": "Mac's Famous Wings"
+   }
+  ]
+ },
+ "oxford|Left Field Tavern": {
+  "source": "https://leftfieldtavern.com/",
+  "addons": [
+   {
+    "name": "Bacon",
+    "price": "$1.99",
+    "applies": "Hand‑Pattied Burgers"
+   },
+   {
+    "name": "Substitute any side",
+    "price": "$2",
+    "applies": "Hand‑Pattied Burgers"
+   },
+   {
+    "name": "Substitute any side",
+    "price": "$2",
+    "applies": "Wraps & Sandwiches"
+   },
+   {
+    "name": "Extra sauce",
+    "price": "$0.59",
+    "applies": "Tavern Wings"
+   },
+   {
+    "name": "Smoked chicken",
+    "price": "$5",
+    "applies": "Soup & Salad"
+   },
+   {
+    "name": "Salmon",
+    "price": "$8",
+    "applies": "Soup & Salad"
+   },
+   {
+    "name": "Smoked chicken or BBQ pulled pork (cheese quesadilla)",
+    "price": "$5",
+    "applies": "Appetizers"
+   },
+   {
+    "name": "House cheese (chips & salsa)",
+    "price": "$2",
+    "applies": "Appetizers"
+   }
+  ]
+ },
+ "oxford|SoHi Grilled Sandwiches": {
+  "source": "https://www.sohisandwich.com/",
+  "addons": [
+   {
+    "name": "Extra large fried egg",
+    "price": "$1.49",
+    "applies": "Create Your Own Grilled Sandwich"
+   },
+   {
+    "name": "Applewood smoked bacon",
+    "price": "$1.49",
+    "applies": "Create Your Own Grilled Sandwich"
+   },
+   {
+    "name": "Extra cheese",
+    "price": "$0.79",
+    "applies": "Create Your Own Grilled Sandwich"
+   },
+   {
+    "name": "Add chips & a drink",
+    "price": "$3.99",
+    "applies": "Signature SoHi Subs"
+   },
+   {
+    "name": "Add SoHi fries & a drink",
+    "price": "$4.79",
+    "applies": "Signature SoHi Subs"
+   },
+   {
+    "name": "Add side chopped salad & a drink",
+    "price": "$6.79",
+    "applies": "Signature SoHi Subs"
+   }
+  ]
+ },
+ "oxford|Fiesta Charra": {
+  "source": "https://fiesta-charra.com/menu/",
+  "addons": [
+   {
+    "name": "Sour cream",
+    "price": "$1.99",
+    "applies": "all"
+   },
+   {
+    "name": "Shredded cheese",
+    "price": "$1.99",
+    "applies": "all"
+   },
+   {
+    "name": "Sliced avocado",
+    "price": "$3.99",
+    "applies": "all"
+   },
+   {
+    "name": "Pico de gallo",
+    "price": "$2.50",
+    "applies": "all"
+   },
+   {
+    "name": "Tortillas (3)",
+    "price": "$1.50",
+    "applies": "all"
+   },
+   {
+    "name": "Rice or beans",
+    "price": "$2.99",
+    "applies": "all"
+   },
+   {
+    "name": "Jalapeños toreados",
+    "price": "$4.99",
+    "applies": "all"
+   },
+   {
+    "name": "Cheese dip",
+    "price": "$3.99",
+    "applies": "all"
+   },
+   {
+    "name": "Guacamole",
+    "price": "$3.99",
+    "applies": "all"
+   }
+  ]
+ },
+ "oxford|El Burrito Loco": {
+  "source": "https://storage.googleapis.com/msgsndr/yq5P7QOjNHGrAZMLiRY8/media/68f64f47b00f7503cf5cfa78.pdf",
+  "addons": [
+   {
+    "name": "Sour cream",
+    "price": "$1.75",
+    "applies": "all"
+   },
+   {
+    "name": "Pico de gallo",
+    "price": "$1.99",
+    "applies": "all"
+   },
+   {
+    "name": "Jalapeños",
+    "price": "$1.75",
+    "applies": "all"
+   },
+   {
+    "name": "Homemade hot sauce",
+    "price": "$1.99",
+    "applies": "all"
+   },
+   {
+    "name": "Shredded cheese",
+    "price": "$2.25",
+    "applies": "all"
+   },
+   {
+    "name": "Tortillas (3)",
+    "price": "$1.50",
+    "applies": "all"
+   },
+   {
+    "name": "Rice, black beans or refried beans",
+    "price": "$3.25",
+    "applies": "all"
+   },
+   {
+    "name": "Grilled or fried shrimp (6)",
+    "price": "$3.99",
+    "applies": "all"
+   }
+  ]
+ },
+ "oxford|Oxford Sushi King": {
+  "source": "https://oxfordsushiking.com/food-menu",
+  "addons": [
+   {
+    "name": "Substitute soy paper",
+    "price": "$1.00",
+    "applies": "Regular Rolls"
+   },
+   {
+    "name": "Cream cheese",
+    "price": "$1.00",
+    "applies": "Regular Rolls"
+   },
+   {
+    "name": "Side spicy mayo",
+    "price": "$1.00",
+    "applies": "Regular Rolls"
+   },
+   {
+    "name": "Side eel sauce",
+    "price": "$1.00",
+    "applies": "Regular Rolls"
+   },
+   {
+    "name": "Cream cheese",
+    "price": "$1.00",
+    "applies": "Special Premium Rolls"
+   }
+  ]
+ },
+ "oxford|Patterson's Cafe": {
+  "source": "https://pattersonscafe.com/breakfast/",
+  "addons": [
+   {
+    "name": "Spinach",
+    "price": "$1.00",
+    "applies": "Eggs Benedict"
+   },
+   {
+    "name": "Tomato slices",
+    "price": "$1.00",
+    "applies": "Eggs Benedict"
+   },
+   {
+    "name": "Avocado",
+    "price": "$1.00",
+    "applies": "Eggs Benedict"
+   },
+   {
+    "name": "Substitute gluten-free toast or roll",
+    "price": "$2.00",
+    "applies": "Eggs Benedict"
+   },
+   {
+    "name": "Extra egg",
+    "price": "$2.00",
+    "applies": "Specialties"
+   },
+   {
+    "name": "Bacon, sausage, turkey sausage, turkey or ham",
+    "price": "$2.75",
+    "applies": "Specialties"
+   },
+   {
+    "name": "Veggie mix",
+    "price": "$2.50",
+    "applies": "Specialties"
+   },
+   {
+    "name": "Avocado",
+    "price": "$2.50",
+    "applies": "Specialties"
+   },
+   {
+    "name": "Homefries",
+    "price": "$1.00",
+    "applies": "Specialties"
+   },
+   {
+    "name": "Fresh spinach",
+    "price": "$1.00",
+    "applies": "Specialties"
+   },
+   {
+    "name": "Peppers, onions, tomatoes, mushrooms or jalapenos (each)",
+    "price": "$0.50",
+    "applies": "Specialties"
+   },
+   {
+    "name": "Cheese",
+    "price": "$1.00",
+    "applies": "Specialties"
+   },
+   {
+    "name": "Substitute egg whites",
+    "price": "$1.00",
+    "applies": "Specialties"
+   },
+   {
+    "name": "Strawberries",
+    "price": "$2.00",
+    "applies": "Pancakes"
+   },
+   {
+    "name": "Bananas",
+    "price": "$2.00",
+    "applies": "Pancakes"
+   },
+   {
+    "name": "Whipped cream",
+    "price": "$1.00",
+    "applies": "Pancakes"
+   },
+   {
+    "name": "Pure Vermont maple syrup",
+    "price": "$2.50",
+    "applies": "Pancakes"
+   },
+   {
+    "name": "Gluten-free pancake (each cake)",
+    "price": "$1.50",
+    "applies": "Pancakes"
+   },
+   {
+    "name": "Salmon filet (6 oz.)",
+    "price": "$9.00",
+    "applies": "Salads"
+   },
+   {
+    "name": "Chicken breast (6 oz.)",
+    "price": "$6.00",
+    "applies": "Salads"
+   },
+   {
+    "name": "Diced hot bacon (4 oz.)",
+    "price": "$4.00",
+    "applies": "Salads"
+   },
+   {
+    "name": "Chunky avocado",
+    "price": "$5.00",
+    "applies": "Salads"
+   },
+   {
+    "name": "Housemade chicken salad",
+    "price": "$5.00",
+    "applies": "Salads"
+   },
+   {
+    "name": "Housemade tuna salad",
+    "price": "$6.00",
+    "applies": "Salads"
+   },
+   {
+    "name": "Substitute spinach",
+    "price": "$1.00",
+    "applies": "Salads"
+   }
+  ]
+ },
+ "oxford|Paesano's Pasta House": {
+  "source": "https://paesanospastahouse.com/menu-page/",
+  "addons": [
+   {
+    "name": "Gorgonzola or anchovies (small salad)",
+    "price": "$2",
+    "applies": "Insalata"
+   },
+   {
+    "name": "Sautéed chicken",
+    "price": "$6",
+    "applies": "Insalata"
+   },
+   {
+    "name": "Shrimp or calamari",
+    "price": "$9",
+    "applies": "Insalata"
+   },
+   {
+    "name": "Salmon filet",
+    "price": "$14",
+    "applies": "Insalata"
+   },
+   {
+    "name": "Substitute Caesar salad for side salad",
+    "price": "$2",
+    "applies": "all"
+   },
+   {
+    "name": "Substitute soup du jour bowl for side salad",
+    "price": "$4",
+    "applies": "all"
+   },
+   {
+    "name": "Substitute gnocchi",
+    "price": "$1",
+    "applies": "all"
+   },
+   {
+    "name": "Substitute gluten-free penne",
+    "price": "$4",
+    "applies": "all"
+   },
+   {
+    "name": "Substitute risotto",
+    "price": "$2",
+    "applies": "all"
+   },
+   {
+    "name": "Additional vegetable or cheese (each)",
+    "price": "$2",
+    "applies": "all"
+   },
+   {
+    "name": "2 meatballs or 2 sausage links",
+    "price": "$7",
+    "applies": "all"
+   },
+   {
+    "name": "Side red sauce",
+    "price": "$1",
+    "applies": "all"
+   },
+   {
+    "name": "Side alfredo",
+    "price": "$3",
+    "applies": "all"
+   },
+   {
+    "name": "Extra bread basket (after first two)",
+    "price": "$3",
+    "applies": "all"
+   }
+  ]
+ },
+ "oxford|Steinkeller": {
+  "source": "https://irp.cdn-website.com/c9cc961d/files/uploaded/DinnerMenu082026FINAL.pdf",
+  "addons": [
+   {
+    "name": "Bacon",
+    "price": "$1",
+    "applies": "Burgers"
+   },
+   {
+    "name": "Substitute fries for chips",
+    "price": "$3",
+    "applies": "Burgers"
+   },
+   {
+    "name": "Substitute side Caesar or Keller salad for chips",
+    "price": "$3",
+    "applies": "Burgers"
+   },
+   {
+    "name": "Bacon",
+    "price": "$1",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Substitute fries for chips",
+    "price": "$3",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Substitute side Caesar or Keller salad for chips",
+    "price": "$3",
+    "applies": "Sandwiches"
+   }
+  ]
+ },
+ "oxford|LaRosa's Pizza": {
+  "source": "https://www.larosas.com/pdf/ToGo.pdf?v=2026.10",
+  "addons": [
+   {
+    "name": "Extra topping (8\" small pizza)",
+    "price": "$1.00",
+    "applies": "Specialty Pizza"
+   },
+   {
+    "name": "Bacon",
+    "price": "$3.29",
+    "applies": "Hoagys"
+   },
+   {
+    "name": "Bacon (tossed salad)",
+    "price": "$1.20",
+    "applies": "Soups & Salads"
+   },
+   {
+    "name": "Extra dipping sauce",
+    "price": "$0.75",
+    "applies": "Starters"
+   }
+  ]
+ },
+ "oxford|Bello Wood Fired Pizza": {
+  "source": "https://www.bellopizzastudio.com/_files/ugd/d3c3fc_bd5ecff0b82f49cbb7635c4688f94b78.pdf",
+  "addons": [
+   {
+    "name": "Pepperoni",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Sweet Italian sausage",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Spicy Italian sausage",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Prosciutto",
+    "price": "$3.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Hot goetta",
+    "price": "$3.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Meatballs",
+    "price": "$3.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Roma tomato",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Red onion",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Jalapeño",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Baby portobello",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Basil leaves",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Kalamata olives",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Pepperoncini",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Capers",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Fresh mozzarella",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Hot honey",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Tzatziki sauce",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Feta cheese",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Goat cheese",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Side of ranch",
+    "price": "$2.00",
+    "applies": "Specialty Pizzas"
+   }
+  ]
+ },
+ "oxford|Bruno's Pizza": {
+  "source": "https://orderbrunospizza.com/oxford-bruno-s-pizza-food-menu",
+  "addons": [
+   {
+    "name": "Extra dipping sauce (garlic, cheese or pizza)",
+    "price": "$1.50",
+    "applies": "Specialty Pizza"
+   }
+  ]
+ },
+ "oxford|Chop Bento": {
+  "source": "https://www.chopbento.com/menu/",
+  "addons": [
+   {
+    "name": "Upgrade to fried rice",
+    "price": "$2",
+    "applies": "Japanese Bento Set"
+   },
+   {
+    "name": "Upgrade to fried udon",
+    "price": "$3",
+    "applies": "Japanese Bento Set"
+   }
+  ]
+ },
+ "oxford|Ramen Hachi": {
+  "source": "https://ramenhachi.com/",
+  "addons": [
+   {
+    "name": "Extra noodle",
+    "price": "$4.00",
+    "applies": "Ramen"
+   },
+   {
+    "name": "Chashu",
+    "price": "$4.00",
+    "applies": "Ramen"
+   },
+   {
+    "name": "Ajitama",
+    "price": "$1.00",
+    "applies": "Ramen"
+   },
+   {
+    "name": "Menma",
+    "price": "$1.50",
+    "applies": "Ramen"
+   },
+   {
+    "name": "Wakame",
+    "price": "$1.00",
+    "applies": "Ramen"
+   },
+   {
+    "name": "Nori",
+    "price": "$0.50",
+    "applies": "Ramen"
+   },
+   {
+    "name": "Corn",
+    "price": "$1.00",
+    "applies": "Ramen"
+   },
+   {
+    "name": "Narutomaki",
+    "price": "$0.75",
+    "applies": "Ramen"
+   },
+   {
+    "name": "Scallion",
+    "price": "$0.25",
+    "applies": "Ramen"
+   },
+   {
+    "name": "Brown sugar jelly",
+    "price": "$0.95",
+    "applies": "Drinks"
+   },
+   {
+    "name": "Amber bubble",
+    "price": "$0.95",
+    "applies": "Drinks"
+   },
+   {
+    "name": "Nata jelly",
+    "price": "$0.95",
+    "applies": "Drinks"
+   },
+   {
+    "name": "Peach jelly",
+    "price": "$0.95",
+    "applies": "Drinks"
+   },
+   {
+    "name": "Crystal pearl",
+    "price": "$0.95",
+    "applies": "Drinks"
+   },
+   {
+    "name": "Yogurt boba",
+    "price": "$0.95",
+    "applies": "Drinks"
+   },
+   {
+    "name": "Peach boba",
+    "price": "$0.95",
+    "applies": "Drinks"
+   },
+   {
+    "name": "Mango boba",
+    "price": "$0.95",
+    "applies": "Drinks"
+   },
+   {
+    "name": "Strawberry boba",
+    "price": "$0.95",
+    "applies": "Drinks"
+   }
+  ]
+ },
+ "oxford|Sorriso Osteria + Bar": {
+  "source": "https://sorrisooxford.com/data/menu.js",
+  "addons": [
+   {
+    "name": "Additional cheese",
+    "price": "$2.50",
+    "applies": "Pizza"
+   },
+   {
+    "name": "Pepperoni",
+    "price": "$3",
+    "applies": "Pizza"
+   },
+   {
+    "name": "Chicken",
+    "price": "$3.50",
+    "applies": "Pizza"
+   },
+   {
+    "name": "Steak",
+    "price": "$5.50",
+    "applies": "Pizza"
+   },
+   {
+    "name": "Bacon",
+    "price": "$3",
+    "applies": "Pizza"
+   },
+   {
+    "name": "Sausage",
+    "price": "$3.50",
+    "applies": "Pizza"
+   }
+  ]
+ },
+ "oxford|Spring Street Treats": {
+  "source": "https://www.springstreettreats.com/menu",
+  "addons": [
+   {
+    "name": "Additional sauce",
+    "price": "$0.99",
+    "applies": "Mix-Ups"
+   },
+   {
+    "name": "Additional standard topping",
+    "price": "$1.49",
+    "applies": "Mix-Ups"
+   },
+   {
+    "name": "Additional premium topping",
+    "price": "$1.99",
+    "applies": "Mix-Ups"
+   },
+   {
+    "name": "Shot of whipped cream",
+    "price": "$0.50",
+    "applies": "Shakes & Malts"
+   },
+   {
+    "name": "Mix in vanilla soft serve",
+    "price": "$1.50",
+    "applies": "Shaved Ice"
+   },
+   {
+    "name": "Add vanilla soft serve",
+    "price": "$1.50",
+    "applies": "Smoothies"
+   }
+  ]
+ }
+}

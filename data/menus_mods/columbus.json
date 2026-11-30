@@ -1,0 +1,827 @@
+{
+ "columbus|The O on Lane": {
+  "source": "https://theoonlane.com/columbus-osu-campus-the-o-on-lane-food-menu",
+  "addons": [
+   {
+    "name": "Substitute onion rings",
+    "price": "$1.00",
+    "applies": "Wraps"
+   },
+   {
+    "name": "Substitute onion rings",
+    "price": "$1.00",
+    "applies": "Handhelds & More"
+   },
+   {
+    "name": "Chicken",
+    "price": "$3.00",
+    "applies": "Salads"
+   },
+   {
+    "name": "Steak",
+    "price": "$3.00",
+    "applies": "Salads"
+   },
+   {
+    "name": "Side of Mike's Hot Honey",
+    "price": "$3.00",
+    "applies": "Wings"
+   },
+   {
+    "name": "Side of Mike's Hot Honey",
+    "price": "$3.00",
+    "applies": "Wood Fired Pizza - Classic"
+   },
+   {
+    "name": "Side of Mike's Hot Honey",
+    "price": "$3.00",
+    "applies": "Wood Fired Pizza - Specialty"
+   },
+   {
+    "name": "Chicken (Will & Max's Spinach pizza)",
+    "price": "$3.00",
+    "applies": "Wood Fired Pizza - Classic"
+   },
+   {
+    "name": "Side of cheese (Chips & Salsa)",
+    "price": "$3.00",
+    "applies": "Appetizers"
+   },
+   {
+    "name": "Extra dressing",
+    "price": "$2.00",
+    "applies": "all"
+   },
+   {
+    "name": "Spicy ranch",
+    "price": "$2.00",
+    "applies": "all"
+   },
+   {
+    "name": "Nacho cheese",
+    "price": "$3.00",
+    "applies": "all"
+   },
+   {
+    "name": "Salsa",
+    "price": "$3.00",
+    "applies": "all"
+   }
+  ]
+ },
+ "columbus|City Tavern": {
+  "source": "https://citytaverncolumbus.com/columbus-italian-village-city-tavern-food-menu",
+  "addons": [
+   {
+    "name": "Sub Impossible Burger (loaded fries, nachos)",
+    "price": "$3.00",
+    "applies": "Shareables"
+   },
+   {
+    "name": "Bacon (Mac and Cheese)",
+    "price": "$2.00",
+    "applies": "Shareables"
+   },
+   {
+    "name": "Buffalo chicken (Mac and Cheese)",
+    "price": "$3.00",
+    "applies": "Shareables"
+   },
+   {
+    "name": "Smoked pulled pork (Mac and Cheese)",
+    "price": "$4.00",
+    "applies": "Shareables"
+   },
+   {
+    "name": "Peppers and onions (Tavern Quesadilla)",
+    "price": "$2.00",
+    "applies": "Shareables"
+   },
+   {
+    "name": "Extra sauce",
+    "price": "$0.50",
+    "applies": "Chicken Wings, Drums & Fingers"
+   },
+   {
+    "name": "Chicken (Fresh Veggie Greek Wrap)",
+    "price": "$3.00",
+    "applies": "Specialty Sandwiches & Wraps"
+   },
+   {
+    "name": "Bacon & tomato (grilled cheese)",
+    "price": "$2.00",
+    "applies": "Specialty Sandwiches & Wraps"
+   }
+  ]
+ },
+ "columbus|Adriatico's": {
+  "source": "https://adriaticososu.com/columbus/menu/",
+  "addons": [
+   {
+    "name": "Additional topping (personal 8\" pizza)",
+    "price": "$1.00",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Premium topping (personal 8\" pizza)",
+    "price": "$1.25",
+    "applies": "Specialty Pizzas"
+   },
+   {
+    "name": "Pizza topping on fries or tots (side)",
+    "price": "$1.00",
+    "applies": "Appetizers"
+   },
+   {
+    "name": "Substitute fries or tots for chips",
+    "price": "$2.00",
+    "applies": "Subs"
+   },
+   {
+    "name": "Extra cheese",
+    "price": "$1.25",
+    "applies": "Subs"
+   },
+   {
+    "name": "Extra meat",
+    "price": "$3.00",
+    "applies": "Subs"
+   },
+   {
+    "name": "Extra cheese (small salad)",
+    "price": "$1.00",
+    "applies": "Salads"
+   },
+   {
+    "name": "Extra meat (small salad)",
+    "price": "$2.50",
+    "applies": "Salads"
+   },
+   {
+    "name": "Extra dressing",
+    "price": "$0.65",
+    "applies": "Salads"
+   }
+  ]
+ },
+ "columbus|Local Cantina": {
+  "source": "https://www.localcantina.com/menu",
+  "addons": [
+   {
+    "name": "Make it weezy style",
+    "price": "$1.50",
+    "applies": "HOUSE TACOS"
+   },
+   {
+    "name": "Make it a chimi",
+    "price": "$2.00",
+    "applies": "BURRITOS"
+   },
+   {
+    "name": "Covered in queso",
+    "price": "$1.00",
+    "applies": "BURRITOS"
+   },
+   {
+    "name": "Smothered in red or green sauce",
+    "price": "$1.00",
+    "applies": "BURRITOS"
+   },
+   {
+    "name": "Sub steak (fajita burrito)",
+    "price": "$2.00",
+    "applies": "BURRITOS"
+   },
+   {
+    "name": "Steak (fajitas)",
+    "price": "$4.00",
+    "applies": "PLATES"
+   },
+   {
+    "name": "Hot chicken",
+    "price": "$1.00",
+    "applies": "BYOB"
+   },
+   {
+    "name": "Crispy cauliflower",
+    "price": "$2.00",
+    "applies": "BYOB"
+   },
+   {
+    "name": "Barbacoa",
+    "price": "$2.00",
+    "applies": "BYOB"
+   },
+   {
+    "name": "Baja shrimp",
+    "price": "$3.00",
+    "applies": "BYOB"
+   },
+   {
+    "name": "Steak",
+    "price": "$4.00",
+    "applies": "BYOB"
+   },
+   {
+    "name": "Extra sauce",
+    "price": "$1.00",
+    "applies": "BYOB"
+   },
+   {
+    "name": "Guacamole",
+    "price": "$2.00",
+    "applies": "BYOB"
+   },
+   {
+    "name": "Jalapeño slaw",
+    "price": "$1.00",
+    "applies": "BYOB"
+   },
+   {
+    "name": "Extra toppings",
+    "price": "$1.00",
+    "applies": "BYOB"
+   },
+   {
+    "name": "Grilled chicken (Cantina Chopped Salad)",
+    "price": "$5.00",
+    "applies": "LUNCH"
+   },
+   {
+    "name": "Chorizo (brunch skillet)",
+    "price": "$2.00",
+    "applies": "BRUNCH"
+   },
+   {
+    "name": "Extra toppings (brunch skillet)",
+    "price": "$1.00",
+    "applies": "BRUNCH"
+   }
+  ]
+ },
+ "columbus|Hubbard Grille": {
+  "source": "https://www.hubbardgrille.com/menus",
+  "addons": [
+   {
+    "name": "Chicken",
+    "price": "$8.00",
+    "applies": "Soup & Salads"
+   },
+   {
+    "name": "Shrimp",
+    "price": "$11.00",
+    "applies": "Soup & Salads"
+   },
+   {
+    "name": "Salmon",
+    "price": "$13.00",
+    "applies": "Soup & Salads"
+   },
+   {
+    "name": "Sesame marinated tuna",
+    "price": "$12.00",
+    "applies": "Soup & Salads"
+   },
+   {
+    "name": "Anchovies (Caesar Salad)",
+    "price": "$2.00",
+    "applies": "Soup & Salads"
+   },
+   {
+    "name": "Sub sweet potato fries",
+    "price": "$2.00",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Sub Hub fries",
+    "price": "$2.00",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Sub mac & cheese",
+    "price": "$3.00",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Chicken (Butternut Squash Ravioli)",
+    "price": "$8.00",
+    "applies": "Entrées"
+   },
+   {
+    "name": "Shrimp",
+    "price": "$11.00",
+    "applies": "From The Grille"
+   },
+   {
+    "name": "Herb compound butter",
+    "price": "$2.00",
+    "applies": "From The Grille"
+   },
+   {
+    "name": "Bourbon demi glaze",
+    "price": "$3.00",
+    "applies": "From The Grille"
+   },
+   {
+    "name": "Short rib (Breakfast Poutine)",
+    "price": "$7.00",
+    "applies": "Breakfast"
+   },
+   {
+    "name": "Egg (Breakfast Poutine)",
+    "price": "$5.00",
+    "applies": "Breakfast"
+   }
+  ]
+ },
+ "columbus|Arch City Tavern": {
+  "source": "https://archcitytavern.com/food-menu/",
+  "addons": [
+   {
+    "name": "Grilled salmon",
+    "price": "$9.00",
+    "applies": "Soups & Salads"
+   },
+   {
+    "name": "Grilled Amish chicken",
+    "price": "$7.00",
+    "applies": "Soups & Salads"
+   },
+   {
+    "name": "Honey, goat cheese and dried cranberries (Brussels sprouts)",
+    "price": "$3.00",
+    "applies": "Snacks & Sides"
+   }
+  ]
+ },
+ "columbus|Press Grill": {
+  "source": "https://pressgrill.net/our-menu/",
+  "addons": [
+   {
+    "name": "Spicy chicken (Quesadilla)",
+    "price": "$3.50",
+    "applies": "Appetizers"
+   },
+   {
+    "name": "Grilled chicken (salads)",
+    "price": "$5.00",
+    "applies": "Appetizers"
+   },
+   {
+    "name": "Tilapia (salads)",
+    "price": "$5.00",
+    "applies": "Appetizers"
+   },
+   {
+    "name": "Salmon (salads)",
+    "price": "$9.00",
+    "applies": "Appetizers"
+   },
+   {
+    "name": "Steak (salads)",
+    "price": "$9.00",
+    "applies": "Appetizers"
+   },
+   {
+    "name": "Bleu crumbles (NY Strip Steak)",
+    "price": "$2.00",
+    "applies": "Daily Features"
+   },
+   {
+    "name": "Grilled onions (NY Strip Steak)",
+    "price": "$2.00",
+    "applies": "Daily Features"
+   },
+   {
+    "name": "Mushrooms (NY Strip Steak)",
+    "price": "$2.00",
+    "applies": "Daily Features"
+   },
+   {
+    "name": "Small greens salad",
+    "price": "$5.50",
+    "applies": "all"
+   },
+   {
+    "name": "Bacon (burgers, Grilled Havarti)",
+    "price": "$2.00",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Bacon (Fried Egg Sandwich)",
+    "price": "$1.00",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Coney sauce + cheese + onion (hot dog)",
+    "price": "$1.75",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Kraut, relish or peppers (hot dog)",
+    "price": "$0.80",
+    "applies": "Sandwiches"
+   },
+   {
+    "name": "Veggie topping (mushrooms, tomatoes, red onions, black olives, peppers)",
+    "price": "$2.00",
+    "applies": "Pizzas"
+   },
+   {
+    "name": "Premium topping (pepperoni, sausage, spicy chicken, salami, roma tomatoes, portobello)",
+    "price": "$2.50",
+    "applies": "Pizzas"
+   }
+  ]
+ },
+ "columbus|Forno Kitchen + Bar": {
+  "source": "https://fornoshortnorth.com/wp-content/uploads/Forno_Dinner-10.8.pdf",
+  "addons": [
+   {
+    "name": "Gluten-free crust",
+    "price": "$3.00",
+    "applies": "PIZZA"
+   },
+   {
+    "name": "Vegan cheese",
+    "price": "$2.00",
+    "applies": "PIZZA"
+   },
+   {
+    "name": "Whipped ricotta",
+    "price": "$3.00",
+    "applies": "PIZZA"
+   },
+   {
+    "name": "Sicilian hot honey",
+    "price": "$1.00",
+    "applies": "PIZZA"
+   },
+   {
+    "name": "Garlic parmesan fries",
+    "price": "$2.00",
+    "applies": "SANDWICHES"
+   },
+   {
+    "name": "Substitute Alfredo (Pasta Forno)",
+    "price": "$2.00",
+    "applies": "MAINS"
+   },
+   {
+    "name": "Chicken (Pasta Forno)",
+    "price": "$7.00",
+    "applies": "MAINS"
+   },
+   {
+    "name": "Salmon (Pasta Forno)",
+    "price": "$9.00",
+    "applies": "MAINS"
+   },
+   {
+    "name": "Shrimp (Pasta Forno)",
+    "price": "$8.00",
+    "applies": "MAINS"
+   },
+   {
+    "name": "Meatballs (Pasta Forno)",
+    "price": "$7.00",
+    "applies": "MAINS"
+   },
+   {
+    "name": "Sub gluten-free pasta",
+    "price": "$3.00",
+    "applies": "MAINS"
+   },
+   {
+    "name": "Roasted beets",
+    "price": "$5.00",
+    "applies": "SOUP+SALAD"
+   },
+   {
+    "name": "Chicken",
+    "price": "$7.00",
+    "applies": "SOUP+SALAD"
+   },
+   {
+    "name": "Salmon",
+    "price": "$9.00",
+    "applies": "SOUP+SALAD"
+   },
+   {
+    "name": "Shrimp",
+    "price": "$8.00",
+    "applies": "SOUP+SALAD"
+   }
+  ]
+ },
+ "columbus|Heirloom Cafe": {
+  "source": "https://www.theheirloomcafe.com/_files/ugd/8f5fbf_6506d92407b345019e3d6afbdde897bd.pdf",
+  "addons": [
+   {
+    "name": "Sausage, bacon or vegan sausage (egg sammie)",
+    "price": "$2.00",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Sub a bagel for bread (egg sammie)",
+    "price": "$1.00",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Egg (vegan burrito)",
+    "price": "$1.50",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Cheese (vegan burrito)",
+    "price": "$0.50",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Cream cheese (bagel)",
+    "price": "$2.00",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Butter (bagel)",
+    "price": "$2.00",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Peanut butter (bagel)",
+    "price": "$1.50",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Seasonal jam (bagel)",
+    "price": "$0.75",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Regular or almond milk (granola)",
+    "price": "$1.00",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Oat milk (granola)",
+    "price": "$2.50",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Greek vanilla yogurt (granola)",
+    "price": "$5.00",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Fruit (granola)",
+    "price": "$2.00",
+    "applies": "BREAKFAST & BRUNCH"
+   },
+   {
+    "name": "Chicken breast (salads)",
+    "price": "$4.00",
+    "applies": "LUNCH"
+   },
+   {
+    "name": "Crispy baked tofu (salads)",
+    "price": "$3.00",
+    "applies": "LUNCH"
+   },
+   {
+    "name": "Chicken salad (salads)",
+    "price": "$4.00",
+    "applies": "LUNCH"
+   },
+   {
+    "name": "Fruit, soup or potato salad as side (sandwiches & wraps)",
+    "price": "$1.00",
+    "applies": "LUNCH"
+   }
+  ]
+ },
+ "columbus|Native Cold Pressed": {
+  "source": "https://www.nativecoldpressed.com/_files/ugd/1b30b5_d8149745a64e4d838f2ddc0ef1f42c85.pdf",
+  "addons": [
+   {
+    "name": "Honey",
+    "price": "$0.75",
+    "applies": "lattes"
+   },
+   {
+    "name": "Maple",
+    "price": "$0.75",
+    "applies": "lattes"
+   },
+   {
+    "name": "Cinnamon",
+    "price": "$0.25",
+    "applies": "lattes"
+   },
+   {
+    "name": "Coffee",
+    "price": "$1.00",
+    "applies": "lattes"
+   },
+   {
+    "name": "Peanut butter (Vanilla Mushroom Coffee)",
+    "price": "$0.75",
+    "applies": "lattes"
+   },
+   {
+    "name": "Almond, cashew or oat mylk (cold brew)",
+    "price": "$0.75",
+    "applies": "all"
+   }
+  ]
+ },
+ "columbus|Bexley Pizza Plus": {
+  "source": "https://www.bexleypizzaplus.com/wp-content/uploads/2025/12/BEXLEY-PIZZA-PLUS-MENU-updated-5_28_23-Google-Docs.pdf",
+  "addons": [
+   {
+    "name": "Extra item (8\" pizza)",
+    "price": "$1.10",
+    "applies": "Specialty Red Pizzas"
+   },
+   {
+    "name": "Extra item (8\" pizza)",
+    "price": "$1.10",
+    "applies": "Specialty White Pizzas"
+   },
+   {
+    "name": "Mike's Hot Honey dipping cup",
+    "price": "$2.95",
+    "applies": "all"
+   },
+   {
+    "name": "Side of red sauce",
+    "price": "$1.50",
+    "applies": "Subs"
+   }
+  ]
+ },
+ "columbus|Union Cafe": {
+  "source": "https://www.unioncafe.com/dinner",
+  "addons": [
+   {
+    "name": "Chicken",
+    "price": "$6.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Shrimp",
+    "price": "$8.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Tofu",
+    "price": "$4.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Salmon",
+    "price": "$10.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Queso (Chips & Salsa)",
+    "price": "$3.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Guac (Chips & Salsa)",
+    "price": "$4.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Adobo chicken (Grande Nachos)",
+    "price": "$4.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Veggie topping (build your own pizza)",
+    "price": "$3.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Meat topping (build your own pizza)",
+    "price": "$3.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Hot honey (pizza)",
+    "price": "$1.50",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Extra cheese (pizza)",
+    "price": "$3.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Fresh mozzarella (pizza)",
+    "price": "$2.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Sub shrimp (Teriyaki or Mediterranean Bowl)",
+    "price": "$4.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Sub salmon (Teriyaki or Mediterranean Bowl)",
+    "price": "$6.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Sub shrimp (Lemon Caper Chicken)",
+    "price": "$2.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Sub salmon (Lemon Caper Chicken)",
+    "price": "$4.00",
+    "applies": "Dinner"
+   },
+   {
+    "name": "Sub pita (Spinach & Artichoke Dip)",
+    "price": "$2.00",
+    "applies": "Dinner"
+   }
+  ]
+ },
+ "columbus|Understory": {
+  "source": "https://www.understorycbus.com/commons",
+  "addons": [
+   {
+    "name": "Tofu",
+    "price": "$6.00",
+    "applies": "SALADS"
+   },
+   {
+    "name": "Chicken",
+    "price": "$6.00",
+    "applies": "SALADS"
+   },
+   {
+    "name": "Vegan chicken",
+    "price": "$6.00",
+    "applies": "SALADS"
+   },
+   {
+    "name": "Salmon",
+    "price": "$9.50",
+    "applies": "SALADS"
+   },
+   {
+    "name": "Tofu",
+    "price": "$6.00",
+    "applies": "MAINS"
+   },
+   {
+    "name": "Chicken",
+    "price": "$6.00",
+    "applies": "MAINS"
+   },
+   {
+    "name": "Vegan chicken",
+    "price": "$6.00",
+    "applies": "MAINS"
+   },
+   {
+    "name": "Salmon",
+    "price": "$9.50",
+    "applies": "MAINS"
+   },
+   {
+    "name": "Bacon",
+    "price": "$3.00",
+    "applies": "SANDWICHES"
+   },
+   {
+    "name": "Cup of soup or seasonal salad as side",
+    "price": "$3.00",
+    "applies": "SANDWICHES"
+   },
+   {
+    "name": "Substitute Impossible patty",
+    "price": "$0.00",
+    "applies": "SANDWICHES"
+   }
+  ]
+ },
+ "columbus|Buckeye Donuts": {
+  "source": "https://buckeyedonuts.com/menu",
+  "addons": [
+   {
+    "name": "Croissant as bread",
+    "price": "$0.25",
+    "applies": "Hot Breakfast Sandwiches"
+   },
+   {
+    "name": "Feta or cheddar cheese",
+    "price": "$0.50",
+    "applies": "Gyros"
+   }
+  ]
+ }
+}

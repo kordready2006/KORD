@@ -1,4 +1,4 @@
-window.KORD_BUILD = '20261127-233529';
+window.KORD_BUILD = '20261130-161946';
 (function () {
   'use strict';
   var APPNAME = 'Delicious Deals';   /* working name shown on the welcome and school screens; change it here */
@@ -444,7 +444,7 @@ window.KORD_BUILD = '20261127-233529';
     return '<div class="grid">' + DATA.towns.map(function (t) {
       return '<button class="tile' + (t.id === S.town ? ' mine' : '') + '" data-town="' + esc(t.id) + '"><span class="tilehead"><span class="kick">Campus</span><span class="kick rust">Open</span></span>' + badge(t.school) +
         '<span class="tbody2"><span class="tname">' + esc(t.name) + ', Ohio</span><span class="tsub">' + esc(t.school.name) + (t.school.also ? ' · also ' + esc(t.school.also) : '') + '</span></span></button>';
-    }).join('') + '</div><p class="note" style="text-align:center">15 Ohio campuses so far. More coming.</p>';
+    }).join('') + '</div><p class="note" style="text-align:center">' + DATA.towns.length + ' Ohio campuses so far. More coming.</p>';
   }
   /* step 2: cheapest deals for the day */
   var FOODICON = { 'All': '🍽️', 'Pizza': '🍕', 'Burgers': '🍔', 'Wings': '🍗', 'Tacos & burritos': '🌮', 'Subs & sandwiches': '🥪', 'Bowls & salads': '🥗', 'Breakfast & coffee': '☕', 'Sweets': '🍪', 'Other': '🍴' };
@@ -865,21 +865,41 @@ window.KORD_BUILD = '20261127-233529';
   U.orders = U.orders || [];
   function kordFee(sub) { return sub <= 0 ? 0 : sub < 10 ? 0.5 : 1; }   /* KORD's cut per order */
   function usd(n) { return '$' + n.toFixed(2); }
-  var OPTSETS = [[/wing/i, 'Sauce', ['Buffalo', 'BBQ', 'Garlic parm', 'Dry rub']], [/taco|burrito|quesadilla|nacho|bowl/i, 'Protein', ['Chicken', 'Steak', 'Pork', 'Veggie']],
-    [/pizza|slice|calzone|stromboli/i, 'Topping', ['Cheese', 'Pepperoni', 'Sausage', 'Veggie']], [/burger/i, 'Cheese', ['American', 'Cheddar', 'Swiss', 'No cheese']],
-    [/sub\b|sandwich|wrap|gyro|bagel/i, 'Side', ['No side', 'Fries', 'Chips']], [/coffee|latte|tea|boba|smoothie|shake/i, 'Size', ['Small', 'Medium', 'Large']]];
-  function optSet(name) { for (var i = 0; i < OPTSETS.length; i++) if (OPTSETS[i][0].test(name)) return OPTSETS[i]; return null; }
+  /* What is in a dish, read from the restaurant's own description: "Turkey, Swiss, lettuce & mayo on rye" becomes a list
+     the student can untick. Nothing is guessed: a dish with no description has no list. */
+  function ingredients(m) {
+    var d = String(m.d || '').replace(/\([^)]*\)/g, ' ').replace(/\.\s*$/, '');
+    if (!d || m.s === 'Deals') return [];
+    d = d.split(/\.\s+/)[0];
+    var parts = d.split(/\s*[,;]\s*|\s+&\s+|\s+and\s+|\s+with\s+|\s*\+\s*|\s+topped with\s+|\s+served with\s+/i).map(function (x) { return x.replace(/^(and|with|a|an|our|fresh|your choice of)\s+/i, '').trim(); })
+      .filter(function (x) { return x.length >= 3 && x.length <= 38 && !/\d\s?(oz|pc|pcs|pieces?)\b|choice of|served|your|comes|includes?\b|available|ask\b|\$/i.test(x); });
+    var seen = {}; parts = parts.filter(function (x) { var k = x.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+    return parts.length >= 2 ? parts.slice(0, 12).map(function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }) : [];
+  }
+  /* Extras a restaurant publishes a price for, limited to the ones that apply to this dish's part of the menu. */
+  function addonsFor(id, m) { return (((MENUS || {})._mods || {})[id] || []).filter(function (a) { return a.a === 'all' || a.a === m.s; }).slice(0, 14); }
+  function custom(id, m) {
+    var price = priceNum(m.p), adds = addonsFor(id, m), extra = 0, bits = [];
+    Object.keys(S.rm || {}).forEach(function (k) { bits.push('No ' + k.toLowerCase()); });
+    adds.forEach(function (a, i) { if ((S.add || {})[i]) { extra += priceNum(a.p) || 0; bits.push('Add ' + a.n.toLowerCase()); } });
+    return { unit: price == null ? null : Math.round((price + extra) * 100) / 100, extra: extra, text: bits.join(', ') };
+  }
   function cartTotals(lines) { var sub = 0; lines.forEach(function (l) { sub += l.price * l.qty; }); var tax = Math.round(sub * TAX * 100) / 100, base = kordFee(sub), why = U.plus ? 'KORD Plus' : U.waivers > 0 ? 'reward' : '', fee = why ? 0 : base, off = U.credits > 0 && sub > 0 ? 1 : 0; return { sub: sub, tax: tax, fee: fee, feeWhy: base && why, off: off, total: Math.max(0, sub + tax + fee - off), count: lines.reduce(function (a, l) { return a + l.qty; }, 0) }; }
   function orderBox(id, m) {
-    var price = priceNum(m.p), set = optSet(m.n);
-    if (price == null) return '<p class="note">This one has no set price, so order it at the restaurant.</p>';
-    if (set && set[2].indexOf(S.opt) < 0) S.opt = set[2][0];
-    var q = S.qty || 1;
-    return '<div class="orderbox"><span class="demo">Demo order</span>' +
-      (set ? '<span class="lab">' + set[1] + '</span><div class="opts">' + set[2].map(function (o) { return '<button class="opt" data-opt="' + esc(o) + '" aria-pressed="' + (S.opt === o) + '">' + esc(o) + '</button>'; }).join('') + '</div>' : '') +
+    var price = priceNum(m.p), parts = ingredients(m), adds = addonsFor(id, m), c = custom(id, m), q = S.qty || 1, can = price != null;
+    var h = '';
+    if (parts.length) h += '<span class="lab">What is in it' + (can ? ' · tap to leave something off' : '') + '</span><div class="opts">' + parts.map(function (x) {
+      var off = !!(S.rm || {})[x];
+      return can ? '<button class="opt ing' + (off ? ' off' : '') + '" data-rmv="' + esc(x) + '" aria-pressed="' + !off + '" aria-label="' + esc(x) + (off ? ', left off' : ', included') + '">' + esc(x) + '</button>' : '<span class="opt ing" aria-pressed="true">' + esc(x) + '</span>';
+    }).join('') + '</div>';
+    if (can && adds.length) h += '<span class="lab">Add extras · the restaurant\'s prices</span><div class="opts">' + adds.map(function (a, i) {
+      return '<button class="opt" data-addon="' + i + '" aria-pressed="' + !!(S.add || {})[i] + '">' + esc(a.n) + ' +' + esc(a.p) + '</button>'; }).join('') + '</div>';
+    if (!can) return h ? '<div class="orderbox">' + h + (price == null ? '<p class="note">No set price on the menu for this one, so order it at the restaurant.</p>' : '') + '</div>' : (price == null ? '<p class="note">This one has no set price, so order it at the restaurant.</p>' : '');
+    return '<div class="orderbox"><span class="demo">Demo order</span>' + h +
       '<div class="qtyrow"><span class="lab">How many</span><span class="qty"><button data-qty="-1" aria-label="One less">−</button><b>' + q + '</b><button data-qty="1" aria-label="One more">+</button></span></div>' +
-      '<input class="search" id="ordNote" type="text" maxlength="80" placeholder="Anything to add? (no onions, extra sauce)" aria-label="Order note">' +
-      '<button class="btn hot" id="addCart" data-id="' + esc(id) + '" data-name="' + esc(m.n) + '" data-price="' + price + '">Add to order · ' + usd(price * q) + '</button></div>';
+      '<input class="search" id="ordNote" type="text" maxlength="80" placeholder="Anything else? (sauce on the side, well done)" aria-label="Order note" value="' + esc(S.note || '') + '">' +
+      (c.text ? '<p class="note" id="custLine">' + esc(c.text) + (c.extra ? ' · extras ' + usd(c.extra) : '') + '</p>' : '') +
+      '<button class="btn hot" id="addCart" data-id="' + esc(id) + '" data-name="' + esc(m.n) + '" data-price="' + c.unit + '" data-opt="' + esc(c.text) + '">Add to order · ' + usd(c.unit * q) + '</button></div>';
   }
   function paintCart() {
     var bar = document.getElementById('cartBar'); if (!bar) return;
@@ -1019,7 +1039,7 @@ window.KORD_BUILD = '20261127-233529';
     } else h += '<div class="empty">No weekly deal found here yet.</div>';
     h += '<div><div class="sechead"><h2>The menu</h2><span>Rated by students</span></div><p class="sub">Every dish with what is in it. Tap Rate to score one from 1 to 10 and read what other students said.</p></div><div id="menuBox"></div>';
     document.getElementById('sheetRoot').innerHTML = '<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(sp.name) + '"><div class="sheethead"><button class="x" data-close aria-label="Close">×</button></div><div class="sheetbody" id="sheetBody">' + h + '</div><div id="cartBar"></div></div></div>';
-    S.mq = ''; S.sec = deal ? 'Deals' : 'All'; S.item = deal || null; S.opt = ''; S.qty = 1; S.step = ''; S.open = id; fillMenu(id); paintCart();
+    S.mq = ''; S.sec = deal ? 'Deals' : 'All'; S.item = deal || null; S.rm = {}; S.add = {}; S.note = ''; S.qty = 1; S.step = ''; S.open = id; fillMenu(id); paintCart();
     if (deal) { var mb = document.querySelector('#menuBox .dish.open'); if (mb) mb.scrollIntoView({ block: 'center' }); }
     clearInterval(POLL);
     if (SERVER) { api('rpc/log_view', { p_town: S.town, p_place: id, p_viewer: U.device }).catch(function () {}); loadComments(id); loadScores(function () { softFill(id); }); POLL = setInterval(function () { if (S.open === id && !document.hidden) loadComments(id); }, 12000); }
@@ -1113,14 +1133,15 @@ window.KORD_BUILD = '20261127-233529';
     if (t.id === 'plusBtn') { U.plus = !U.plus; save('kord.user', U); toast(U.plus ? 'KORD Plus is on (demo, nothing charged)' : 'KORD Plus is off'); return render(); }
     if (t.dataset.food) { S.food = t.dataset.food; return render(); }
     if (t.dataset.sec) { S.sec = t.dataset.sec; S.item = null; return fillMenu(S.open); }
-    if (t.dataset.dish) { S.item = S.item === t.dataset.dish ? null : t.dataset.dish; S.opt = ''; S.qty = 1; return fillMenu(S.open); }
-    if (t.dataset.opt) { S.opt = t.dataset.opt; return fillMenu(S.open); }
+    if (t.dataset.dish) { S.item = S.item === t.dataset.dish ? null : t.dataset.dish; S.rm = {}; S.add = {}; S.note = ''; S.qty = 1; return fillMenu(S.open); }
+    if (t.dataset.rmv) { S.rm = S.rm || {}; if (S.rm[t.dataset.rmv]) delete S.rm[t.dataset.rmv]; else S.rm[t.dataset.rmv] = 1; return fillMenu(S.open); }
+    if (t.dataset.addon) { S.add = S.add || {}; if (S.add[t.dataset.addon]) delete S.add[t.dataset.addon]; else S.add[t.dataset.addon] = 1; return fillMenu(S.open); }
     if (t.dataset.qty) { S.qty = Math.max(1, Math.min(20, (S.qty || 1) + (+t.dataset.qty))); return fillMenu(S.open); }
     if (t.id === 'addCart') {
       if (CART.place !== t.dataset.id) CART = { place: t.dataset.id, lines: [] };
       var nt = document.getElementById('ordNote');
-      CART.lines.push({ n: t.dataset.name, price: +t.dataset.price, qty: S.qty || 1, opt: optSet(t.dataset.name) ? S.opt : '', note: nt ? nt.value.trim() : '' });
-      S.qty = 1; S.item = null; fillMenu(S.open); return paintCart();
+      CART.lines.push({ n: t.dataset.name, price: +t.dataset.price, qty: S.qty || 1, opt: t.dataset.opt || '', note: nt ? nt.value.trim() : '' });
+      S.qty = 1; S.rm = {}; S.add = {}; S.note = ''; S.item = null; fillMenu(S.open); return paintCart();
     }
     if (t.id === 'cartBtn') return checkout();
     if (t.dataset.rm) { CART.lines.splice(+t.dataset.rm, 1); return checkout(); }
@@ -1155,6 +1176,7 @@ window.KORD_BUILD = '20261127-233529';
   document.addEventListener('input', function (e) {
     var t = e.target;
     if (t.id === 'postIn') S.draft = t.value;
+    if (t.id === 'ordNote') S.note = t.value;
     if (t.id === 'dealSearch') { S.dq = t.value; render(); var ds = document.getElementById('dealSearch'); ds.focus(); ds.setSelectionRange(ds.value.length, ds.value.length); }
     if (t.id === 'spotSearch') { S.q = t.value; render(); var n = document.getElementById('spotSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
     if (t.id === 'nameIn' || t.id === 'ordName') { U.name = t.value.trim(); save('kord.user', U); }

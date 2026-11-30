@@ -85,6 +85,13 @@ for t in d["towns"]:
             if named and not set(named) & set(x["days"]):
                 errors.append(f"{s['id']}: deal {x['title']!r} names {named} but runs {x['days']}")
 
+mods = menus.pop("_mods", {})
+for sid, rows in mods.items():
+    if sid not in ids:
+        errors.append(f"add-ons for unknown place {sid}")
+    for r in rows:
+        if not re.match(r"\$\d+(\.\d\d)?$", r.get("p", "")) or not r.get("n"):
+            errors.append(f"{sid}: bad add-on {r}")
 for sid, items in menus.items():
     if sid not in ids:
         errors.append(f"menu for unknown place {sid}")
