@@ -86,6 +86,12 @@ for t in d["towns"]:
                 errors.append(f"{s['id']}: deal {x['title']!r} names {named} but runs {x['days']}")
 
 mods = menus.pop("_mods", {})
+for sid, groups in menus.pop("_opts", {}).items():
+    if sid not in ids:
+        errors.append(f"choice lists for unknown place {sid}")
+    for g in groups:
+        if len(g.get("c", [])) < 2 or not g.get("g"):
+            errors.append(f"{sid}: bad choice list {g}")
 for sid, rows in mods.items():
     if sid not in ids:
         errors.append(f"add-ons for unknown place {sid}")

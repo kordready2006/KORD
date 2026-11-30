@@ -491,6 +491,16 @@ select.search { appearance: auto; }
 .opt.ing[aria-pressed="true"]::before { content: "✓ "; color: var(--mint); font-weight: 700; }
 .opt.ing.off { background: none; color: var(--muted); text-decoration: line-through; box-shadow: inset 0 0 0 1px var(--line); }
 span.opt.ing[aria-pressed="true"]::before { content: ""; }
+.itemview .dish { border: 0; box-shadow: none; background: none; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.iname { font-size: clamp(28px, 8.5vw, 36px); line-height: 1.04; margin-top: -6px; }
+.iprice { font: 700 26px/1 var(--display); color: var(--hot); }
+.itemview .ddesc { margin: 0; font-size: 15.5px; }
+.igroup { display: flex; flex-direction: column; gap: 8px; }
+.igroup .lab, .orderbox .lab { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.itemview .opt { padding: 9px 14px; font-size: 14px; }
+.itemview .dfoot { margin-top: 6px; align-items: center; }
+.rateline { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.btn[disabled] { opacity: .55; }
 .acct { background: var(--card); border: 2px solid var(--ink); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
 .acct h2 { font-size: 30px; overflow-wrap: anywhere; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 3px double var(--ink); border-bottom: 1px solid var(--line); }
@@ -612,9 +622,8 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
   }
   function loadMe(then) {
     if (!SERVER || !AUTH) { if (then) then(); return; }
-    quiet(api('rpc/my_notifications', {})).then(function (n) { NOTES = n; });
-    quiet(api('rpc/user_profile', { p_user: AUTH.user.id })).then(function (u) { MYPAGE = u; });
-    Promise.all([api('rpc/my_profile', {}), api('rpc/my_votes', {}), api('rpc/my_ratings', {})]).then(function (r) {
+    Promise.all([api('rpc/my_profile', {}), api('rpc/my_votes', {}), api('rpc/my_ratings', {}), quiet(api('rpc/my_notifications', {})), quiet(api('rpc/user_profile', { p_user: AUTH.user.id }))]).then(function (r) {
+      NOTES = r[3]; MYPAGE = r[4];
       ME = r[0] || { username: 'Student' }; VOTES = r[1] || null;
       U.items = {}; (r[2] || []).forEach(function (x) { (U.items[x.place_id] = U.items[x.place_id] || {})[x.dish] = +x.stars; });
       U.name = ME.username; save('kord.user', U);
@@ -654,7 +663,7 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
     if (!back) { S.picking = true; S.tab = 'deals'; }
     loadMe(function () {
       render(); if (!back) window.scrollTo(0, 0); if (msg) toast(msg);
-      if (back && SPOTS[back.id]) { spotSheet(back.id); S.item = back.item; S.sec = back.sec || 'All'; fillMenu(back.id); var mb = document.querySelector('#menuBox .dish.open'); if (mb) mb.scrollIntoView({ block: 'center' }); }
+      if (back && SPOTS[back.id]) { spotSheet(back.id); S.sec = back.sec || 'All'; if (back.item) openItem(back.id, back.item, true); else fillMenu(back.id); }
     });
   }
   function authGo() {
@@ -1278,8 +1287,8 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
       '<div><h2>' + esc(U.name || 'Your profile') + '</h2><p class="sub">' + esc(town().school.name) + '</p>' +
       '<div class="btnrow" style="margin-top:8px"><label class="btn ghost" for="avatarFile">Add a photo</label><input id="avatarFile" type="file" accept="image/*" hidden></div></div></div>' +
       (SERVER ? '' : '<label class="field" for="nameIn">Your name<input id="nameIn" type="text" maxlength="30" autocomplete="nickname" placeholder="What should we call you?" value="' + esc(U.name) + '"></label>') +
-      (U.orders.length ? '<div class="sechead"><h2>Your demo orders</h2><span>' + U.orders.length + '</span></div><div class="lines">' + U.orders.slice(0, 8).map(function (o) {
-        return '<div class="line"><span class="mid"><b>' + esc(o.name) + '</b><small>' + esc(o.no) + ' · ' + o.lines.reduce(function (a, l) { return a + l.qty; }, 0) + ' items · KORD fee ' + usd(o.fee) + '</small></span><b>' + usd(o.total) + '</b></div>';
+      (U.orders.length ? '<div class="sechead"><h2>Your demo orders</h2><span>' + U.orders.length + '</span></div><div class="lines">' + U.orders.slice(0, 8).map(function (o, oi) {
+        return '<div class="line"><span class="mid"><b>' + esc(o.name) + '</b><small>' + esc(o.no) + ' · ' + o.lines.reduce(function (a, l) { return a + l.qty; }, 0) + ' items · KORD fee ' + usd(o.fee) + '</small><br><button class="lnk" data-rateorder="' + oi + '">Rate what you got</button></span><b>' + usd(o.total) + '</b></div>';
       }).join('') + '</div><p class="note">KORD fees across these demo orders: ' + usd(U.orders.reduce(function (a, o) { return a + o.fee; }, 0)) + '</p>' : '') +
       '<div class="sechead"><h2>Dishes you rated</h2><span>' + mine.length + '</span></div>';
     h += mine.length ? '<div class="list">' + mine.map(function (m) {
@@ -1420,29 +1429,23 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
   }
   /* Extras a restaurant publishes a price for, limited to the ones that apply to this dish's part of the menu. */
   function addonsFor(id, m) { return (((MENUS || {})._mods || {})[id] || []).filter(function (a) { return a.a === 'all' || a.a === m.s; }).slice(0, 14); }
+  /* Choices the restaurant makes you pick (wing sauce, bread, dressing...). A list with keywords follows the dish name,
+     so "75-cent wing night" gets the wing sauces; a list without keywords belongs to its part of the menu. */
+  function groupsFor(id, m) {
+    var n = m.n.toLowerCase();
+    return (((MENUS || {})._opts || {})[id] || []).filter(function (g) {
+      var kw = g.k || [];
+      return kw.length ? kw.some(function (k) { return n.indexOf(k) >= 0; }) : (g.a === m.s || (g.a === 'all' && m.s !== 'Deals'));
+    }).slice(0, 5);
+  }
   function custom(id, m) {
-    var price = priceNum(m.p), adds = addonsFor(id, m), extra = 0, bits = [];
+    var price = priceNum(m.p), adds = addonsFor(id, m), groups = groupsFor(id, m), extra = 0, bits = [], need = '';
+    groups.forEach(function (g) { var c = (S.ch || {})[g.g]; if (!c) { if (!need) need = g.g; return; } bits.push(c); extra += priceNum((g.u || {})[c]) || 0; });
     Object.keys(S.rm || {}).forEach(function (k) { bits.push('No ' + k.toLowerCase()); });
     adds.forEach(function (a, i) { if ((S.add || {})[i]) { extra += priceNum(a.p) || 0; bits.push('Add ' + a.n.toLowerCase()); } });
-    return { unit: price == null ? null : Math.round((price + extra) * 100) / 100, extra: extra, text: bits.join(', ') };
+    return { unit: price == null ? null : Math.round((price + extra) * 100) / 100, extra: extra, text: bits.join(', '), need: need };
   }
   function cartTotals(lines) { var sub = 0; lines.forEach(function (l) { sub += l.price * l.qty; }); var tax = Math.round(sub * TAX * 100) / 100, base = kordFee(sub), why = U.plus ? 'KORD Plus' : U.waivers > 0 ? 'reward' : '', fee = why ? 0 : base, off = U.credits > 0 && sub > 0 ? 1 : 0; return { sub: sub, tax: tax, fee: fee, feeWhy: base && why, off: off, total: Math.max(0, sub + tax + fee - off), count: lines.reduce(function (a, l) { return a + l.qty; }, 0) }; }
-  function orderBox(id, m) {
-    var price = priceNum(m.p), parts = ingredients(m), adds = addonsFor(id, m), c = custom(id, m), q = S.qty || 1, can = price != null;
-    var h = '';
-    if (parts.length) h += '<span class="lab">What is in it' + (can ? ' · tap to leave something off' : '') + '</span><div class="opts">' + parts.map(function (x) {
-      var off = !!(S.rm || {})[x];
-      return can ? '<button class="opt ing' + (off ? ' off' : '') + '" data-rmv="' + esc(x) + '" aria-pressed="' + !off + '" aria-label="' + esc(x) + (off ? ', left off' : ', included') + '">' + esc(x) + '</button>' : '<span class="opt ing" aria-pressed="true">' + esc(x) + '</span>';
-    }).join('') + '</div>';
-    if (can && adds.length) h += '<span class="lab">Add extras · the restaurant\'s prices</span><div class="opts">' + adds.map(function (a, i) {
-      return '<button class="opt" data-addon="' + i + '" aria-pressed="' + !!(S.add || {})[i] + '">' + esc(a.n) + ' +' + esc(a.p) + '</button>'; }).join('') + '</div>';
-    if (!can) return h ? '<div class="orderbox">' + h + (price == null ? '<p class="note">No set price on the menu for this one, so order it at the restaurant.</p>' : '') + '</div>' : (price == null ? '<p class="note">This one has no set price, so order it at the restaurant.</p>' : '');
-    return '<div class="orderbox"><span class="demo">Demo order</span>' + h +
-      '<div class="qtyrow"><span class="lab">How many</span><span class="qty"><button data-qty="-1" aria-label="One less">−</button><b>' + q + '</b><button data-qty="1" aria-label="One more">+</button></span></div>' +
-      '<input class="search" id="ordNote" type="text" maxlength="80" placeholder="Anything else? (sauce on the side, well done)" aria-label="Order note" value="' + esc(S.note || '') + '">' +
-      (c.text ? '<p class="note" id="custLine">' + esc(c.text) + (c.extra ? ' · extras ' + usd(c.extra) : '') + '</p>' : '') +
-      '<button class="btn hot" id="addCart" data-id="' + esc(id) + '" data-name="' + esc(m.n) + '" data-price="' + c.unit + '" data-opt="' + esc(c.text) + '">Add to order · ' + usd(c.unit * q) + '</button></div>';
-  }
   function paintCart() {
     var bar = document.getElementById('cartBar'); if (!bar) return;
     var show = CART.lines.length && CART.place === S.open && S.step !== 'checkout' && S.step !== 'done', t = cartTotals(CART.lines);
@@ -1481,7 +1484,9 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
       '<p class="sub">Pickup ' + esc(o.pick.toLowerCase().replace('asap', 'ASAP')) + ' at ' + esc(sp.name) + (sp.address ? ', ' + esc(sp.address.split(',')[0]) : '') + '</p></div>' +
       '<div class="lines">' + o.lines.map(function (l) { return '<div class="line"><b>' + l.qty + '×</b><span class="mid"><b>' + esc(l.n) + '</b><small>' + esc([l.opt, l.note].filter(Boolean).join(' · ')) + '</small></span><b>' + usd(l.price * l.qty) + '</b></div>'; }).join('') + '</div>' +
       '<div class="totals"><div><span>Food and tax, paid to ' + esc(sp.name) + '</span><span>' + usd(o.sub + o.tax) + '</span></div><div class="fee"><span>KORD keeps (service fee)</span><span>' + usd(o.fee) + '</span></div><div class="grand"><span>Student paid</span><span>' + usd(o.total) + '</span></div></div>' +
-      '<p class="sub" style="text-align:center">You earned ' + earned + ' points. Rate what you got for 10 more.</p><button class="btn bigbtn" id="doneBtn">Done</button>';
+      '<div class="sechead"><h2>How was it?</h2></div><p class="sub">Once you have eaten, give each thing a score from 1 to 10. It helps the next student, and earns you 10 points.</p>' +
+      o.lines.filter(function (l, i, a) { return a.findIndex(function (z) { return z.n === l.n; }) === i; }).map(function (l) { return '<div class="yours rateline"><b>' + esc(l.n) + '</b>' + miniStars(sp.id, l.n) + '</div>'; }).join('') +
+      '<p class="note" style="text-align:center">You earned ' + earned + ' points for ordering. You can also rate later from the You tab.</p><button class="btn bigbtn" id="doneBtn">Done</button>';
     body.scrollTop = 0; paintCart();
   }
   function menuItems(sp) {
@@ -1513,23 +1518,61 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
     if (list && S.item) list.innerHTML = cmtListHtml(id, S.item);
   }
   function dishRow(id, m) {
-    var open = S.item === m.n, sc = itemScore(id, m.n), nc = cmtsFor(id, m.n).length, mine = myRate(id, m.n), pics = dishPhotos(id, m.n);
-    var h = '<div class="dish' + (open ? ' open' : '') + '"><div class="dtop"><h4>' + esc(m.n) + '</h4>' + (m.p && m.s !== 'Deals' ? '<span class="dprice">' + esc(m.p) + '</span>' : '') + '</div>' +
+    var sc = itemScore(id, m.n), nc = cmtsFor(id, m.n).length, pics = dishPhotos(id, m.n), cover = dishCover(id, m.n);
+    return '<div class="dish"><div class="dtop"><h4>' + esc(m.n) + '</h4>' + (m.p && m.s !== 'Deals' ? '<span class="dprice">' + esc(m.p) + '</span>' : '') + '</div>' +
       (m.d ? '<p class="ddesc">' + esc(m.d) + '</p>' : '') +
-      (!open && pics.length ? '<div class="pstrip">' + pics.slice(0, 6).map(function (r) { return '<img alt="Student photo of ' + esc(m.n) + '" loading="lazy" src="' + esc(photoUrl(r.path)) + '">'; }).join('') + '</div>' : '') +
-      '<div class="dfoot"><span class="dmeta"><b>' + (sc ? sc.avg.toFixed(1) : '—') + '</b>/ 10 · ' + (sc ? sc.n : 0) + ' vote' + (sc && sc.n === 1 ? '' : 's') + (nc ? ' · ' + nc + ' comment' + (nc > 1 ? 's' : '') : '') + '</span>' +
-      '<button class="btn ghost sm dishhead" data-dish="' + esc(m.n) + '" aria-expanded="' + open + '">' + (open ? 'Close' : mine ? 'You gave it ' + mine : 'Rate') + '</button></div>';
+      (cover || pics.length ? '<div class="pstrip">' + pics.slice(0, 4).map(function (r) { return '<img alt="Student photo of ' + esc(m.n) + '" loading="lazy" src="' + esc(photoUrl(r.path)) + '">'; }).join('') + '</div>' : '') +
+      '<div class="dfoot"><span class="dmeta">' + (sc ? '<b>' + sc.avg.toFixed(1) + '</b>/ 10 · ' + sc.n + ' vote' + (sc.n === 1 ? '' : 's') : 'Not rated yet') + (nc ? ' · ' + nc + ' comment' + (nc > 1 ? 's' : '') : '') + '</span>' +
+      '<button class="btn sm dishhead" data-dish="' + esc(m.n) + '">' + (priceNum(m.p) != null ? 'Order' : 'View') + '</button></div></div>';
+  }
+  /* One dish on its own page: what is in it, the choices to make, extras, how many, add to order.
+     Rating sits at the bottom behind a link, because you rate food after you have eaten it. */
+  function itemView(id) {
+    var sp = SPOTS[id], body = document.getElementById('sheetBody'), m = sp && menuItems(sp).filter(function (x) { return x.n === S.item; })[0];
+    if (!m || !body) { S.step = ''; S.item = null; return; }
+    S.step = 'item';
+    var price = priceNum(m.p), parts = ingredients(m), groups = groupsFor(id, m), adds = addonsFor(id, m), c = custom(id, m), q = S.qty || 1;
+    var sc = itemScore(id, m.n), nc = cmtsFor(id, m.n).length, pics = dishPhotos(id, m.n), mine = myRate(id, m.n), keep = body.scrollTop, draft = document.getElementById('cmtIn');
+    draft = draft ? draft.value : '';
+    var h = '<button class="btn ghost sm" id="backItem" style="align-self:flex-start">← ' + esc(sp.name) + '</button>' +
+      '<div id="menuBox" class="itemview"><div class="dish open">' +
+      '<span class="kick rust">' + esc(m.s === 'Deals' ? 'Deal at ' + sp.name : sp.name) + '</span><h2 class="iname">' + esc(m.n) + '</h2>' +
+      (price != null ? '<span class="iprice">' + usd(price) + '</span>' : '') + (m.d ? '<p class="ddesc">' + esc(m.d) + '</p>' : '');
+    if (pics.length) h += '<div class="pstrip">' + pics.slice(0, 6).map(function (r) { return '<img alt="Student photo of ' + esc(m.n) + '" loading="lazy" src="' + esc(photoUrl(r.path)) + '">'; }).join('') + '</div>';
+    if (parts.length) h += '<div class="igroup"><span class="lab">What is in it' + (price != null ? ' · tap to leave something off' : '') + '</span><div class="opts">' + parts.map(function (x) {
+      var off = !!(S.rm || {})[x];
+      return price != null ? '<button class="opt ing' + (off ? ' off' : '') + '" data-rmv="' + esc(x) + '" aria-pressed="' + !off + '" aria-label="' + esc(x) + (off ? ', left off' : ', included') + '">' + esc(x) + '</button>' : '<span class="opt ing" aria-pressed="true">' + esc(x) + '</span>';
+    }).join('') + '</div></div>';
+    else if (m.s !== 'Deals') h += '<p class="note">The restaurant\'s menu does not list what is in this one.</p>';
+    groups.forEach(function (g, gi) {
+      h += '<div class="igroup"><span class="lab">Pick your ' + esc(g.g.toLowerCase()) + ((S.ch || {})[g.g] ? '' : ' · required') + '</span><div class="opts">' + g.c.map(function (x, ci) {
+        var up = (g.u || {})[x];
+        return '<button class="opt" data-choice="' + gi + '|' + ci + '" aria-pressed="' + ((S.ch || {})[g.g] === x) + '">' + esc(x) + (up && priceNum(up) ? ' +' + esc(up) : '') + '</button>'; }).join('') + '</div></div>';
+    });
+    if (price != null && adds.length) h += '<div class="igroup"><span class="lab">Add extras · the restaurant\'s prices</span><div class="opts">' + adds.map(function (a, i) {
+      return '<button class="opt" data-addon="' + i + '" aria-pressed="' + !!(S.add || {})[i] + '">' + esc(a.n) + (priceNum(a.p) ? ' +' + esc(a.p) : ' · free') + '</button>'; }).join('') + '</div></div>';
+    if (price != null) h += '<div class="orderbox"><span class="demo">Demo order</span><div class="qtyrow"><span class="lab">How many</span><span class="qty"><button data-qty="-1" aria-label="One less">−</button><b>' + q + '</b><button data-qty="1" aria-label="One more">+</button></span></div>' +
+      '<input class="search" id="ordNote" type="text" maxlength="80" placeholder="Anything else? (sauce on the side, well done)" aria-label="Order note" value="' + esc(S.note || '') + '">' +
+      (c.text ? '<p class="note" id="custLine">' + esc(c.text) + (c.extra ? ' · extras ' + usd(c.extra) : '') + '</p>' : '') +
+      '<button class="btn hot bigbtn" id="addCart" data-id="' + esc(id) + '" data-name="' + esc(m.n) + '" data-price="' + c.unit + '" data-opt="' + esc(c.text) + '"' + (c.need ? ' disabled' : '') + '>' + (c.need ? 'Pick your ' + esc(c.need.toLowerCase()) + ' first' : 'Add to order · ' + usd(c.unit * q)) + '</button></div>';
+    else h += '<p class="note">No set price on the menu for this one, so order it at the restaurant.</p>';
     var photoBox = !SERVER || !HASPHOTOS || !flag('photos') ? '' : '<div class="pbig">' + pics.slice(0, 8).map(function (r) {
         return '<figure><img alt="Student photo of ' + esc(m.n) + '" loading="lazy" src="' + esc(photoUrl(r.path)) + '"><span class="pact"><button class="rm" data-like="' + r.id + '"' + (U.liked['ph' + r.id] ? ' disabled' : '') + '>' + (U.liked['ph' + r.id] ? 'You said it looks right' : 'Looks right') + (likes(r) ? ' · ' + likes(r) : '') + '</button><button class="rm" data-report="ph' + r.id + '">Report photo</button></span></figure>';
       }).join('') + '</div><label class="btn ghost sm" for="phFile" id="phLabel">' + (pics.length ? 'Add your photo' : 'Add a photo of this') + '</label><input id="phFile" type="file" accept="image/*" hidden data-id="' + esc(id) + '" data-dish="' + esc(m.n) + '">';
-    if (open) h += '<div class="dishbody"><div class="yours"><span class="kick">Your score, 1 to 10</span>' + miniStars(id, m.n) + '</div>' + photoBox + (SERVER && !flag('comments') ? '' : '<div class="cmts" id="cmtList">' + cmtListHtml(id, m.n) + '</div>' +
+    h += '<div class="dfoot"><span class="dmeta">' + (sc ? '<b>' + sc.avg.toFixed(1) + '</b>/ 10 · ' + sc.n + ' vote' + (sc.n === 1 ? '' : 's') : 'Not rated yet') + (nc ? ' · ' + nc + ' comment' + (nc > 1 ? 's' : '') : '') + '</span>' +
+      '<button class="lnk" id="rateToggle" aria-expanded="' + !!S.rateOpen + '">' + (S.rateOpen ? 'Hide' : mine ? 'You gave it ' + mine : nc ? 'Read comments or rate it' : 'Already had it? Rate it') + '</button></div>';
+    if (S.rateOpen) h += '<div class="dishbody"><div class="yours"><span class="kick">Your score, 1 to 10</span>' + miniStars(id, m.n) + '</div>' + photoBox + (SERVER && !flag('comments') ? '' : '<div class="cmts" id="cmtList">' + cmtListHtml(id, m.n) + '</div>' +
       '<div class="addrow"><input class="search" id="cmtIn" type="text" maxlength="280" placeholder="Worth it? Tell other students" aria-label="Write a comment"><button class="btn" id="cmtBtn" data-id="' + esc(id) + '">Post</button></div>') +
-      (SERVER ? '' : '<p class="note">Comments stay on this phone until the shared server is connected.</p>') + orderBox(id, m) + '</div>';
-    return h + '</div>';
+      (SERVER ? '' : '<p class="note">Comments stay on this phone until the shared server is connected.</p>') + '</div>';
+    body.innerHTML = h + '</div></div>'; body.scrollTop = keep;
+    var again = document.getElementById('cmtIn'); if (again && draft) again.value = draft;
+    paintCart();
   }
+  function openItem(id, name, rate) { S.item = name; S.rm = {}; S.add = {}; S.ch = {}; S.note = ''; S.qty = 1; S.rateOpen = !!rate; itemView(id); var b = document.getElementById('sheetBody'); if (b) b.scrollTop = 0; }
   /* Refresh after new scores arrive, but never while someone is typing: a redraw would close the phone keyboard. */
   function softFill(id) { var el = document.activeElement; if (S.open !== id || S.step === 'checkout' || S.step === 'done' || (el && /^(cmtIn|ordNote|addItem|menuSearch)$/.test(el.id))) return; fillMenu(id); }
   function fillMenu(id) {
+    if (S.step === 'item' && S.item) return itemView(id);
     var box = document.getElementById('menuBox'); if (!box) return;
     var sp = SPOTS[id], q = (S.mq || '').toLowerCase(), items = menuItems(sp), top = ratedItems(id), secs = [], seen = {};
     var draft = document.getElementById('cmtIn'); draft = draft ? draft.value : '';
@@ -1579,10 +1622,10 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
         }).join('') + '</div></div>';
       }).join('') + '</div>';
     } else h += '<div class="empty">No weekly deal found here yet.</div>';
-    h += '<div><div class="sechead"><h2>The menu</h2><span>Rated by students</span></div><p class="sub">Every dish with what is in it. Tap Rate to score one from 1 to 10 and read what other students said.</p></div><div id="menuBox"></div>';
+    h += '<div><div class="sechead"><h2>The menu</h2><span>Rated by students</span></div><p class="sub">Tap Order on anything to see what is in it and make it yours.</p></div><div id="menuBox"></div>';
     document.getElementById('sheetRoot').innerHTML = '<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(sp.name) + '"><div class="sheethead"><button class="x" data-close aria-label="Close">×</button></div><div class="sheetbody" id="sheetBody">' + h + '</div><div id="cartBar"></div></div></div>';
-    S.mq = ''; S.sec = deal ? 'Deals' : 'All'; S.item = deal || null; S.rm = {}; S.add = {}; S.note = ''; S.qty = 1; S.step = ''; S.open = id; fillMenu(id); paintCart();
-    if (deal) { var mb = document.querySelector('#menuBox .dish.open'); if (mb) mb.scrollIntoView({ block: 'center' }); }
+    S.mq = ''; S.sec = 'All'; S.item = null; S.rm = {}; S.add = {}; S.ch = {}; S.note = ''; S.qty = 1; S.step = ''; S.rateOpen = false; S.open = id; fillMenu(id); paintCart();
+    if (deal) openItem(id, deal);
     clearInterval(POLL);
     if (SERVER) { api('rpc/log_view', { p_town: S.town, p_place: id, p_viewer: U.device }).catch(function () {}); loadComments(id); loadScores(function () { softFill(id); }); POLL = setInterval(function () { if (S.open === id && !document.hidden) loadComments(id); }, 12000); }
     if (!MENUS) fetch('data/menus.json?v=' + (window.KORD_BUILD || '')).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (m) { MENUS = m || {}; if (S.open === id) fillMenu(id); });
@@ -1642,7 +1685,8 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
       var id = t.dataset.id, it = t.dataset.item, n = +t.dataset.rate, was = (U.items[id] || {})[it] || 0; U.items[id] = U.items[id] || {};
       if (U.items[id][it] === n) { delete U.items[id][it]; n = 0; } else { U.items[id][it] = n; if (!U.awarded['r|' + id + '|' + it]) U.stats.ratings++; award(10, 'Rated ' + it, 'r|' + id + '|' + it); }
       if (!Object.keys(U.items[id]).length) delete U.items[id];
-      save('kord.user', U); fillMenu(id);
+      save('kord.user', U);
+      if (S.step === 'done') { Array.prototype.forEach.call(t.parentNode.children, function (bn, i) { bn.className = i + 1 === n ? 'mine' : i + 1 < n ? 'on' : ''; }); } else fillMenu(id);
       if (SERVER) api('rpc/rate_dish', { p_town: S.town, p_place: id, p_dish: it, p_stars: n }).then(function () { loadVotes(); loadScores(function () { softFill(id); }); }).catch(function (e) {
         /* the server said no: put the screen back the way it was */
         if (was) { (U.items[id] = U.items[id] || {})[it] = was; } else if (U.items[id]) { delete U.items[id][it]; if (!Object.keys(U.items[id]).length) delete U.items[id]; }
@@ -1675,7 +1719,11 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
     if (t.id === 'plusBtn') { U.plus = !U.plus; save('kord.user', U); toast(U.plus ? 'KORD Plus is on (demo, nothing charged)' : 'KORD Plus is off'); return render(); }
     if (t.dataset.food) { S.food = t.dataset.food; return render(); }
     if (t.dataset.sec) { S.sec = t.dataset.sec; S.item = null; return fillMenu(S.open); }
-    if (t.dataset.dish) { S.item = S.item === t.dataset.dish ? null : t.dataset.dish; S.rm = {}; S.add = {}; S.note = ''; S.qty = 1; return fillMenu(S.open); }
+    if (t.dataset.dish) return openItem(S.open, t.dataset.dish);
+    if (t.id === 'backItem') { S.step = ''; S.item = null; return spotSheet(S.open); }
+    if (t.id === 'rateToggle') { S.rateOpen = !S.rateOpen; itemView(S.open); if (S.rateOpen) { var rb = document.querySelector('.dishbody'); if (rb) rb.scrollIntoView({ block: 'start' }); } return; }
+    if (t.dataset.choice) { var gc = t.dataset.choice.split('|'), it0 = menuItems(SPOTS[S.open]).filter(function (x) { return x.n === S.item; })[0], g0 = it0 && groupsFor(S.open, it0)[+gc[0]]; if (g0) { S.ch = S.ch || {}; S.ch[g0.g] = g0.c[+gc[1]]; } return fillMenu(S.open); }
+    if (t.dataset.rateorder) { var ro = U.orders[+t.dataset.rateorder]; if (ro && SPOTS[ro.place]) { spotSheet(ro.place); openItem(ro.place, ro.lines[0].n, true); } return; }
     if (t.dataset.rmv) { S.rm = S.rm || {}; if (S.rm[t.dataset.rmv]) delete S.rm[t.dataset.rmv]; else S.rm[t.dataset.rmv] = 1; return fillMenu(S.open); }
     if (t.dataset.addon) { S.add = S.add || {}; if (S.add[t.dataset.addon]) delete S.add[t.dataset.addon]; else S.add[t.dataset.addon] = 1; return fillMenu(S.open); }
     if (t.dataset.qty) { S.qty = Math.max(1, Math.min(20, (S.qty || 1) + (+t.dataset.qty))); return fillMenu(S.open); }
@@ -1683,7 +1731,7 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
       if (CART.place !== t.dataset.id) CART = { place: t.dataset.id, lines: [] };
       var nt = document.getElementById('ordNote');
       CART.lines.push({ n: t.dataset.name, price: +t.dataset.price, qty: S.qty || 1, opt: t.dataset.opt || '', note: nt ? nt.value.trim() : '' });
-      S.qty = 1; S.rm = {}; S.add = {}; S.note = ''; S.item = null; fillMenu(S.open); return paintCart();
+      S.step = ''; S.item = null; spotSheet(t.dataset.id); toast('Added to your order'); return;
     }
     if (t.id === 'cartBtn') return checkout();
     if (t.dataset.rm) { CART.lines.splice(+t.dataset.rm, 1); return checkout(); }

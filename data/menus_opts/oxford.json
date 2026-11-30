@@ -1,0 +1,1498 @@
+{
+ "oxford|Bagel & Deli Shop": {
+  "source": "https://www.bagelanddeli.com/uploads/1/3/7/0/13702275/2026_fall_semester_menu.pdf",
+  "groups": [
+   {
+    "name": "Bagel",
+    "choices": [
+     "Banana nut",
+     "Blueberry",
+     "Bialy",
+     "Combo (aka everything)",
+     "Egg",
+     "Jalapeño",
+     "Garlic",
+     "Onion",
+     "Plain",
+     "Pumpernickel",
+     "Raisin",
+     "Sesame",
+     "Sourdough rye",
+     "Sun dried tomato",
+     "Udi's gluten free"
+    ],
+    "applies": "all",
+    "keywords": []
+   },
+   {
+    "name": "Bagel or sub",
+    "choices": [
+     "Bagel",
+     "White sub roll"
+    ],
+    "applies": "Custom",
+    "keywords": [],
+    "upcharges": {
+     "White sub roll": "$3.00"
+    }
+   },
+   {
+    "name": "Meat",
+    "choices": [
+     "Turkey",
+     "Roast beef",
+     "Ham",
+     "Corned beef",
+     "Salami",
+     "Pepperoni",
+     "Meatballs",
+     "Sausage",
+     "Bacon"
+    ],
+    "applies": "Custom",
+    "keywords": [
+     "create your own"
+    ]
+   },
+   {
+    "name": "Cheese",
+    "choices": [
+     "American",
+     "Colby",
+     "Pepper jack",
+     "Provolone",
+     "Smoked cheddar",
+     "Swiss"
+    ],
+    "applies": "all",
+    "keywords": [
+     "create your own",
+     "cheese bagel"
+    ]
+   },
+   {
+    "name": "Cream cheese",
+    "choices": [
+     "Plain",
+     "Veggie",
+     "Garlic herb",
+     "Spinach"
+    ],
+    "applies": "Butter, Cheese, etc.",
+    "keywords": [
+     "cream cheese"
+    ]
+   }
+  ]
+ },
+ "oxford|Skipper's Pub & Top Deck": {
+  "source": "https://www.skipperstopdeck.com/menu",
+  "groups": [
+   {
+    "name": "Cheese",
+    "choices": [
+     "American",
+     "Cheddar",
+     "Swiss",
+     "Provolone",
+     "Pepperjack"
+    ],
+    "applies": "Burgers",
+    "keywords": [
+     "cheeseburger"
+    ]
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Fries",
+     "Potato chips",
+     "Nachos",
+     "Cole slaw",
+     "Side salad",
+     "Seasoned criss cut fries"
+    ],
+    "applies": "all",
+    "keywords": [
+     "platter",
+     "with one side",
+     "special"
+    ]
+   },
+   {
+    "name": "Style",
+    "choices": [
+     "BBQ",
+     "Spicy",
+     "Hot"
+    ],
+    "applies": "Lighter Items",
+    "keywords": [
+     "southwestern chicken sandwich"
+    ]
+   },
+   {
+    "name": "Pita or sub",
+    "choices": [
+     "Pita",
+     "Sub"
+    ],
+    "applies": "Lighter Items",
+    "keywords": [
+     "veggie pita"
+    ]
+   }
+  ]
+ },
+ "oxford|Mac & Joe's": {
+  "source": "https://irp.cdn-website.com/c1092a55/files/uploaded/MJMenu2025.pdf",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Mild",
+     "Medium",
+     "Hot",
+     "Chernobyl",
+     "Teriyaki",
+     "Mac's Red BBQ",
+     "Carolina Gold BBQ",
+     "Spicy BBQ",
+     "Spicy garlic",
+     "Thai sweet chili",
+     "Garlic parm",
+     "Dry lemon pepper",
+     "Dry Cajun"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing",
+     "buffalo chicken breast"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Ranch",
+     "Blue cheese",
+     "Italian",
+     "Caesar",
+     "Honey mustard",
+     "1000 Island",
+     "Balsamic vinaigrette",
+     "Hot bacon"
+    ],
+    "applies": "Salads",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Potato chips",
+     "French fries",
+     "Tater tots",
+     "Side salad",
+     "Onion rings",
+     "Mac & cheese"
+    ],
+    "applies": "Chargrilled Steakburgers",
+    "keywords": [],
+    "upcharges": {
+     "French fries": "$3.00",
+     "Tater tots": "$3.00",
+     "Side salad": "$3.00",
+     "Onion rings": "$4.00",
+     "Mac & cheese": "$5.00"
+    }
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Potato chips",
+     "French fries",
+     "Tater tots",
+     "Side salad",
+     "Onion rings",
+     "Mac & cheese"
+    ],
+    "applies": "Subs & Sandwiches",
+    "keywords": [],
+    "upcharges": {
+     "French fries": "$3.00",
+     "Tater tots": "$3.00",
+     "Side salad": "$3.00",
+     "Onion rings": "$4.00",
+     "Mac & cheese": "$5.00"
+    }
+   },
+   {
+    "name": "Cheese",
+    "choices": [
+     "American",
+     "Cheddar",
+     "Swiss",
+     "Provolone",
+     "Pepperjack"
+    ],
+    "applies": "all",
+    "keywords": [
+     "steakburger",
+     "turkey gobbler",
+     "chicken salad sub",
+     "black bean burger"
+    ]
+   },
+   {
+    "name": "Chicken flavor",
+    "choices": [
+     "Lemon pepper",
+     "Cajun",
+     "Plain"
+    ],
+    "applies": "Subs & Sandwiches",
+    "keywords": [
+     "grilled chicken breast"
+    ]
+   },
+   {
+    "name": "Dipping sauce",
+    "choices": [
+     "Honey mustard",
+     "Mac's Red BBQ",
+     "Carolina Gold BBQ"
+    ],
+    "applies": "Starters",
+    "keywords": [
+     "chicken tenders"
+    ]
+   },
+   {
+    "name": "BBQ sauce",
+    "choices": [
+     "Mac's Red BBQ",
+     "Carolina Gold BBQ"
+    ],
+    "applies": "Subs & Sandwiches",
+    "keywords": [
+     "pulled pork"
+    ]
+   }
+  ]
+ },
+ "oxford|Left Field Tavern": {
+  "source": "https://leftfieldtavern.com/",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Hot",
+     "Spicy garlic",
+     "Sweet & spicy",
+     "Hot BBQ",
+     "Medium",
+     "Mild",
+     "BBQ",
+     "Carolina Gold BBQ",
+     "Honey teriyaki"
+    ],
+    "applies": "Tavern Wings",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Wing style",
+    "choices": [
+     "Boneless",
+     "Mesquite-smoked bone-in"
+    ],
+    "applies": "Tavern Wings",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Italian",
+     "Ranch",
+     "French",
+     "Caesar",
+     "Honey mustard",
+     "Bleu cheese",
+     "Balsamic",
+     "Honey poppyseed",
+     "1000 Island"
+    ],
+    "applies": "Soup & Salad",
+    "keywords": [
+     "salad"
+    ]
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "French fries",
+     "Homemade mac 'n cheese",
+     "Seasonal veggies",
+     "Broccoli slaw",
+     "Side house salad",
+     "Side Caesar salad",
+     "Potato chips"
+    ],
+    "applies": "Wraps & Sandwiches",
+    "keywords": []
+   },
+   {
+    "name": "Fries seasoning",
+    "choices": [
+     "Salt & pepper",
+     "Truffle",
+     "Cajun"
+    ],
+    "applies": "Sides",
+    "keywords": [
+     "french fries"
+    ]
+   }
+  ]
+ },
+ "oxford|SoHi Grilled Sandwiches": {
+  "source": "https://www.sohisandwich.com/",
+  "groups": [
+   {
+    "name": "Steak or chicken",
+    "choices": [
+     "Steak",
+     "Chicken"
+    ],
+    "applies": "all",
+    "keywords": [
+     "philly",
+     "korean teriyaki",
+     "steak or chicken"
+    ]
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "7\"",
+     "12\""
+    ],
+    "applies": "Signature SoHi Subs",
+    "keywords": [],
+    "upcharges": {
+     "12\"": "$3.50"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "7\"",
+     "12\""
+    ],
+    "applies": "Create Your Own Grilled Sandwich",
+    "keywords": [
+     "steak or chicken grilled sub"
+    ],
+    "upcharges": {
+     "12\"": "$3.50"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "7\"",
+     "12\""
+    ],
+    "applies": "Create Your Own Grilled Sandwich",
+    "keywords": [
+     "steak and eggs"
+    ],
+    "upcharges": {
+     "12\"": "$3.00"
+    }
+   },
+   {
+    "name": "Cheese",
+    "choices": [
+     "American",
+     "Boursin",
+     "Cheddar",
+     "Crumbled bleu",
+     "Pepper jack",
+     "Provolone"
+    ],
+    "applies": "Create Your Own Grilled Sandwich",
+    "keywords": []
+   },
+   {
+    "name": "Sauce",
+    "choices": [
+     "Buffalo",
+     "Teriyaki",
+     "BBQ",
+     "San Marzano"
+    ],
+    "applies": "Create Your Own Grilled Sandwich",
+    "keywords": [
+     "grilled sub"
+    ]
+   },
+   {
+    "name": "Patties",
+    "choices": [
+     "Single",
+     "Double"
+    ],
+    "applies": "all",
+    "keywords": [
+     "burger",
+     "the classic",
+     "bbq bacon cheddar"
+    ],
+    "upcharges": {
+     "Double": "$2.00"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Small",
+     "Large"
+    ],
+    "applies": "Sides",
+    "keywords": [
+     "fresh cut fries"
+    ],
+    "upcharges": {
+     "Large": "$1.00"
+    }
+   }
+  ]
+ },
+ "oxford|SDS Pizza": {
+  "source": "https://www.sdspizza.com/menu",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Mild",
+     "Medium",
+     "Hot",
+     "Chernobyl",
+     "Spicy garlic",
+     "BBQ",
+     "Teriyaki"
+    ],
+    "applies": "Jumbo Wings",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Ranch",
+     "Light ranch",
+     "French",
+     "Blue cheese",
+     "Italian",
+     "Honey Dijon",
+     "Thousand Island",
+     "Caesar"
+    ],
+    "applies": "Salads",
+    "keywords": []
+   },
+   {
+    "name": "Chicken style",
+    "choices": [
+     "Buffalo",
+     "Rotisserie",
+     "Creole"
+    ],
+    "applies": "Submarines",
+    "keywords": [
+     "grilled chicken"
+    ]
+   }
+  ]
+ },
+ "oxford|Fiesta Charra": {
+  "source": "https://fiesta-charra.com/menu/",
+  "groups": [
+   {
+    "name": "Protein",
+    "choices": [
+     "Chorizo",
+     "Steak",
+     "Grilled chicken",
+     "Carnitas",
+     "Tilapia"
+    ],
+    "applies": "Tacos & Taco Bowls",
+    "keywords": [
+     "fiesta tacos"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Ground beef",
+     "Shredded chicken"
+    ],
+    "applies": "Tacos & Taco Bowls",
+    "keywords": [
+     "hard taco",
+     "soft taco"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Shredded chicken",
+     "Beef"
+    ],
+    "applies": "Tacos & Taco Bowls",
+    "keywords": [
+     "taco salad bowl"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Steak",
+     "Chicken",
+     "Shrimp"
+    ],
+    "applies": "Tacos & Taco Bowls",
+    "keywords": [
+     "fajita bowl"
+    ],
+    "upcharges": {
+     "Shrimp": "$1.00"
+    }
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Steak",
+     "Grilled chicken"
+    ],
+    "applies": "Quesadillas",
+    "keywords": [
+     "fajita quesadilla"
+    ]
+   },
+   {
+    "name": "Filling",
+    "choices": [
+     "Ground beef",
+     "Shredded beef",
+     "Shredded chicken"
+    ],
+    "applies": "all",
+    "keywords": [
+     "chimichangas",
+     "quesadilla rellena"
+    ]
+   },
+   {
+    "name": "Soft or fried",
+    "choices": [
+     "Soft",
+     "Fried"
+    ],
+    "applies": "Signature Dishes",
+    "keywords": [
+     "chimichangas"
+    ]
+   },
+   {
+    "name": "Salad",
+    "choices": [
+     "Tossed salad",
+     "Guacamole salad"
+    ],
+    "applies": "Signature Dishes",
+    "keywords": [
+     "carnitas"
+    ]
+   }
+  ]
+ },
+ "oxford|El Burrito Loco": {
+  "source": "https://storage.googleapis.com/msgsndr/yq5P7QOjNHGrAZMLiRY8/media/68f64f47b00f7503cf5cfa78.pdf",
+  "groups": [
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Steak",
+     "Pork",
+     "Chorizo",
+     "Fish",
+     "Al pastor (marinated pork, steak & pineapple)",
+     "Campechano (steak & chorizo)"
+    ],
+    "applies": "Mexican Grilled Tacos",
+    "keywords": [
+     "mexican grilled tacos"
+    ]
+   },
+   {
+    "name": "Tortilla",
+    "choices": [
+     "Corn",
+     "Flour"
+    ],
+    "applies": "Mexican Grilled Tacos",
+    "keywords": [
+     "mexican grilled tacos"
+    ]
+   },
+   {
+    "name": "Chicken or steak",
+    "choices": [
+     "Grilled chicken",
+     "Steak"
+    ],
+    "applies": "all",
+    "keywords": [
+     "chicken or steak fajitas",
+     "fajita burrito",
+     "quesadilla fajita",
+     "especial street tacos",
+     "la grande",
+     "burrito california",
+     "chilaquiles",
+     "jalisco chimichanga"
+    ]
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Single",
+     "Double"
+    ],
+    "applies": "Fajitas",
+    "keywords": [
+     "chicken or steak fajitas"
+    ],
+    "upcharges": {
+     "Double": "$13.00"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Single",
+     "Double"
+    ],
+    "applies": "Fajitas",
+    "keywords": [
+     "texas-style fajitas"
+    ],
+    "upcharges": {
+     "Double": "$14.49"
+    }
+   },
+   {
+    "name": "Filling",
+    "choices": [
+     "Shredded chicken",
+     "Ground beef",
+     "Shredded beef"
+    ],
+    "applies": "all",
+    "keywords": [
+     "burrito mexicano",
+     "chimichanga dinner"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Grilled chicken",
+     "Steak",
+     "Pulled pork",
+     "Chorizo"
+    ],
+    "applies": "Burritos",
+    "keywords": [
+     "mucho grande"
+    ]
+   },
+   {
+    "name": "Sauce",
+    "choices": [
+     "Hot",
+     "Mild"
+    ],
+    "applies": "Burritos",
+    "keywords": [
+     "burrito california"
+    ]
+   }
+  ]
+ },
+ "oxford|Oxford Sushi King": {
+  "source": "https://oxfordsushiking.com/food-menu",
+  "groups": [
+   {
+    "name": "Side",
+    "choices": [
+     "Miso soup",
+     "House salad"
+    ],
+    "applies": "Entrees",
+    "keywords": []
+   },
+   {
+    "name": "Spice level",
+    "choices": [
+     "No spicy",
+     "Medium spicy",
+     "Extra spicy"
+    ],
+    "applies": "Entrees",
+    "keywords": [
+     "pad thai"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Veggie",
+     "Chicken",
+     "Beef",
+     "Shrimp",
+     "Scallop"
+    ],
+    "applies": "Entrees",
+    "keywords": [
+     "pad thai"
+    ],
+    "upcharges": {
+     "Chicken": "$2.00",
+     "Beef": "$2.50",
+     "Shrimp": "$2.50",
+     "Scallop": "$4.00"
+    }
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Veggie",
+     "Tofu",
+     "Chicken",
+     "Beef",
+     "Shrimp"
+    ],
+    "applies": "Entrees",
+    "keywords": [
+     "lo mein"
+    ],
+    "upcharges": {
+     "Tofu": "$1.00",
+     "Chicken": "$3.00",
+     "Beef": "$4.00",
+     "Shrimp": "$4.00"
+    }
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Veggie",
+     "Kimchi",
+     "Chicken",
+     "Beef",
+     "Shrimp"
+    ],
+    "applies": "Entrees",
+    "keywords": [
+     "fried rice"
+    ],
+    "upcharges": {
+     "Kimchi": "$0.50",
+     "Chicken": "$1.50",
+     "Beef": "$3.00",
+     "Shrimp": "$3.00"
+    }
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Veggie",
+     "Chicken",
+     "Beef",
+     "Scallop"
+    ],
+    "applies": "Entrees",
+    "keywords": [
+     "yakisoba"
+    ],
+    "upcharges": {
+     "Chicken": "$2.00",
+     "Beef": "$3.00",
+     "Scallop": "$4.00"
+    }
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Pork"
+    ],
+    "applies": "Entrees",
+    "keywords": [
+     "katsu"
+    ],
+    "upcharges": {
+     "Pork": "$0.50"
+    }
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Shrimp"
+    ],
+    "applies": "Entrees",
+    "keywords": [
+     "teriyaki"
+    ],
+    "upcharges": {
+     "Shrimp": "$1.00"
+    }
+   }
+  ]
+ },
+ "oxford|Kofenya": {
+  "source": "https://www.kofenyacoffee.com/menu",
+  "groups": [
+   {
+    "name": "Tea",
+    "choices": [
+     "Earl Grey",
+     "English Breakfast",
+     "Peppermint",
+     "Red rooibos",
+     "Tropical green",
+     "Strawberry"
+    ],
+    "applies": "Tea & Others",
+    "keywords": [
+     "loose leaf tea"
+    ]
+   },
+   {
+    "name": "Hot or iced",
+    "choices": [
+     "Hot",
+     "Iced"
+    ],
+    "applies": "Tea & Others",
+    "keywords": [
+     "chai latte",
+     "matcha latte"
+    ]
+   }
+  ]
+ },
+ "oxford|Patterson's Cafe": {
+  "source": "https://pattersonscafe.com/breakfast/",
+  "groups": [
+   {
+    "name": "Dressing",
+    "choices": [
+     "Balsamic vinaigrette",
+     "Ranch",
+     "Blue cheese",
+     "Honey-mustard",
+     "Fat-free raspberry vinaigrette",
+     "Orange-honey vinaigrette",
+     "1000 Island",
+     "Oil & vinegar"
+    ],
+    "applies": "Salads",
+    "keywords": [
+     "simple salad"
+    ]
+   },
+   {
+    "name": "Stack size",
+    "choices": [
+     "Single cake",
+     "Short stack (2)",
+     "Full stack (3)"
+    ],
+    "applies": "Pancakes",
+    "keywords": [
+     "buttermilk",
+     "oreos and cream",
+     "chunky monkey"
+    ],
+    "upcharges": {
+     "Short stack (2)": "$2.00",
+     "Full stack (3)": "$4.00"
+    }
+   },
+   {
+    "name": "Bagel",
+    "choices": [
+     "Plain",
+     "Cinnamon raisin",
+     "Everything"
+    ],
+    "applies": "all",
+    "keywords": [
+     "bagel with a schmeer",
+     "steakagle"
+    ]
+   },
+   {
+    "name": "Meat",
+    "choices": [
+     "Sausage",
+     "Bacon",
+     "Ham"
+    ],
+    "applies": "all",
+    "keywords": [
+     "breakfast burrito",
+     "the works"
+    ]
+   },
+   {
+    "name": "Meat",
+    "choices": [
+     "Ham",
+     "Turkey"
+    ],
+    "applies": "all",
+    "keywords": [
+     "monte cristo"
+    ]
+   },
+   {
+    "name": "Steak temperature",
+    "choices": [
+     "Rare",
+     "Med-rare",
+     "Med",
+     "Med-well",
+     "Well done"
+    ],
+    "applies": "Specialties",
+    "keywords": [
+     "classic steak & eggs"
+    ]
+   },
+   {
+    "name": "Chicken",
+    "choices": [
+     "Cajun spiced",
+     "Plain"
+    ],
+    "applies": "Quesadillas",
+    "keywords": [
+     "cajun-dilla"
+    ]
+   }
+  ]
+ },
+ "oxford|Paesano's Pasta House": {
+  "source": "https://paesanospastahouse.com/menu-page/",
+  "groups": [
+   {
+    "name": "Side salad dressing",
+    "choices": [
+     "House vinaigrette",
+     "Ranch"
+    ],
+    "applies": "Preferiti Tradizionali",
+    "keywords": []
+   },
+   {
+    "name": "Side salad dressing",
+    "choices": [
+     "House vinaigrette",
+     "Ranch"
+    ],
+    "applies": "Carne Specialita",
+    "keywords": []
+   },
+   {
+    "name": "Side salad dressing",
+    "choices": [
+     "House vinaigrette",
+     "Ranch"
+    ],
+    "applies": "Vegetale Specialita",
+    "keywords": []
+   },
+   {
+    "name": "Side salad dressing",
+    "choices": [
+     "House vinaigrette",
+     "Ranch"
+    ],
+    "applies": "Pesce Specialita",
+    "keywords": []
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Side",
+     "Dinner"
+    ],
+    "applies": "Insalata",
+    "keywords": [],
+    "upcharges": {
+     "Dinner": "$4.00"
+    }
+   }
+  ]
+ },
+ "oxford|Steinkeller": {
+  "source": "https://irp.cdn-website.com/c9cc961d/files/uploaded/DinnerMenu082026FINAL.pdf",
+  "groups": [
+   {
+    "name": "Dressing",
+    "choices": [
+     "Ranch",
+     "Thousand Island",
+     "Bleu cheese",
+     "Italian",
+     "Caesar",
+     "Balsamic vinaigrette",
+     "Raspberry vinaigrette",
+     "Oil & vinegar"
+    ],
+    "applies": "Salads",
+    "keywords": []
+   },
+   {
+    "name": "Wurst",
+    "choices": [
+     "Brat",
+     "Mett",
+     "Cheddar mett",
+     "Spicy mett",
+     "Bierwurst"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wurst"
+    ]
+   },
+   {
+    "name": "Starter salad",
+    "choices": [
+     "Caesar",
+     "Keller"
+    ],
+    "applies": "Entrées",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Chips",
+     "Fries",
+     "Side Caesar salad",
+     "Side Keller salad"
+    ],
+    "applies": "Sandwiches",
+    "keywords": [],
+    "upcharges": {
+     "Fries": "$3.00",
+     "Side Caesar salad": "$3.00",
+     "Side Keller salad": "$3.00"
+    }
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Chips",
+     "Fries",
+     "Side Caesar salad",
+     "Side Keller salad"
+    ],
+    "applies": "Burgers",
+    "keywords": [],
+    "upcharges": {
+     "Fries": "$3.00",
+     "Side Caesar salad": "$3.00",
+     "Side Keller salad": "$3.00"
+    }
+   },
+   {
+    "name": "BBQ sauce",
+    "choices": [
+     "Sweet",
+     "Spicy",
+     "Carolina Gold"
+    ],
+    "applies": "Sandwiches",
+    "keywords": [
+     "pulled pork"
+    ]
+   },
+   {
+    "name": "Chicken",
+    "choices": [
+     "Grilled",
+     "Fried"
+    ],
+    "applies": "Sandwiches",
+    "keywords": [
+     "chicken sandwich"
+    ]
+   }
+  ]
+ },
+ "oxford|Bello Wood Fired Pizza": {
+  "source": "https://www.bellopizzastudio.com/_files/ugd/d3c3fc_bd5ecff0b82f49cbb7635c4688f94b78.pdf",
+  "groups": [
+   {
+    "name": "Pizza sauce",
+    "choices": [
+     "Red sauce",
+     "White sauce",
+     "Garlic and oil",
+     "Black truffle oil"
+    ],
+    "applies": "Specialty Pizzas",
+    "keywords": [
+     "goetta",
+     "verdura",
+     "kennesaw",
+     "the bello",
+     "meatza",
+     "create your own"
+    ]
+   },
+   {
+    "name": "Sausage",
+    "choices": [
+     "Sweet",
+     "Spicy"
+    ],
+    "applies": "Specialty Pizzas",
+    "keywords": [
+     "meatza"
+    ]
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Small",
+     "Large"
+    ],
+    "applies": "Intros and Insalata",
+    "keywords": [
+     "salad"
+    ],
+    "upcharges": {
+     "Large": "$5.00"
+    }
+   }
+  ]
+ },
+ "oxford|Bruno's Pizza": {
+  "source": "https://orderbrunospizza.com/oxford-bruno-s-pizza-food-menu",
+  "groups": [
+   {
+    "name": "Dressing",
+    "choices": [
+     "Ranch",
+     "French",
+     "1000 Island",
+     "Blue cheese",
+     "Italian"
+    ],
+    "applies": "Salads",
+    "keywords": []
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "1/2",
+     "Whole"
+    ],
+    "applies": "Sandwiches",
+    "keywords": [
+     "chicken club",
+     "buffalo chicken",
+     "meatball sub",
+     "chicken parmesan"
+    ],
+    "upcharges": {
+     "Whole": "$4.00"
+    }
+   }
+  ]
+ },
+ "oxford|Chop Bento": {
+  "source": "https://www.chopbento.com/menu/",
+  "groups": [
+   {
+    "name": "Base",
+    "choices": [
+     "White rice",
+     "Fried rice",
+     "Fried udon"
+    ],
+    "applies": "Japanese Bento Set",
+    "keywords": [
+     "bento set"
+    ],
+    "upcharges": {
+     "Fried rice": "$2.00",
+     "Fried udon": "$3.00"
+    }
+   },
+   {
+    "name": "Flavor",
+    "choices": [
+     "Original",
+     "Mango",
+     "Strawberry"
+    ],
+    "applies": "Drink & Desserts",
+    "keywords": [
+     "calpico"
+    ]
+   },
+   {
+    "name": "Flavor",
+    "choices": [
+     "Original",
+     "Lychee",
+     "Strawberry"
+    ],
+    "applies": "Drink & Desserts",
+    "keywords": [
+     "ramune"
+    ]
+   }
+  ]
+ },
+ "oxford|LaRosa's Pizza": {
+  "source": "https://www.larosas.com/menu/wings",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Mild buffalo",
+     "Hot buffalo",
+     "Barbecue",
+     "Garlic parmesan",
+     "Diablo"
+    ],
+    "applies": "Wings",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "LaRosa's Family Recipe Italian",
+     "LaRosa's Family Recipe creamy garlic",
+     "Buttermilk ranch",
+     "Lite ranch",
+     "French",
+     "Blue cheese"
+    ],
+    "applies": "Soups & Salads",
+    "keywords": [
+     "salad",
+     "antipasto"
+    ]
+   }
+  ]
+ },
+ "oxford|Sorriso Osteria + Bar": {
+  "source": "https://sorrisooxford.com/data/menu.js",
+  "groups": [
+   {
+    "name": "Dressing",
+    "choices": [
+     "Raspberry vinaigrette",
+     "Caesar",
+     "Italian",
+     "Balsamic glaze",
+     "Ranch"
+    ],
+    "applies": "Salads",
+    "keywords": [
+     "house salad"
+    ]
+   },
+   {
+    "name": "Noodle",
+    "choices": [
+     "Rotini",
+     "Fettuccine",
+     "Angel hair"
+    ],
+    "applies": "Pasta",
+    "keywords": [
+     "chicken alfredo",
+     "chicken marinara",
+     "sausage pesto"
+    ]
+   }
+  ]
+ },
+ "oxford|Skyline Chili": {
+  "source": "https://skylinechili.com/menu/",
+  "groups": [
+   {
+    "name": "Onions or beans",
+    "choices": [
+     "Diced onions",
+     "Beans"
+    ],
+    "applies": "Our Famous Ways",
+    "keywords": [
+     "4-way"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Ranch",
+     "Blue cheese"
+    ],
+    "applies": "Wraps",
+    "keywords": [
+     "buffalo chicken"
+    ]
+   },
+   {
+    "name": "Meat",
+    "choices": [
+     "Sausage",
+     "Bacon"
+    ],
+    "applies": "Breakfast",
+    "keywords": [
+     "breakfast burrito"
+    ]
+   }
+  ]
+ },
+ "oxford|Spring Street Treats": {
+  "source": "https://www.springstreettreats.com/menu",
+  "groups": [
+   {
+    "name": "Soft serve flavor",
+    "choices": [
+     "Vanilla",
+     "Chocolate",
+     "Twist"
+    ],
+    "applies": "all",
+    "keywords": [
+     "cone",
+     "mix-up",
+     "sundae your way",
+     "brownie sundae",
+     "cheesecake sundae",
+     "banana split",
+     "drumstick",
+     "reese",
+     "yummy gummy"
+    ]
+   },
+   {
+    "name": "Cone",
+    "choices": [
+     "Sugar",
+     "Cake"
+    ],
+    "applies": "Cones",
+    "keywords": [
+     "small cone"
+    ]
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Small",
+     "Medium",
+     "Large"
+    ],
+    "applies": "Specialties by Size",
+    "keywords": [],
+    "upcharges": {
+     "Medium": "$1.00",
+     "Large": "$1.50"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Small",
+     "Medium",
+     "Large"
+    ],
+    "applies": "Mix-Ups",
+    "keywords": [],
+    "upcharges": {
+     "Medium": "$1.00",
+     "Large": "$2.00"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Small",
+     "Medium",
+     "Large"
+    ],
+    "applies": "Shakes & Malts",
+    "keywords": [],
+    "upcharges": {
+     "Medium": "$1.00",
+     "Large": "$2.00"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Small",
+     "Medium",
+     "Large"
+    ],
+    "applies": "Shaved Ice",
+    "keywords": [],
+    "upcharges": {
+     "Medium": "$1.00",
+     "Large": "$1.75"
+    }
+   },
+   {
+    "name": "Flavor",
+    "choices": [
+     "Blue raspberry",
+     "Cherry",
+     "Lemon-lime",
+     "Grape",
+     "Orange",
+     "Strawberry",
+     "Watermelon",
+     "Cotton candy",
+     "Bubble gum"
+    ],
+    "applies": "Shaved Ice",
+    "keywords": []
+   }
+  ]
+ }
+}

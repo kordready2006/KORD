@@ -287,6 +287,13 @@ def main():
             mod_files.update(json.load(open(path)))
         except ValueError:
             print("skipped unreadable", path)
+    # Choice lists (wing sauces, breads, dressings...) from each restaurant's own menu: data/menus_opts/<town>.json.
+    opts, opt_files = {}, {}
+    for path in sorted(glob.glob(os.path.join(ROOT, "data", "menus_opts", "*.json"))):
+        try:
+            opt_files.update(json.load(open(path)))
+        except ValueError:
+            print("skipped unreadable", path)
     for path in sorted(glob.glob(os.path.join(ROOT, "data", "menus", "*.json"))):
         for key, m in json.load(open(path)).items():
             dd = descs.get(key, {})
@@ -300,6 +307,16 @@ def main():
                 menus[sid] = items
             if sid:
                 secs = {i["s"] for i in items}
+                for g in (opt_files.get(key, {}).get("groups") or []):
+                    ch = [str(c).strip() for c in g.get("choices", []) if 1 <= len(str(c).strip()) <= 40]
+                    ch = list(dict.fromkeys(ch))[:25]
+                    if len(ch) >= 2 and g.get("name"):
+                        row = {"g": str(g["name"]).strip()[:30], "c": ch, "a": g.get("applies") if g.get("applies") in secs else "all",
+                               "k": [str(k).lower().strip() for k in g.get("keywords", []) if str(k).strip()][:6]}
+                        ups = {c: v for c, v in (g.get("upcharges") or {}).items() if c in ch and re.match(r"\$\d+(\.\d\d)?$", str(v))}
+                        if ups:
+                            row["u"] = ups
+                        opts.setdefault(sid, []).append(row)
                 for i in m.get("items", []):
                     nm, pr, sec = (i.get("name") or "").strip(), (i.get("price") or "").strip(), (i.get("section") or "").strip()
                     if not re.match(r"\$\d+(\.\d\d)?$", pr) or not 2 <= len(nm) <= 40:
@@ -349,9 +366,11 @@ def main():
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(sum(1 for t in live for sp in t["spots"] if sp.get("order")), "places with an order link; shared server", "ON" if out.get("server") else "not configured")
     menus["_mods"] = {k: v[:25] for k, v in mods.items() if v}
+    menus["_opts"] = {k: v[:8] for k, v in opts.items() if v}
     with open(os.path.join(ROOT, "data", "menus.json"), "w") as f:
         json.dump(menus, f, ensure_ascii=False, separators=(",", ":"))
-    del menus["_mods"]
+    del menus["_mods"], menus["_opts"]
+    print(len(opts), "places with choice lists,", sum(len(v) for v in opts.values()), "lists")
     print(len(mods), "places with add-on prices,", sum(len(v) for v in mods.values()), "add-ons")
     print(len(menus), "menus,", sum(len(v) for v in menus.values()), "dishes")
 

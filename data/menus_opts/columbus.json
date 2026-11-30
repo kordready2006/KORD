@@ -1,0 +1,1537 @@
+{
+ "columbus|Varsity Club Restaurant & Bar": {
+  "source": "https://theoriginalvarsityclub.com/columbus-osu-campus-varsity-club-restaurant-and-bar-food-menu",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Mild",
+     "Medium",
+     "Hot",
+     "BBQ",
+     "Hot BBQ",
+     "Spicy garlic"
+    ],
+    "applies": "Appetizers",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Wing style",
+    "choices": [
+     "Traditional",
+     "Boneless"
+    ],
+    "applies": "Appetizers",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Ranch",
+     "Chipotle ranch",
+     "Honey mustard",
+     "Italian",
+     "Raspberry vinaigrette",
+     "Balsamic",
+     "French",
+     "1000 Island",
+     "Blue cheese"
+    ],
+    "applies": "Salads",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "French fries",
+     "Tavern chips"
+    ],
+    "applies": "Sandwiches",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "French fries",
+     "Tavern chips"
+    ],
+    "applies": "Burgers",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "French fries",
+     "Tavern chips"
+    ],
+    "applies": "Subs",
+    "keywords": []
+   },
+   {
+    "name": "Cheese",
+    "choices": [
+     "American",
+     "Swiss",
+     "Cheddar",
+     "Provolone",
+     "Pepper jack"
+    ],
+    "applies": "Burgers",
+    "keywords": [
+     "cheeseburger"
+    ]
+   },
+   {
+    "name": "Bread",
+    "choices": [
+     "White toast",
+     "Wheat toast",
+     "Rye toast"
+    ],
+    "applies": "Sandwiches",
+    "keywords": [
+     "club"
+    ]
+   }
+  ]
+ },
+ "columbus|Plaza Mexican Grill": {
+  "source": "https://plazamexicangrill.com/columbus-ohio-state-university-main-campus-plaza-mexican-grill-food-menu",
+  "groups": [
+   {
+    "name": "Side",
+    "choices": [
+     "Mexican rice",
+     "Black beans",
+     "Refried beans",
+     "Fries"
+    ],
+    "applies": "Plaza Street Tacos",
+    "keywords": []
+   },
+   {
+    "name": "Combo item",
+    "choices": [
+     "Soft taco",
+     "Enchilada",
+     "Burrito",
+     "Quesadilla",
+     "Chile rellano"
+    ],
+    "applies": "Make Your Own Combo",
+    "keywords": []
+   },
+   {
+    "name": "Sides (choose 2)",
+    "choices": [
+     "Yellow rice",
+     "Refried beans",
+     "Salad with sour cream",
+     "Black beans"
+    ],
+    "applies": "Make Your Own Combo",
+    "keywords": []
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Shredded chicken",
+     "Ground beef"
+    ],
+    "applies": "Specialties",
+    "keywords": [
+     "quesadilla mexicana"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Steak"
+    ],
+    "applies": "Specialties",
+    "keywords": [
+     "fajita quesadilla"
+    ]
+   },
+   {
+    "name": "Filling",
+    "choices": [
+     "Chicken",
+     "Beef",
+     "Veggie"
+    ],
+    "applies": "Specialties",
+    "keywords": [
+     "enchiladas mexicanas"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Shredded beef"
+    ],
+    "applies": "Specialties",
+    "keywords": [
+     "chimichanga supreme"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Steak",
+     "Chicken"
+    ],
+    "applies": "Burritos",
+    "keywords": [
+     "burrito fajita"
+    ]
+   }
+  ]
+ },
+ "columbus|The O on Lane": {
+  "source": "https://theoonlane.com/columbus-osu-campus-the-o-on-lane-food-menu",
+  "groups": [
+   {
+    "name": "Wing sauce or dry rub",
+    "choices": [
+     "Mild buffalo",
+     "Hot buffalo",
+     "BBQ",
+     "Spicy BBQ",
+     "Chipotle ranch",
+     "Spicy garlic parm",
+     "Frank's Red Hot sweet chili sauce",
+     "Mango habanero",
+     "Lemon pepper dry rub",
+     "Cajun dry rub",
+     "Scipio Spice dry rub"
+    ],
+    "applies": "Wings",
+    "keywords": []
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "6 wings",
+     "12 wings"
+    ],
+    "applies": "Wings",
+    "keywords": [],
+    "upcharges": {
+     "12 wings": "$8.00"
+    }
+   },
+   {
+    "name": "Wing sauce or dry rub",
+    "choices": [
+     "Mild buffalo",
+     "Hot buffalo",
+     "BBQ",
+     "Spicy BBQ",
+     "Chipotle ranch",
+     "Spicy garlic parm",
+     "Frank's Red Hot sweet chili sauce",
+     "Mango habanero",
+     "Lemon pepper dry rub",
+     "Cajun dry rub",
+     "Scipio Spice dry rub"
+    ],
+    "applies": "Appetizers",
+    "keywords": [
+     "cauliflower",
+     "fried shrimp",
+     "sampler"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Italian",
+     "Ranch",
+     "Balsamic vinaigrette",
+     "Bleu cheese",
+     "Honey mustard",
+     "Caesar"
+    ],
+    "applies": "Salads",
+    "keywords": [
+     "house",
+     "cobb"
+    ]
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Fries",
+     "Side salad",
+     "Onion rings"
+    ],
+    "applies": "Wraps",
+    "keywords": [],
+    "upcharges": {
+     "Onion rings": "$1.00"
+    }
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Fries",
+     "Side salad",
+     "Onion rings"
+    ],
+    "applies": "Handhelds & More",
+    "keywords": [],
+    "upcharges": {
+     "Onion rings": "$1.00"
+    }
+   }
+  ]
+ },
+ "columbus|Ledo's Tavern": {
+  "source": "https://www.ledostavern.com/columbus-ledo-s-tavern-food-menu",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Frank's Red Hot",
+     "BBQ",
+     "Frank's sweet chili",
+     "Teriyaki",
+     "Garlic parmesan"
+    ],
+    "applies": "Wings",
+    "keywords": []
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "1/2 lb",
+     "1 lb"
+    ],
+    "applies": "Wings",
+    "keywords": [],
+    "upcharges": {
+     "1 lb": "$6.00"
+    }
+   }
+  ]
+ },
+ "columbus|City Tavern": {
+  "source": "https://citytaverncolumbus.com/columbus-italian-village-city-tavern-food-menu",
+  "groups": [
+   {
+    "name": "Sauce or dry rub",
+    "choices": [
+     "Firebird",
+     "Original City Sauce",
+     "Buffalo",
+     "Sweet BBQ",
+     "Tavern Gold Cajun dry rub",
+     "Ranch dry rub"
+    ],
+    "applies": "Chicken Wings, Drums & Fingers",
+    "keywords": [
+     "wings",
+     "fingers",
+     "drums"
+    ]
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "5 wings",
+     "10 wings"
+    ],
+    "applies": "Chicken Wings, Drums & Fingers",
+    "keywords": [
+     "wings"
+    ],
+    "upcharges": {
+     "10 wings": "$6.00"
+    }
+   },
+   {
+    "name": "Preparation",
+    "choices": [
+     "Grilled",
+     "Fried"
+    ],
+    "applies": "Specialty Sandwiches & Wraps",
+    "keywords": [
+     "chicken sandwich"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Grilled chicken",
+     "Roasted turkey"
+    ],
+    "applies": "Specialty Sandwiches & Wraps",
+    "keywords": [
+     "california wrap"
+    ]
+   }
+  ]
+ },
+ "columbus|Adriatico's": {
+  "source": "https://adriaticososu.com/columbus/menu/",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "BBQ",
+     "Mild",
+     "Medium",
+     "Buffalo (wet or dry rub)",
+     "Spicy garlic",
+     "Hot"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Crust",
+    "choices": [
+     "Extra thin",
+     "Thin",
+     "Sicilian (thick)"
+    ],
+    "applies": "Specialty Pizzas",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Regular chips",
+     "BBQ chips",
+     "Salt & vinegar chips",
+     "Pretzels",
+     "Fries",
+     "Tots"
+    ],
+    "applies": "Subs",
+    "keywords": [],
+    "upcharges": {
+     "Fries": "$2.00",
+     "Tots": "$2.00"
+    }
+   },
+   {
+    "name": "Cheese",
+    "choices": [
+     "Cheddar",
+     "Pepper jack",
+     "Provolone",
+     "Swiss"
+    ],
+    "applies": "Subs",
+    "keywords": []
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Apple cider vinaigrette house dressing",
+     "Light Italian",
+     "Light ranch",
+     "Ranch",
+     "Thousand Island",
+     "Honey Dijon mustard",
+     "Honey French",
+     "Blue cheese",
+     "Caesar",
+     "Balsamic vinaigrette",
+     "Golden Italian"
+    ],
+    "applies": "Salads",
+    "keywords": []
+   },
+   {
+    "name": "Dipping sauce",
+    "choices": [
+     "Garlic butter",
+     "Pizza sauce",
+     "Frosting",
+     "Melted cheese"
+    ],
+    "applies": "Breadsticks",
+    "keywords": []
+   },
+   {
+    "name": "Dipping sauce",
+    "choices": [
+     "Melted cheese",
+     "Garlic butter",
+     "Pizza sauce",
+     "Dressing"
+    ],
+    "applies": "Zonis",
+    "keywords": []
+   },
+   {
+    "name": "Sauce",
+    "choices": [
+     "Meat sauce",
+     "Veggie sauce"
+    ],
+    "applies": "Pasta Dinners",
+    "keywords": [
+     "ravioli"
+    ]
+   }
+  ]
+ },
+ "columbus|Ethyl & Tank": {
+  "source": "https://ethylandtank.com/menu/lunch-dinner",
+  "groups": [
+   {
+    "name": "Dip",
+    "choices": [
+     "Queso",
+     "Guacamole",
+     "Beer cheese",
+     "Pico",
+     "Salsa"
+    ],
+    "applies": "Appetizers",
+    "keywords": [
+     "chips & dip"
+    ]
+   }
+  ]
+ },
+ "columbus|Halal Munchies": {
+  "source": "https://www.thehalalmunchies.com/menu",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Regular BBQ",
+     "Buffalo"
+    ],
+    "applies": "WINGS & TENDERS",
+    "keywords": [
+     "wings"
+    ]
+   },
+   {
+    "name": "Spice level",
+    "choices": [
+     "Mild",
+     "Spice"
+    ],
+    "applies": "WINGS & TENDERS",
+    "keywords": [
+     "tenders"
+    ]
+   }
+  ]
+ },
+ "columbus|Local Cantina": {
+  "source": "https://www.localcantina.com/menu",
+  "groups": [
+   {
+    "name": "Protein",
+    "choices": [
+     "Chorizo",
+     "Carnitas",
+     "Barbacoa",
+     "Grilled chicken"
+    ],
+    "applies": "HOUSE TACOS",
+    "keywords": [
+     "truck style"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Steak"
+    ],
+    "applies": "BURRITOS",
+    "keywords": [
+     "fajita"
+    ],
+    "upcharges": {
+     "Steak": "$2.00"
+    }
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Cauliflower",
+     "Chicken",
+     "Shrimp",
+     "Steak"
+    ],
+    "applies": "PLATES",
+    "keywords": [
+     "fajitas"
+    ],
+    "upcharges": {
+     "Steak": "$4.00"
+    }
+   },
+   {
+    "name": "Craft side",
+    "choices": [
+     "Black beans",
+     "Crispy potatoes",
+     "Jalapeño slaw",
+     "Cilantro lime rice",
+     "Street corn",
+     "Mac n' cheese",
+     "French fries",
+     "Refried beans"
+    ],
+    "applies": "PLATES",
+    "keywords": [
+     "fajitas"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Ground beef"
+    ],
+    "applies": "PLATES",
+    "keywords": [
+     "taco salad"
+    ]
+   },
+   {
+    "name": "House tacos (choose 2)",
+    "choices": [
+     "Americano",
+     "Carnitas",
+     "Cali chicken",
+     "Tinga chicken",
+     "Saucy pig",
+     "Barbacoa",
+     "Cantina fish",
+     "Blackened fish",
+     "Crispy potato",
+     "Truck style"
+    ],
+    "applies": "LUNCH",
+    "keywords": [
+     "like a local"
+    ]
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Half cantina house salad",
+     "Chicken poblano soup"
+    ],
+    "applies": "LUNCH",
+    "keywords": [
+     "like a local"
+    ]
+   }
+  ]
+ },
+ "columbus|Kittie's": {
+  "source": "https://kittiescakes.com/menu",
+  "groups": [
+   {
+    "name": "Bread",
+    "choices": [
+     "Biscuit",
+     "Focaccia"
+    ],
+    "applies": "SERVED ALL DAY",
+    "keywords": [
+     "make your own"
+    ]
+   }
+  ]
+ },
+ "columbus|Hubbard Grille": {
+  "source": "https://www.hubbardgrille.com/menus",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Bourbon BBQ",
+     "Buffalo",
+     "Hubs rub"
+    ],
+    "applies": "Wings",
+    "keywords": []
+   },
+   {
+    "name": "Dip",
+    "choices": [
+     "Bleu cheese",
+     "Ranch"
+    ],
+    "applies": "Wings",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Fries",
+     "Sweet potato fries",
+     "Hub fries",
+     "Mac & cheese"
+    ],
+    "applies": "Sandwiches",
+    "keywords": [],
+    "upcharges": {
+     "Sweet potato fries": "$2.00",
+     "Hub fries": "$2.00",
+     "Mac & cheese": "$3.00"
+    }
+   }
+  ]
+ },
+ "columbus|Arch City Tavern": {
+  "source": "https://archcitytavern.com/food-menu/",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Buffalo",
+     "Blue cheese buffalo",
+     "Smoky chipotle",
+     "BBQ"
+    ],
+    "applies": "Shareables",
+    "keywords": [
+     "wings"
+    ]
+   }
+  ]
+ },
+ "columbus|Red Chili Asian Kitchen": {
+  "source": "https://www.redchiliasiankitchen.com/menu",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Plain",
+     "Cheesling",
+     "General Tso's",
+     "Tianjin chili & Sichuan peppercorn",
+     "Sweet chili"
+    ],
+    "applies": "韩式炸鸡 (Korean Fried Chicken)",
+    "keywords": [
+     "wings",
+     "drumsticks"
+    ]
+   },
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Plain",
+     "Cheesling",
+     "General Tso's",
+     "Tianjin chili & Sichuan peppercorn",
+     "Sweet chili"
+    ],
+    "applies": "单人拼盘 (Special Combination - Individual Portion)",
+    "keywords": [
+     "wings",
+     "drumsticks"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Tofu"
+    ],
+    "applies": "all",
+    "keywords": [
+     "chicken/tofu"
+    ]
+   }
+  ]
+ },
+ "columbus|Piada Italian Street Food (Bexley)": {
+  "source": "https://mypiada.com/menu",
+  "groups": [
+   {
+    "name": "Pasta",
+    "choices": [
+     "Spaghetti",
+     "Rigatoni"
+    ],
+    "applies": "Tossed Pastas",
+    "keywords": []
+   }
+  ]
+ },
+ "columbus|Condado Tacos (Short North)": {
+  "source": "https://condadotacos.com/menu-food/",
+  "groups": [
+   {
+    "name": "Protein",
+    "choices": [
+     "Roasted chicken",
+     "Tex-Mex ground beef",
+     "Veggie chorizo + poblanos"
+    ],
+    "applies": "Nachos",
+    "keywords": [
+     "loaded nachos"
+    ]
+   },
+   {
+    "name": "Shell",
+    "choices": [
+     "Flour",
+     "Hard corn"
+    ],
+    "applies": "BEEF",
+    "keywords": [
+     "basic b"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Grass-fed steak",
+     "Roasted chicken",
+     "Black beans",
+     "Braised beef brisket"
+    ],
+    "applies": "Steak",
+    "keywords": [
+     "street corn"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Roasted chicken",
+     "Tex-Mex ground beef"
+    ],
+    "applies": "Kids",
+    "keywords": [
+     "small bud"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Tex-Mex ground beef",
+     "Roasted chicken",
+     "Veggie chorizo + poblanos"
+    ],
+    "applies": "High Protein Bowls",
+    "keywords": [
+     "loaded taco salad"
+    ]
+   }
+  ]
+ },
+ "columbus|Pho Social": {
+  "source": "https://phosocialcolumbus.com/",
+  "groups": [
+   {
+    "name": "Protein",
+    "choices": [
+     "Marinated pork",
+     "Beef",
+     "Chicken",
+     "Shrimp",
+     "Salmon",
+     "Tofu"
+    ],
+    "applies": "Rice & Noodle Plates",
+    "keywords": []
+   },
+   {
+    "name": "Served with",
+    "choices": [
+     "Toasted French roll",
+     "Rice",
+     "Noodles"
+    ],
+    "applies": "Soups & Stews",
+    "keywords": [
+     "beef stew"
+    ]
+   },
+   {
+    "name": "Served with",
+    "choices": [
+     "French roll",
+     "White rice",
+     "Noodles"
+    ],
+    "applies": "Soups & Stews",
+    "keywords": [
+     "curry chicken"
+    ]
+   },
+   {
+    "name": "Noodles",
+    "choices": [
+     "Egg noodles",
+     "Rice noodles"
+    ],
+    "applies": "Soups & Stews",
+    "keywords": [
+     "bbq pork noodle soup"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Beef",
+     "Chicken",
+     "Shrimp",
+     "Tofu"
+    ],
+    "applies": "Soups & Stews",
+    "keywords": [
+     "egg noodle soup"
+    ]
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Mango",
+     "Broccoli"
+    ],
+    "applies": "Chef's Plates",
+    "keywords": [
+     "catfish",
+     "salmon"
+    ]
+   }
+  ]
+ },
+ "columbus|Press Grill": {
+  "source": "https://pressgrill.net/our-menu/",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Medium",
+     "Honey BBQ",
+     "Hot",
+     "Honey mustard"
+    ],
+    "applies": "Appetizers",
+    "keywords": [
+     "wings"
+    ]
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "6 wings",
+     "10 wings"
+    ],
+    "applies": "Appetizers",
+    "keywords": [
+     "wings"
+    ],
+    "upcharges": {
+     "10 wings": "$4.00"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Small",
+     "Large"
+    ],
+    "applies": "Appetizers",
+    "keywords": [
+     "loaded cottage fries"
+    ],
+    "upcharges": {
+     "Large": "$5.00"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Small",
+     "Regular"
+    ],
+    "applies": "Appetizers",
+    "keywords": [
+     "salad"
+    ],
+    "upcharges": {
+     "Regular": "$3.50"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Small",
+     "Bowl"
+    ],
+    "applies": "Appetizers",
+    "keywords": [
+     "soup"
+    ],
+    "upcharges": {
+     "Bowl": "$1.50"
+    }
+   },
+   {
+    "name": "Patties",
+    "choices": [
+     "Single",
+     "Double",
+     "Triple"
+    ],
+    "applies": "Sandwiches",
+    "keywords": [
+     "cheeseburger"
+    ],
+    "upcharges": {
+     "Double": "$4.00",
+     "Triple": "$7.00"
+    }
+   },
+   {
+    "name": "Patties",
+    "choices": [
+     "Single",
+     "Double",
+     "Triple"
+    ],
+    "applies": "Sandwiches",
+    "keywords": [
+     "press burger"
+    ],
+    "upcharges": {
+     "Double": "$4.50",
+     "Triple": "$6.50"
+    }
+   },
+   {
+    "name": "Cheese",
+    "choices": [
+     "Ohio colby",
+     "Provo-nello"
+    ],
+    "applies": "Pizzas",
+    "keywords": [
+     "cheese"
+    ]
+   }
+  ]
+ },
+ "columbus|Heirloom Cafe": {
+  "source": "https://www.theheirloomcafe.com/_files/ugd/8f5fbf_6506d92407b345019e3d6afbdde897bd.pdf",
+  "groups": [
+   {
+    "name": "Bread",
+    "choices": [
+     "House-made whole wheat bread",
+     "Bagel"
+    ],
+    "applies": "BREAKFAST & BRUNCH",
+    "keywords": [
+     "egg sammie"
+    ],
+    "upcharges": {
+     "Bagel": "$1.00"
+    }
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Side salad",
+     "Chips",
+     "Fruit",
+     "Soup",
+     "Potato salad"
+    ],
+    "applies": "COFFEE & ESPRESSO",
+    "keywords": [
+     "grilled munster",
+     "chicken club",
+     "tuna salad sandwich"
+    ],
+    "upcharges": {
+     "Fruit": "$1.00",
+     "Soup": "$1.00",
+     "Potato salad": "$1.00"
+    }
+   },
+   {
+    "name": "Half sandwich",
+    "choices": [
+     "1/2 grilled muenster",
+     "1/2 tuna salad sandwich"
+    ],
+    "applies": "LUNCH",
+    "keywords": [
+     "combo"
+    ]
+   },
+   {
+    "name": "Large side",
+    "choices": [
+     "Soup",
+     "Salad",
+     "Fruit",
+     "Potato salad"
+    ],
+    "applies": "LUNCH",
+    "keywords": [
+     "combo"
+    ]
+   },
+   {
+    "name": "Small side",
+    "choices": [
+     "Chips",
+     "Salad"
+    ],
+    "applies": "LUNCH",
+    "keywords": [
+     "combo"
+    ]
+   }
+  ]
+ },
+ "columbus|Native Cold Pressed": {
+  "source": "https://www.nativecoldpressed.com/_files/ugd/1b30b5_d8149745a64e4d838f2ddc0ef1f42c85.pdf",
+  "groups": [
+   {
+    "name": "Mylk",
+    "choices": [
+     "Almond",
+     "Cashew",
+     "Oat"
+    ],
+    "applies": "lattes",
+    "keywords": [
+     "classic matcha"
+    ]
+   }
+  ]
+ },
+ "columbus|Bexley Pizza Plus": {
+  "source": "https://www.bexleypizzaplus.com/wp-content/uploads/2025/12/BEXLEY-PIZZA-PLUS-MENU-updated-5_28_23-Google-Docs.pdf",
+  "groups": [
+   {
+    "name": "Crust",
+    "choices": [
+     "Traditional crust",
+     "Thin crust"
+    ],
+    "applies": "Specialty Red Pizzas",
+    "keywords": []
+   },
+   {
+    "name": "Crust",
+    "choices": [
+     "Traditional crust",
+     "Thin crust"
+    ],
+    "applies": "Specialty White Pizzas",
+    "keywords": []
+   },
+   {
+    "name": "Cheese",
+    "choices": [
+     "Provolone",
+     "Colby",
+     "Swiss"
+    ],
+    "applies": "Subs",
+    "keywords": [
+     "& cheese"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Italian",
+     "Lite Italian",
+     "Ranch",
+     "Greek",
+     "Caesar",
+     "Honey French",
+     "Blue cheese",
+     "Balsamic vinaigrette",
+     "Fat-free raspberry vinaigrette"
+    ],
+    "applies": "Fresh Salads",
+    "keywords": []
+   }
+  ]
+ },
+ "columbus|Ray Ray's Hog Pit (Clintonville)": {
+  "source": "https://rayrayshogpit.com/clintonville",
+  "groups": [
+   {
+    "name": "Style",
+    "choices": [
+     "Wet",
+     "Dry rubbed"
+    ],
+    "applies": "Smoked Ribs & Wings",
+    "keywords": []
+   },
+   {
+    "name": "Sauce",
+    "choices": [
+     "Ray Ray's sweet BBQ",
+     "Jalapeno BBQ",
+     "Habanero BBQ",
+     "Carolina vinegar based"
+    ],
+    "applies": "Sandwiches",
+    "keywords": [
+     "brisket"
+    ]
+   },
+   {
+    "name": "Sauce",
+    "choices": [
+     "Spicy jerk",
+     "Jalapeño BBQ"
+    ],
+    "applies": "Sandwiches",
+    "keywords": [
+     "cauliflower"
+    ]
+   }
+  ]
+ },
+ "columbus|Union Cafe": {
+  "source": "https://www.unioncafe.com/dinner",
+  "groups": [
+   {
+    "name": "Wing sauce or dry rub",
+    "choices": [
+     "Buffalo",
+     "BBQ",
+     "Butter garlic parm",
+     "Mae Ploy",
+     "Sesame garlic",
+     "Sriracha",
+     "Sriracha Thai",
+     "Cajun dry rub",
+     "Cajun ranch dry rub",
+     "Dry ranch dry rub",
+     "Lemon pepper dry rub"
+    ],
+    "applies": "Dinner",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Wing dip",
+    "choices": [
+     "Ranch",
+     "Bleu cheese"
+    ],
+    "applies": "Dinner",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Ranch",
+     "Bleu cheese",
+     "Caesar",
+     "Honey mustard",
+     "Raspberry vinaigrette",
+     "Cilantro lime ranch",
+     "Italian",
+     "Balsamic vinaigrette",
+     "1000 Island"
+    ],
+    "applies": "Dinner",
+    "keywords": [
+     "house salad"
+    ]
+   },
+   {
+    "name": "Base",
+    "choices": [
+     "Fries",
+     "Tots"
+    ],
+    "applies": "Dinner",
+    "keywords": [
+     "loaded fries or tots"
+    ]
+   },
+   {
+    "name": "Chicken",
+    "choices": [
+     "Grilled",
+     "Crispy"
+    ],
+    "applies": "Dinner",
+    "keywords": [
+     "buffalo ranch",
+     "hot chix"
+    ]
+   },
+   {
+    "name": "Sauce",
+    "choices": [
+     "Buffalo",
+     "BBQ"
+    ],
+    "applies": "Dinner",
+    "keywords": [
+     "crispy chicken quesadilla"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Grilled chicken",
+     "Shrimp",
+     "Salmon"
+    ],
+    "applies": "Dinner",
+    "keywords": [
+     "teriyaki bowl",
+     "mediterranean bowl"
+    ],
+    "upcharges": {
+     "Shrimp": "$4.00",
+     "Salmon": "$6.00"
+    }
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Grilled chicken",
+     "Tofu",
+     "Shrimp",
+     "Salmon"
+    ],
+    "applies": "Dinner",
+    "keywords": [
+     "lemon caper chicken"
+    ],
+    "upcharges": {
+     "Shrimp": "$2.00",
+     "Salmon": "$4.00"
+    }
+   }
+  ]
+ },
+ "columbus|Understory": {
+  "source": "https://www.understorycbus.com/commons",
+  "groups": [
+   {
+    "name": "Side",
+    "choices": [
+     "Fries",
+     "Side house salad",
+     "Cup of soup",
+     "Seasonal salad"
+    ],
+    "applies": "SANDWICHES",
+    "keywords": [],
+    "upcharges": {
+     "Cup of soup": "$3.00",
+     "Seasonal salad": "$3.00"
+    }
+   }
+  ]
+ },
+ "columbus|Buckeye Donuts": {
+  "source": "https://buckeyedonuts.com/menu",
+  "groups": [
+   {
+    "name": "Bread",
+    "choices": [
+     "Plain bagel",
+     "Everything bagel",
+     "Texas toast",
+     "Wheat toast",
+     "English muffin",
+     "Croissant"
+    ],
+    "applies": "Hot Breakfast Sandwiches",
+    "keywords": [],
+    "upcharges": {
+     "Croissant": "$0.25"
+    }
+   },
+   {
+    "name": "Bagel",
+    "choices": [
+     "Plain",
+     "Everything"
+    ],
+    "applies": "Breakfast Sides",
+    "keywords": [
+     "bagel"
+    ]
+   },
+   {
+    "name": "Meat",
+    "choices": [
+     "Sausage",
+     "Bacon",
+     "Ham",
+     "Kielbasa"
+    ],
+    "applies": "Breakfast",
+    "keywords": [
+     "breakfast special"
+    ]
+   },
+   {
+    "name": "Toast",
+    "choices": [
+     "White",
+     "Wheat"
+    ],
+    "applies": "Breakfast",
+    "keywords": [
+     "breakfast special"
+    ]
+   },
+   {
+    "name": "Sauce",
+    "choices": [
+     "House made tzatziki",
+     "Tahini",
+     "Ranch",
+     "BBQ",
+     "Honey mustard",
+     "Mayo",
+     "Italian",
+     "Sriracha",
+     "Buffalo",
+     "Home made Cajun"
+    ],
+    "applies": "Gyros",
+    "keywords": []
+   }
+  ]
+ },
+ "columbus|HangOverEasy": {
+  "source": "https://hangovereasy.com/menu/university-district/",
+  "groups": [
+   {
+    "name": "Side",
+    "choices": [
+     "Fries",
+     "Hoe fries",
+     "Sweet potato tots",
+     "Side salad",
+     "Fruit"
+    ],
+    "applies": "Food",
+    "keywords": [
+     "buffalo chicken sandwich",
+     "reuben",
+     "og burger",
+     "belt",
+     "hoe burger",
+     "chorizo burger",
+     "cluckin"
+    ]
+   },
+   {
+    "name": "Toast",
+    "choices": [
+     "Wheat",
+     "Sourdough",
+     "Rye",
+     "English muffin"
+    ],
+    "applies": "Food",
+    "keywords": [
+     "verde mile",
+     "garden party",
+     "philly cheese steak",
+     "hamageddon",
+     "chicken fried steak",
+     "pollo party",
+     "sausage party",
+     "cbh",
+     "the dirty"
+    ]
+   }
+  ]
+ },
+ "columbus|Brassica (Short North)": {
+  "source": "https://brassicas.com/menu/",
+  "groups": [
+   {
+    "name": "Filling",
+    "choices": [
+     "Falafel",
+     "Chicken",
+     "Vegetables",
+     "Brisket"
+    ],
+    "applies": "Choose",
+    "keywords": []
+   },
+   {
+    "name": "Spread",
+    "choices": [
+     "Hummus",
+     "Baba"
+    ],
+    "applies": "Choose",
+    "keywords": []
+   },
+   {
+    "name": "Crunch",
+    "choices": [
+     "Crispy onions",
+     "Pita chips"
+    ],
+    "applies": "Choose",
+    "keywords": []
+   },
+   {
+    "name": "Pickles",
+    "choices": [
+     "Pickles",
+     "Sweet beets",
+     "Cukes + radishes",
+     "Cabbage"
+    ],
+    "applies": "Choose",
+    "keywords": []
+   },
+   {
+    "name": "Sauces + extras",
+    "choices": [
+     "Special sauce",
+     "Roasted red pepper",
+     "Tahini dressing",
+     "Feta cheese",
+     "Z'hug",
+     "Jalapeño cilantro"
+    ],
+    "applies": "Choose",
+    "keywords": []
+   }
+  ]
+ }
+}

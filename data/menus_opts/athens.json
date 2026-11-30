@@ -1,0 +1,1340 @@
+{
+ "athens|Bagel Street Deli": {
+  "source": "https://www.order-bsd.com/uploads/b/767ad490-f682-11ea-b7f7-0b32e7ad992b/b3aa31a0-86c9-11f1-8959-95224b132030.pdf",
+  "groups": [
+   {
+    "name": "Bagel",
+    "choices": [
+     "Plain",
+     "Wheat",
+     "Everything",
+     "Blueberry",
+     "Garlic",
+     "Onion",
+     "Bialy",
+     "Pretzel bun",
+     "Cinnamon crunch",
+     "Pumpernickle",
+     "Rye",
+     "Sesame",
+     "Sundried tomato",
+     "Gluten free plain",
+     "Focaccia bread",
+     "Asiago",
+     "Jalapeno cheddar"
+    ],
+    "applies": "Bagelwiches",
+    "keywords": [],
+    "upcharges": {
+     "Gluten free plain": "$1.00",
+     "Focaccia bread": "$0.50",
+     "Asiago": "$0.50",
+     "Jalapeno cheddar": "$0.50"
+    }
+   },
+   {
+    "name": "Cheese",
+    "choices": [
+     "American",
+     "Cheddar",
+     "Swiss",
+     "Provolone",
+     "Muenster",
+     "Feta",
+     "Pepperjack",
+     "Gorgonzola",
+     "Parmesan",
+     "Vegan provolone"
+    ],
+    "applies": "Bagelwiches",
+    "keywords": [
+     "well hung",
+     "tom’s turkey",
+     "kraving",
+     "morning",
+     "abe froman",
+     "mihami",
+     "pruitt",
+     "mr. meat",
+     "macgyger"
+    ]
+   },
+   {
+    "name": "Condiment",
+    "choices": [
+     "Mayo",
+     "Chipotle mayo",
+     "Ranch",
+     "Yellow mustard",
+     "Spicy mustard",
+     "Honey mustard",
+     "Thousand island",
+     "Jerk sauce",
+     "Butter",
+     "Italian dressing",
+     "Ketchup",
+     "Hot sauce",
+     "Buffalo ranch sauce",
+     "Pesto",
+     "Pizza sauce",
+     "Honey",
+     "Syrup",
+     "BBQ sauce"
+    ],
+    "applies": "Bagelwiches",
+    "keywords": [
+     "mr. meat",
+     "hammond"
+    ]
+   },
+   {
+    "name": "Reuben sauce",
+    "choices": [
+     "Thousand island dressing",
+     "Spicy mustard"
+    ],
+    "applies": "Bagelwiches",
+    "keywords": [
+     "reuben",
+     "tofubien"
+    ]
+   },
+   {
+    "name": "Sauce",
+    "choices": [
+     "Chipotle mayo",
+     "Frank's Red Hot sauce"
+    ],
+    "applies": "Bagelwiches",
+    "keywords": [
+     "zesty"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Balsamic vinaigrette",
+     "Caesar",
+     "Greek",
+     "Honey mustard",
+     "Italian",
+     "Ranch",
+     "Raspberry vinaigrette",
+     "Sesame ginger",
+     "Oil & vinegar"
+    ],
+    "applies": "Salads",
+    "keywords": []
+   }
+  ]
+ },
+ "athens|Big Mamma's Burritos": {
+  "source": "https://www.bigmammasburritos.com/menus/index.php?storeid=1&type=store",
+  "groups": [
+   {
+    "name": "Base",
+    "choices": [
+     "Burrito",
+     "Bowl",
+     "Nacho",
+     "Salad"
+    ],
+    "applies": "Regular Burrito, Bowl, Salad, Nachos / Baby Burrito",
+    "keywords": []
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Pork barbacoa",
+     "Pork chorizo",
+     "Vegan chorizo",
+     "Steak",
+     "Beef",
+     "Chili",
+     "Eggs",
+     "Bacon",
+     "Beyond burger",
+     "Guacamole"
+    ],
+    "applies": "Regular Burrito, Bowl, Salad, Nachos / Baby Burrito",
+    "keywords": [
+     "b.y.o.b"
+    ]
+   },
+   {
+    "name": "Cheese",
+    "choices": [
+     "Cheddar jack",
+     "Queso blanco",
+     "Nacho cheese",
+     "Sombrero",
+     "Mozzarella"
+    ],
+    "applies": "Regular Burrito, Bowl, Salad, Nachos / Baby Burrito",
+    "keywords": [
+     "b.y.o.b"
+    ]
+   },
+   {
+    "name": "Salsa",
+    "choices": [
+     "Mild",
+     "Medium",
+     "Hot",
+     "Verde"
+    ],
+    "applies": "Regular Burrito, Bowl, Salad, Nachos / Baby Burrito",
+    "keywords": [
+     "b.y.o.b",
+     "breakfast",
+     "grande"
+    ]
+   },
+   {
+    "name": "Beans",
+    "choices": [
+     "Refried beans",
+     "Black beans"
+    ],
+    "applies": "Regular Burrito, Bowl, Salad, Nachos / Baby Burrito",
+    "keywords": [
+     "grande"
+    ]
+   },
+   {
+    "name": "Salsa",
+    "choices": [
+     "Mild",
+     "Medium",
+     "Hot",
+     "Verde"
+    ],
+    "applies": "Chips",
+    "keywords": [
+     "salsa"
+    ]
+   }
+  ]
+ },
+ "athens|Brenen's Coffee Cafe": {
+  "source": "https://www.brenens.com/menu",
+  "groups": [
+   {
+    "name": "Side",
+    "choices": [
+     "Sea salt chips",
+     "BBQ chips",
+     "Salt & vinegar chips",
+     "Jalapeno chips",
+     "Doritos",
+     "Baked Lays",
+     "Plain yogurt",
+     "Strawberry yogurt",
+     "Coleslaw"
+    ],
+    "applies": "Turkey",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Sea salt chips",
+     "BBQ chips",
+     "Salt & vinegar chips",
+     "Jalapeno chips",
+     "Doritos",
+     "Baked Lays",
+     "Plain yogurt",
+     "Strawberry yogurt",
+     "Coleslaw"
+    ],
+    "applies": "Chicken",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Sea salt chips",
+     "BBQ chips",
+     "Salt & vinegar chips",
+     "Jalapeno chips",
+     "Doritos",
+     "Baked Lays",
+     "Plain yogurt",
+     "Strawberry yogurt",
+     "Coleslaw"
+    ],
+    "applies": "House Made Chicken & Tuna Salad",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Sea salt chips",
+     "BBQ chips",
+     "Salt & vinegar chips",
+     "Jalapeno chips",
+     "Doritos",
+     "Baked Lays",
+     "Plain yogurt",
+     "Strawberry yogurt",
+     "Coleslaw"
+    ],
+    "applies": "Ham, Beef, & Bacon",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Sea salt chips",
+     "BBQ chips",
+     "Salt & vinegar chips",
+     "Jalapeno chips",
+     "Doritos",
+     "Baked Lays",
+     "Plain yogurt",
+     "Strawberry yogurt",
+     "Coleslaw"
+    ],
+    "applies": "Veggies & Clubs",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Sea salt chips",
+     "BBQ chips",
+     "Salt & vinegar chips",
+     "Jalapeno chips",
+     "Doritos",
+     "Baked Lays",
+     "Plain yogurt",
+     "Strawberry yogurt",
+     "Coleslaw"
+    ],
+    "applies": "Paninis",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Sea salt chips",
+     "BBQ chips",
+     "Salt & vinegar chips",
+     "Jalapeno chips",
+     "Doritos",
+     "Baked Lays",
+     "Plain yogurt",
+     "Strawberry yogurt",
+     "Coleslaw"
+    ],
+    "applies": "Lo-Cal Menu",
+    "keywords": []
+   },
+   {
+    "name": "Salad",
+    "choices": [
+     "Chicken salad",
+     "Tuna salad"
+    ],
+    "applies": "House Made Chicken & Tuna Salad",
+    "keywords": [
+     "spring break",
+     "road trip"
+    ]
+   }
+  ]
+ },
+ "athens|Casa Nueva": {
+  "source": "https://casanueva.com/menu/",
+  "groups": [
+   {
+    "name": "Salsa",
+    "choices": [
+     "Mild",
+     "Medium",
+     "Hot",
+     "Barbecue",
+     "Black bean",
+     "Verde",
+     "Ranchera"
+    ],
+    "applies": "Lunch & Dinner",
+    "keywords": [
+     "burrito",
+     "rolled",
+     "stacked",
+     "quesadilla",
+     "chimichanga",
+     "deluxe"
+    ]
+   },
+   {
+    "name": "Filling",
+    "choices": [
+     "Black beans",
+     "Refried beans",
+     "Vegetarian chili",
+     "Ground beef",
+     "Chicken",
+     "Chorizo",
+     "Peanut soy tofu"
+    ],
+    "applies": "Lunch & Dinner",
+    "keywords": [
+     "tacos",
+     "verde"
+    ]
+   },
+   {
+    "name": "Tortilla",
+    "choices": [
+     "Soft flour",
+     "Crunchy corn"
+    ],
+    "applies": "Lunch & Dinner",
+    "keywords": [
+     "tacos"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Sesame soy",
+     "Shiitake vinaigrette",
+     "Spicy soy mayo"
+    ],
+    "applies": "Lunch & Dinner",
+    "keywords": [
+     "salad"
+    ]
+   },
+   {
+    "name": "Salsa",
+    "choices": [
+     "Mild",
+     "Medium",
+     "Hot",
+     "Barbecue",
+     "Black bean",
+     "Verde",
+     "Ranchera"
+    ],
+    "applies": "Breakfast",
+    "keywords": [
+     "burrito",
+     "scrambler",
+     "huevos rancheros"
+    ]
+   },
+   {
+    "name": "Breakfast side",
+    "choices": [
+     "Home fries",
+     "Refried beans",
+     "Black beans",
+     "Rice",
+     "Cajun home fries",
+     "Veggies of the day",
+     "Fresh fruit"
+    ],
+    "applies": "Breakfast",
+    "keywords": [
+     "burrito",
+     "scrambler",
+     "huevos rancheros"
+    ],
+    "upcharges": {
+     "Cajun home fries": "$1.50",
+     "Veggies of the day": "$1.50",
+     "Fresh fruit": "$1.50"
+    }
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Bacon",
+     "Sausage",
+     "Tofu bacon",
+     "Soysage"
+    ],
+    "applies": "Breakfast",
+    "keywords": [
+     "sandwich"
+    ]
+   },
+   {
+    "name": "Bread",
+    "choices": [
+     "Biscuit",
+     "English muffin",
+     "Wheat toast"
+    ],
+    "applies": "Breakfast",
+    "keywords": [
+     "sandwich"
+    ]
+   }
+  ]
+ },
+ "athens|Courtside Pizza": {
+  "source": "https://courtsidepizza.com/food/",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Mild",
+     "Medium",
+     "Hot",
+     "Teriyaki",
+     "BBQ",
+     "Asian ginger",
+     "Tropical habanero",
+     "Roasted garlic parmesan",
+     "Flaming hot honey"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Heat",
+    "choices": [
+     "Mild",
+     "Medium",
+     "Hot"
+    ],
+    "applies": "all",
+    "keywords": [
+     "buffalo chicken"
+    ]
+   },
+   {
+    "name": "Dip",
+    "choices": [
+     "Ranch",
+     "Blue cheese"
+    ],
+    "applies": "Oven-Baked Subs",
+    "keywords": [
+     "buffalo"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Italian",
+     "Lt Italian",
+     "Blue cheese",
+     "Ranch",
+     "Greek",
+     "Caesar"
+    ],
+    "applies": "Salads",
+    "keywords": []
+   },
+   {
+    "name": "Dip",
+    "choices": [
+     "Marinara",
+     "Ranch"
+    ],
+    "applies": "Appetizers",
+    "keywords": [
+     "curds"
+    ]
+   }
+  ]
+ },
+ "athens|El Tenampa": {
+  "source": "https://eltenampa-mexican.com/wp-content/uploads/2026/08/El-Tenampa-Mexican-08-2026-Menu.pdf",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Hot",
+     "BBQ"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Grilled chicken",
+     "Steak"
+    ],
+    "applies": "Burritos",
+    "keywords": [
+     "chipotle",
+     "smoky",
+     "grande",
+     "wrap",
+     "azteca"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Birria",
+     "Carnitas",
+     "Pastor",
+     "Carne asada",
+     "Chicken"
+    ],
+    "applies": "Burritos",
+    "keywords": [
+     "bow"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Grilled chicken",
+     "Steak"
+    ],
+    "applies": "Quesadillas",
+    "keywords": [
+     "fajitas"
+    ]
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Rice",
+     "Beans"
+    ],
+    "applies": "Enchiladas",
+    "keywords": [
+     "suizas",
+     "bandera"
+    ]
+   }
+  ]
+ },
+ "athens|Fluff Bakery": {
+  "source": "https://fluffbakery.com/current-food-menu",
+  "groups": [
+   {
+    "name": "Bread",
+    "choices": [
+     "Plain bagel",
+     "Wheat bagel",
+     "Everything bagel",
+     "Cheddar biscuit"
+    ],
+    "applies": "Breakfast Sandwiches",
+    "keywords": []
+   },
+   {
+    "name": "Spread",
+    "choices": [
+     "Cream cheese",
+     "Hummus"
+    ],
+    "applies": "Breakfast Sandwiches",
+    "keywords": [
+     "fluffhead",
+     "toasted"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Extra veg",
+     "Tofu",
+     "Roasted chicken"
+    ],
+    "applies": "Rice Bowls",
+    "keywords": [
+     "thai",
+     "curry"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Tofu"
+    ],
+    "applies": "Rice Bowls",
+    "keywords": [
+     "banh"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Tofu"
+    ],
+    "applies": "Salads",
+    "keywords": [
+     "buffalo"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Thai peanut",
+     "Balsamic vinaigrette",
+     "Ranch",
+     "Blue cheese",
+     "Garlic basil vinaigrette"
+    ],
+    "applies": "Salads",
+    "keywords": [
+     "quinoa",
+     "greenery"
+    ]
+   },
+   {
+    "name": "Milk",
+    "choices": [
+     "Whole",
+     "Almond",
+     "Oat",
+     "Soy"
+    ],
+    "applies": "Espresso and Specialty Drinks",
+    "keywords": [
+     "latte",
+     "milks"
+    ]
+   }
+  ]
+ },
+ "athens|Ginger Asian Kitchen": {
+  "source": "https://order.gingerathens.com/menu",
+  "groups": [
+   {
+    "name": "Base",
+    "choices": [
+     "White rice",
+     "Brown rice",
+     "Lo mein noodles",
+     "Salad"
+    ],
+    "applies": "Build Your Own Poke Bowl",
+    "keywords": []
+   },
+   {
+    "name": "Base",
+    "choices": [
+     "White rice",
+     "Brown rice",
+     "Lo mein noodles",
+     "Salad"
+    ],
+    "applies": "Chef's Bowl",
+    "keywords": []
+   }
+  ]
+ },
+ "athens|HangOverEasy": {
+  "source": "https://hangovereasy.com/menu/athens/",
+  "groups": [
+   {
+    "name": "Breakfast meat",
+    "choices": [
+     "Bacon",
+     "Chorizo",
+     "Sausage",
+     "Turkey sausage",
+     "Phorizo"
+    ],
+    "applies": "Breakfast Cures All",
+    "keywords": [
+     "sloppy"
+    ]
+   },
+   {
+    "name": "Toast",
+    "choices": [
+     "Biscuit",
+     "Wheat",
+     "Sourdough",
+     "Rye"
+    ],
+    "applies": "Breakfast Cures All",
+    "keywords": [
+     "sloppy",
+     "steak",
+     "pollo",
+     "sausage party",
+     "mississippi"
+    ]
+   },
+   {
+    "name": "Toast",
+    "choices": [
+     "Biscuit",
+     "Wheat",
+     "Sourdough",
+     "Rye"
+    ],
+    "applies": "Omelets",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Fries",
+     "Tots",
+     "Fruit"
+    ],
+    "applies": "Sandwiches and Such",
+    "keywords": [
+     "baconator",
+     "burger",
+     "belt",
+     "club",
+     "sandwich",
+     "melt"
+    ],
+    "upcharges": {
+     "Fruit": "$1.00"
+    }
+   },
+   {
+    "name": "Flavor",
+    "choices": [
+     "Chocolate",
+     "French vanilla"
+    ],
+    "applies": "Shakes + Malts",
+    "keywords": [
+     "plain jane"
+    ]
+   }
+  ]
+ },
+ "athens|Hot Box Chicken Fingers & Tots": {
+  "source": "https://hotboxathens.com/",
+  "groups": [
+   {
+    "name": "Sauce",
+    "choices": [
+     "Hot Box sauce",
+     "Ranch",
+     "Thai sweet chili",
+     "Hot fire",
+     "BBQ"
+    ],
+    "applies": "Hot Boxes",
+    "keywords": []
+   },
+   {
+    "name": "Potato",
+    "choices": [
+     "Fries",
+     "Tots"
+    ],
+    "applies": "Hot Boxes",
+    "keywords": []
+   }
+  ]
+ },
+ "athens|Miller's Chicken": {
+  "source": "https://millerschicken.com/",
+  "groups": [
+   {
+    "name": "Size",
+    "choices": [
+     "Individual",
+     "Half-pint",
+     "Pint",
+     "Quart",
+     "Gallon"
+    ],
+    "applies": "Hot Sides",
+    "keywords": [
+     "mashed",
+     "green"
+    ],
+    "upcharges": {
+     "Half-pint": "$1.00",
+     "Pint": "$3.00",
+     "Quart": "$6.25",
+     "Gallon": "$31.75"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Individual",
+     "Half-pint",
+     "Pint",
+     "Quart",
+     "Gallon"
+    ],
+    "applies": "Hot Sides",
+    "keywords": [
+     "mac"
+    ],
+    "upcharges": {
+     "Half-pint": "$1.00",
+     "Pint": "$3.25",
+     "Quart": "$8.75",
+     "Gallon": "$41.75"
+    }
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "Individual",
+     "Half-pint",
+     "Pint",
+     "Quart",
+     "Gallon"
+    ],
+    "applies": "Cold Sides & Salads",
+    "keywords": [
+     "beans",
+     "slaw",
+     "macaroni",
+     "potato"
+    ],
+    "upcharges": {
+     "Half-pint": "$1.00",
+     "Pint": "$3.25",
+     "Quart": "$6.25",
+     "Gallon": "$31.75"
+    }
+   }
+  ]
+ },
+ "athens|O'Betty's Red Hot": {
+  "source": "https://www.obettys.com/menu.html",
+  "groups": [
+   {
+    "name": "Dog",
+    "choices": [
+     "All beef dog",
+     "Smokey Shy vegan not-dog"
+    ],
+    "applies": "The Hot Dog Menu",
+    "keywords": []
+   },
+   {
+    "name": "Chili",
+    "choices": [
+     "Spicy chili",
+     "Veggie chili sauce"
+    ],
+    "applies": "Fries and Sides",
+    "keywords": [
+     "chili cheese"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Ranch",
+     "1000 Island",
+     "Balsamic vinaigrette"
+    ],
+    "applies": "Fries and Sides",
+    "keywords": [
+     "salad"
+    ]
+   }
+  ]
+ },
+ "athens|Plus 1 Pizza": {
+  "source": "https://cdn.prod.website-files.com/61895cb4664971ff52c82cf7/69a66195476bfd51bc167bfd_Menu-March-2026.pdf",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Hot & spicy",
+     "Mild",
+     "Honey BBQ",
+     "Roasted garlic"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "1/2 lb",
+     "1 lb"
+    ],
+    "applies": "Buffalo Wings",
+    "keywords": [],
+    "upcharges": {
+     "1 lb": "$8.00"
+    }
+   },
+   {
+    "name": "Crust",
+    "choices": [
+     "Regular homemade crust",
+     "Thin crust",
+     "Gluten free crust (12\" only)",
+     "Cauliflower crust (10\" only)",
+     "Seasoned crust"
+    ],
+    "applies": "Specialty Pizzas",
+    "keywords": []
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Ranch",
+     "French",
+     "Italian",
+     "Light Italian",
+     "Creamy Italian",
+     "Blue cheese"
+    ],
+    "applies": "Fresh Salads",
+    "keywords": []
+   }
+  ]
+ },
+ "athens|Purple Chopstix": {
+  "source": "https://www.purplechopstix.com/menu",
+  "groups": [
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Tofu"
+    ],
+    "applies": "Mains",
+    "keywords": [
+     "daisy",
+     "bolivian",
+     "curry",
+     "peanut",
+     "pesto"
+    ]
+   },
+   {
+    "name": "Starter",
+    "choices": [
+     "Soup",
+     "Salad"
+    ],
+    "applies": "Mains",
+    "keywords": []
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Chicken",
+     "Tofu"
+    ],
+    "applies": "Starters",
+    "keywords": [
+     "sesame-ginger"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Sesame soy",
+     "Raspberry ginger vinaigrette"
+    ],
+    "applies": "Starters",
+    "keywords": [
+     "house salad"
+    ]
+   }
+  ]
+ },
+ "athens|Restaurant Salaam": {
+  "source": "https://www.restaurantsalaam.com/menus",
+  "groups": [
+   {
+    "name": "Side",
+    "choices": [
+     "Grilled vegetables",
+     "Vegetable of the day"
+    ],
+    "applies": "From The Grill",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Grilled vegetables",
+     "Vegetable of the day"
+    ],
+    "applies": "House Specialties",
+    "keywords": [
+     "tortellini"
+    ]
+   }
+  ]
+ },
+ "athens|Shade on State Street": {
+  "source": "https://www.shaderestaurants.com/wings",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Honey barbq",
+     "Teriyaki",
+     "Carolina yellow",
+     "Oriental",
+     "Island",
+     "Mild",
+     "Parmesan garlic",
+     "Garlic",
+     "Hoppin",
+     "Korean",
+     "Chipotle Q",
+     "Hot",
+     "Jamaican jerk",
+     "Ragin",
+     "Inferno",
+     "Fatalii"
+    ],
+    "applies": "Wings",
+    "keywords": []
+   },
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Honey barbq",
+     "Teriyaki",
+     "Carolina yellow",
+     "Oriental",
+     "Island",
+     "Mild",
+     "Parmesan garlic",
+     "Garlic",
+     "Hoppin",
+     "Korean",
+     "Chipotle Q",
+     "Hot",
+     "Jamaican jerk",
+     "Ragin",
+     "Inferno",
+     "Fatalii"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Style",
+    "choices": [
+     "Boneless",
+     "Traditional"
+    ],
+    "applies": "Wings",
+    "keywords": []
+   },
+   {
+    "name": "Size",
+    "choices": [
+     "5 piece",
+     "10 piece",
+     "20 piece",
+     "50 piece"
+    ],
+    "applies": "Wings",
+    "keywords": [],
+    "upcharges": {
+     "10 piece": "$7.40",
+     "20 piece": "$22.60",
+     "50 piece": "$65.60"
+    }
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Fresh cut fries",
+     "House made pasta salad",
+     "House made slaw",
+     "Apple sauce",
+     "Cottage cheese"
+    ],
+    "applies": "Superior Sandwiches",
+    "keywords": []
+   },
+   {
+    "name": "Style",
+    "choices": [
+     "Blackened",
+     "Regular",
+     "Barbq"
+    ],
+    "applies": "Superior Sandwiches",
+    "keywords": [
+     "chargrilled"
+    ]
+   },
+   {
+    "name": "Protein",
+    "choices": [
+     "Grilled chicken",
+     "Steak",
+     "Turkey"
+    ],
+    "applies": "Superior Sandwiches",
+    "keywords": [
+     "philly"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Southwest ranch",
+     "Balsamic vinaigrette",
+     "Cafe dressing",
+     "Creamy garlic",
+     "Tony V's Italian"
+    ],
+    "applies": "Salads & Soups",
+    "keywords": [
+     "salad"
+    ]
+   }
+  ]
+ },
+ "athens|The Pigskin Bar and Grille": {
+  "source": "https://www.thepigskin.com/category/wings",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Pigskin BBQ",
+     "Huli-huli",
+     "Honey BBQ",
+     "Gold rush",
+     "Mild",
+     "Ginger teriyaki",
+     "Hot&tangy bourbon",
+     "Buffalo ranch",
+     "Spicy garlic parmesan",
+     "Hot honey",
+     "Pigskin blazing maple syrup",
+     "Sweet heat BBQ",
+     "Caribbean jerk",
+     "Blazing",
+     "XXX"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing",
+     "chicken sandwich",
+     "chicken tenders"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Ranch",
+     "Blue cheese"
+    ],
+    "applies": "Wings&Things",
+    "keywords": []
+   },
+   {
+    "name": "Side",
+    "choices": [
+     "Pigskin chips",
+     "French fries",
+     "Tator tots",
+     "Sweet potato fries",
+     "Side salad",
+     "Onion rings"
+    ],
+    "applies": "all",
+    "keywords": [
+     "chicken tenders",
+     "veggie burger"
+    ],
+    "upcharges": {
+     "Sweet potato fries": "$2.00",
+     "Side salad": "$2.00",
+     "Onion rings": "$2.00"
+    }
+   }
+  ]
+ },
+ "athens|The Pub": {
+  "source": "https://www.thepubathens.com/menu.html",
+  "groups": [
+   {
+    "name": "Wing sauce",
+    "choices": [
+     "Original",
+     "Golden BBQ",
+     "Spicy garlic"
+    ],
+    "applies": "all",
+    "keywords": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Cheese",
+    "choices": [
+     "American",
+     "Swiss",
+     "Colby"
+    ],
+    "applies": "Burgers",
+    "keywords": [
+     "quarter",
+     "shrooms"
+    ]
+   },
+   {
+    "name": "Dip",
+    "choices": [
+     "Ranch dip",
+     "BBQ",
+     "Honey mustard"
+    ],
+    "applies": "Nibblers",
+    "keywords": [
+     "strips"
+    ]
+   },
+   {
+    "name": "Dip",
+    "choices": [
+     "Ranch dip",
+     "Sour cream"
+    ],
+    "applies": "Nibblers",
+    "keywords": [
+     "poppers"
+    ]
+   },
+   {
+    "name": "Dressing",
+    "choices": [
+     "Blue cheese",
+     "Ranch",
+     "French",
+     "Thousand Island",
+     "Light Italian",
+     "Honey mustard",
+     "Raspberry vinaigrette",
+     "Fat free ranch",
+     "Balsamic vinaigrette"
+    ],
+    "applies": "Salads",
+    "keywords": [
+     "grilled",
+     "tossed"
+    ]
+   }
+  ]
+ }
+}

@@ -26,11 +26,24 @@ async function join(p, name) {
   await p.click('#auGo');
   await p.waitForSelector('#menuBox .dish.open');
 }
+// rating lives behind a link at the bottom of a dish's page: open it if needed, then tap a score
+async function rate(p, n) {
+  if (!(await p.$('.dishbody'))) await p.click('#rateToggle');
+  await p.click('.dishbody [data-rate="' + n + '"]');
+}
+// some dishes make you choose (wing sauce, bread...) before they can be ordered: pick the first of each
+async function pickAll(p) {
+  for (let i = 0; i < 6; i++) {
+    const g = p.locator('.igroup:has([data-choice]):not(:has([data-choice][aria-pressed="true"]))').first();
+    if (!(await g.count())) break;
+    await g.locator('[data-choice]').first().click();
+  }
+}
 async function openFirstDeal(p) {
   await p.click('[data-town="athens"]');
   await p.click('[data-day="Wed"]');
   await p.click('.dcard.hero');
-  await p.waitForSelector('#menuBox .dish');
+  await p.waitForSelector('#menuBox .dish.open');
 }
 
 (async () => {
@@ -56,16 +69,18 @@ async function openFirstDeal(p) {
   check((await p.$$('.rail .dcard')).length >= 4, 'no swipeable deal rows');
   await p.click('#swapBtn');
   await openFirstDeal(p);
-  await p.click('#menuBox .dishhead >> nth=0');
-  await p.click('.dishbody [data-rate="5"]');
+  check(await p.locator('.itemview .iname').count() === 1 && await p.locator('.tens').count() === 0 && await p.locator('#cmtIn').count() === 0, 'a deal should open on its own order page with no rating or comment box showing');
+  check(await p.locator('#addCart').count() === 1, 'no Add to order button on the deal page');
+  await rate(p, 5);
   await p.fill('#cmtIn', 'Get these, huge portion');
   await p.click('#cmtBtn');
   check(await p.locator('.cmt', { hasText: 'huge portion' }).count() > 0, 'local comment not shown');
-  check(await p.locator('.chip', { hasText: 'Top rated' }).count() === 1, 'no Top rated chip after rating');
   await p.click('.dishbody [data-report]');
   check(await p.locator('.dishbody .cmt', { hasText: 'huge portion' }).count() === 0, 'reported comment is still shown');
   await p.fill('#cmtIn', 'Get these, huge portion again');
   await p.click('#cmtBtn');
+  await p.click('#backItem'); await p.waitForSelector('#menuBox .chip');
+  check(await p.locator('.chip', { hasText: 'Top rated' }).count() === 1, 'no Top rated chip after rating');
   check(await p.evaluate(() => { const w = document.querySelector('.week'); return w ? w.offsetHeight > 40 : true; }), 'weekly deals box is collapsed');
   check(await p.evaluate(() => getComputedStyle(document.querySelector('#menuBox .chip')).borderRadius !== '0px'), 'category chips are unstyled');
   await p.fill('#addItem', 'Buffalo chicken dip');
@@ -99,7 +114,6 @@ async function openFirstDeal(p) {
   await p.context().close();
   p = await phone(browser, base, 'dark');
   await openFirstDeal(p);
-  await p.click('#menuBox .dishhead >> nth=0');
   await p.screenshot({ path: `${out}/a-sheet-dark.png` });
   await p.context().close();
 
@@ -109,16 +123,17 @@ async function openFirstDeal(p) {
   await p.click('.pcard:has-text("Bagel & Deli")'); await p.waitForSelector('#menuBox .dish .ddesc', { timeout: 15000 });
   const withDesc = p.locator('#menuBox .dish:has(.ddesc):has(.dprice)').first();
   await withDesc.locator('.dishhead').click();
-  await p.waitForSelector('.orderbox .opt.ing');
-  check(await p.locator('.orderbox .opt.ing').count() >= 2, 'no list of what is in the dish');
-  const left = await p.locator('.orderbox .opt.ing').first().innerText();
-  await p.locator('.orderbox .opt.ing').first().click();
-  check(await p.locator('.orderbox .opt.ing.off').count() === 1, 'tapping an ingredient did not leave it off');
+  await p.waitForSelector('.itemview .opt.ing');
+  check(await p.locator('.itemview .opt.ing').count() >= 2, 'no list of what is in the dish');
+  const left = await p.locator('.itemview .opt.ing').first().innerText();
+  await p.locator('.itemview .opt.ing').first().click();
+  check(await p.locator('.itemview .opt.ing.off').count() === 1, 'tapping an ingredient did not leave it off');
   check((await p.locator('#custLine').innerText()).toLowerCase().includes('no ' + left.toLowerCase()), 'the change is not written on the order');
-  const adds = await p.locator('.orderbox [data-addon]').count(), before = parseFloat(await p.getAttribute('#addCart', 'data-price'));
-  if (adds) { await p.locator('.orderbox [data-addon]').first().click(); check(parseFloat(await p.getAttribute('#addCart', 'data-price')) > before, 'adding an extra did not raise the price'); }
+  const adds = await p.locator('.itemview [data-addon]').count(), before = parseFloat(await p.getAttribute('#addCart', 'data-price'));
+  if (adds) { await p.locator('.itemview [data-addon]').first().click(); check(parseFloat(await p.getAttribute('#addCart', 'data-price')) > before, 'adding an extra did not raise the price'); }
   console.log('add-ons offered on the test dish:', adds);
   await p.screenshot({ path: `${out}/g-customize.png` });
+  await pickAll(p);
   await p.click('#addCart'); await p.click('#cartBtn');
   check((await p.locator('#sheetBody').innerText()).toLowerCase().includes('no ' + left.toLowerCase()), 'the removed ingredient is missing from the cart');
   await p.context().close();
@@ -129,11 +144,13 @@ async function openFirstDeal(p) {
   await p.click('[data-day="Wed"]');
   await p.click('.dcard:has(.price:has-text("$")) >> nth=0');
   await p.waitForSelector('.orderbox');
+  await pickAll(p);
   await p.click('[data-qty="1"]');
   await p.fill('#ordNote', 'extra ranch');
   await p.screenshot({ path: `${out}/o-customize.png` });
   const unit = parseFloat(await p.getAttribute('#addCart', 'data-price'));
   const subT = unit * 2, taxT = Math.round(subT * 0.0725 * 100) / 100, feeT = subT < 10 ? 0.5 : 1, totalT = subT + taxT + feeT;
+  await pickAll(p);
   await p.click('#addCart');
   await p.click('#cartBtn');
   const sheet = await p.locator('#sheetBody').innerText();
@@ -151,10 +168,8 @@ async function openFirstDeal(p) {
   // 1c. Points, rewards and membership.
   p = await phone(browser, base);
   await openFirstDeal(p);
-  await p.click('#menuBox .dishhead >> nth=0');
-  if (!(await p.$('.dishbody'))) await p.click('#menuBox .dishhead >> nth=0');
-  await p.click('.dishbody [data-rate="4"]');
-  await p.click('.dishbody [data-rate="5"]'); // changing a rating must not pay out twice
+  await rate(p, 4);
+  await rate(p, 5); // changing a rating must not pay out twice
   await p.fill('#cmtIn', 'Solid for the price');
   await p.click('#cmtBtn');
   await p.click('.x');
@@ -177,7 +192,9 @@ async function openFirstDeal(p) {
   await p.click('[data-day="Wed"]');
   await p.click('.dcard:has(.price:has-text("$")) >> nth=0');
   await p.waitForSelector('.orderbox');
+  await pickAll(p);
   const u2 = parseFloat(await p.getAttribute('#addCart', 'data-price'));
+  await pickAll(p);
   await p.click('#addCart');
   await p.click('#cartBtn');
   const co = await p.locator('#sheetBody').innerText();
@@ -211,19 +228,19 @@ async function openFirstDeal(p) {
     check(await b.locator('.autherr', { hasText: 'taken' }).count() === 1, 'a display name already in use was accepted');
     await b.fill('#auName', 'Blake'); await b.fill('#auPass', 'password1'); await b.click('#auGo'); await b.waitForSelector('.tile');
     await openFirstDeal(a);
-    await a.click('#menuBox .dishhead >> nth=0');
-    const dish = await a.locator('#menuBox .dish.open .dishhead').getAttribute('data-dish');
-    await a.click('.dishbody [data-rate="5"]');
+    const dish = await a.locator('.itemview .iname').innerText();
+    await rate(a, 5);
     await a.fill('#cmtIn', 'Phone A says go on Wednesday');
     await a.click('#cmtBtn');
     await a.waitForTimeout(800);
     await openFirstDeal(b);
+    await b.click('#backItem');
     await b.waitForSelector('.saying', { timeout: 8000 }).catch(() => {});
     check(await b.locator('.saying', { hasText: 'Phone A says' }).count() === 1, 'phone B does not see phone A comment');
     await b.click('.chip:has-text("Top rated")');
     check(await b.locator('.dmeta', { hasText: '5.0' }).count() >= 1, 'phone B does not see phone A rating');
-    await b.click('#menuBox .dishhead >> nth=0');
-    await b.click('.dishbody [data-rate="3"]');
+    await b.click('#menuBox .dishhead >> nth=0'); await b.waitForSelector('.itemview');
+    await rate(b, 3);
     await b.waitForTimeout(900);
     check(await b.locator('.dish.open .dmeta', { hasText: '4.0' }).count() === 1, 'average of 5 and 3 is not 4.0 on phone B');
     check(await b.locator('.dish.open .dmeta', { hasText: '2 votes' }).count() === 1, 'rating count is not 2');
@@ -246,8 +263,8 @@ async function openFirstDeal(p) {
     check(await b.locator('.pcard img[src*="dish-photos"]').count() === 0, 'an unapproved photo became the cover');
     await b.click('[data-tab="deals"]');
     const like = async (p) => {
-      await p.click('.dcard.hero'); await p.waitForSelector('#menuBox .dish');
-      if (!(await p.$('#menuBox .dish.open [data-like]'))) await p.locator('#menuBox .dishhead').filter({ has: p.locator('xpath=self::*[@data-dish=' + JSON.stringify(dish) + ']') }).first().click();
+      await p.click('.dcard.hero'); await p.waitForSelector('.itemview');
+      if (!(await p.$('.dishbody'))) await p.click('#rateToggle');
       await p.waitForSelector('#menuBox .dish.open [data-like]');
       await p.click('#menuBox [data-like]');
     };
@@ -315,8 +332,10 @@ async function openFirstDeal(p) {
     await a.click('.x');
     await b.click('[data-tab="deals"]'); await b.waitForTimeout(1500);
     check(await b.locator('.perk', { hasText: 'Free cookie' }).count() === 1, 'the new perk does not show on the Deals tab');
-    await b.click('.dcard.hero'); await b.waitForSelector('#menuBox .dish'); await b.waitForTimeout(800);
-    check(await b.locator('#cmtIn').count() === 0 && await b.locator('.saying').count() === 0, 'comments still show after being switched off');
+    await b.click('.dcard.hero'); await b.waitForSelector('.itemview'); await b.click('#rateToggle'); await b.waitForSelector('.tens');
+    check(await b.locator('#cmtIn').count() === 0, 'comment box still shows after comments were switched off');
+    await b.click('#backItem'); await b.waitForSelector('#menuBox .dishhead');
+    check(await b.locator('.saying').count() === 0, 'comments still show on the restaurant page after being switched off');
     await b.click('.x');
     await b.click('[data-unlock]'); await b.waitForSelector('[data-redeem]');
     await b.click('[data-redeem]'); await b.click('[data-redeemgo]'); await b.waitForSelector('.done .tick');
@@ -333,16 +352,17 @@ async function openFirstDeal(p) {
     check((await a.locator('.stat >> nth=0').innerText()).startsWith('1'), 'Last 12 hours is not 1 after one rating');
     check((await a.locator('.stat >> nth=1').innerText()).startsWith('2'), 'Remaining is not 2 of 3');
     await a.screenshot({ path: `${out}/c-account.png` });
-    await a.click('[data-tab="deals"]'); await a.click('.dcard.hero'); await a.waitForSelector('#menuBox .dish');
+    await a.click('[data-tab="deals"]'); await a.click('.dcard.hero'); await a.waitForSelector('.itemview'); await a.click('#backItem'); await a.waitForSelector('#menuBox .dishhead');
     await a.waitForTimeout(1500); await a.click('#menuBox .chip:has-text("All")').catch(() => {}); await a.waitForTimeout(600);
-    const rateNth = async (n, v) => { const d = a.locator('#menuBox .dish').nth(n); if (!(await d.locator('.dishbody').count())) await d.locator('.dishhead').click(); await a.locator('#menuBox .dish.open [data-rate="' + v + '"]').click(); await a.waitForTimeout(500); };
-    const unrated = await a.evaluate(() => [...document.querySelectorAll('#menuBox .dish')].map((d, i) => [i, d.querySelector('.dishhead').innerText]).filter((x) => /^Rate$/.test(x[1].trim())).map((x) => x[0]).slice(0, 3));
-    await rateNth(unrated[0], 7); await rateNth(unrated[1], 8);
-    await rateNth(unrated[2], 9); await a.waitForTimeout(700);
+    const names = (await a.evaluate(() => [...document.querySelectorAll('#menuBox .dishhead')].map((d) => d.dataset.dish))).filter((n) => n !== dish).slice(0, 3);
+    const rateByName = async (name, v) => { await a.locator('#menuBox .dishhead').filter({ has: a.locator('xpath=self::*[@data-dish=' + JSON.stringify(name) + ']') }).first().click(); await a.waitForSelector('.itemview'); await rate(a, v); await a.waitForTimeout(600); };
+    const backToMenu = async () => { await a.click('#backItem'); await a.waitForSelector('#menuBox .dishhead'); await a.click('#menuBox .chip:has-text("All")').catch(() => {}); };
+    await rateByName(names[0], 7); await backToMenu(); await rateByName(names[1], 8); await backToMenu();
+    await rateByName(names[2], 9); await a.waitForTimeout(700);
     check(await a.locator('.toast', { hasText: 'used your ratings' }).count() === 1, 'fourth new rating in 12 hours was not refused');
-    check(/^Close$|^Rate$/.test((await a.locator('#menuBox .dish').nth(unrated[2]).locator('.dishhead').innerText()).trim()) && (await a.locator('#menuBox .dish').nth(unrated[2]).locator('.tens .mine').count()) === 0, 'refused rating still shows as given');
-    await a.waitForTimeout(2900); // let the refusal message clear
-    await rateNth(unrated[0], 6); await a.waitForTimeout(700);
+    check(await a.locator('.tens .mine').count() === 0, 'refused rating still shows as given');
+    await a.waitForTimeout(2900); await backToMenu(); // let the refusal message clear
+    await rateByName(names[0], 6); await a.waitForTimeout(700);
     check(await a.locator('.toast', { hasText: 'used your ratings' }).count() === 0, 'changing an existing rating was blocked by the limit');
     await a.click('.x'); await a.click('[data-tab="you"]'); await a.waitForTimeout(900);
     check((await a.locator('.stat >> nth=1').innerText()).startsWith('0'), 'Remaining is not 0 after using all votes');

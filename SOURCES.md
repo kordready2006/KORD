@@ -51,3 +51,9 @@ names and prices only, or that could not be read (image-only menus and script-on
 `data/menus_mods/<town>.json` holds the extras each restaurant publishes a price for (for example "Extra cheese $1.25"), read from
 the restaurant's own menu page or PDF; each entry records its `source` URL and the menu section it applies to. Restaurants that
 publish no add-on prices have none in the app. The "what is in it" list on a dish is split out of that dish's own menu description.
+
+## Choice lists
+
+`data/menus_opts/<town>.json` holds the choices each restaurant makes a customer pick (wing sauces, breads, dressings, sides,
+sizes), read from the restaurant's own menu; each entry records its `source` URL. A list with keywords follows dish and deal names
+(a wing deal gets the wing sauces); a list without keywords belongs to its menu section. Restaurants that publish no list have none.
