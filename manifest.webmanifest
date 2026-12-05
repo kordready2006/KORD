@@ -1,6 +1,6 @@
 {
-  "name": "KORD",
-  "short_name": "KORD",
+  "name": "Delicious Deals",
+  "short_name": "Delicious Deals",
   "description": "The best food deals in every Ohio college town, day by day.",
   "start_url": "./",
   "scope": "./",

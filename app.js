@@ -1,4 +1,4 @@
-window.KORD_BUILD = '20261130-180321';
+window.KORD_BUILD = '20261205-034728';
 (function () {
   'use strict';
   var APPNAME = 'Delicious Deals';   /* working name shown on the welcome and school screens; change it here */
@@ -88,7 +88,7 @@ window.KORD_BUILD = '20261130-180321';
   function authSheet(mode, note, err) {
     if (S.open) S.back = { id: S.open, item: S.item, sec: S.sec };
     clearInterval(POLL); S.open = null; S.auth = mode;
-    var T = { up: ['Become a member', 'Join KORD'], 'in': ['Members', 'Sign in'], forgot: ['Members', 'Forgot password'], newpass: ['Members', 'Set a new password'], sent: ['Check your email', 'Verify your email'], del: ['Danger zone', 'Delete your account'] }[mode];
+    var T = { up: ['Become a member', 'Join Delicious Deals'], 'in': ['Members', 'Sign in'], forgot: ['Members', 'Forgot password'], newpass: ['Members', 'Set a new password'], sent: ['Check your email', 'Verify your email'], del: ['Danger zone', 'Delete your account'] }[mode];
     var h = '<div><span class="kick rust">' + T[0] + '</span><h2 style="margin-top:6px">' + T[1] + '</h2>' + (note ? '<p class="sub" style="margin-top:8px">' + esc(note) + '</p>' : '') + '</div>';
     if (err) h += '<p class="autherr" role="alert">' + esc(err) + '</p>';
     var email = '<label class="field" for="auEmail">Email<input id="auEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" value="' + esc(S.authEmail || '') + '"></label>';
@@ -138,7 +138,7 @@ window.KORD_BUILD = '20261130-180321';
     if (mode === 'up') return api('rpc/username_taken', { p_username: name }).then(function (taken) {
       if (taken) { fail('That display name is taken. Try another.'); return; }
       return authCall('signup?redirect_to=' + encodeURIComponent(here), { email: email, password: pass, data: { username: name } }).then(function (j) {
-        if (j.access_token) { setSession(j); return authDone('Welcome to KORD, ' + name); }
+        if (j.access_token) { setSession(j); return authDone('Welcome to Delicious Deals, ' + name); }
         authSheet('sent', 'We sent a link to ' + email + '. Open it to verify your email, then sign in. It can take a minute, and it may land in spam.');
       });
     }).catch(function (e) { fail(authMsg(e)); });
@@ -163,7 +163,7 @@ window.KORD_BUILD = '20261130-180321';
   }
   function accountHtml() {
     if (!SERVER) return '';
-    if (!AUTH) return '<div class="acct"><span class="kick rust">Members</span><h2>Join KORD</h2><p class="sub">Create a free account to rate dishes, comment and add photos. One account, one vote per dish.</p><div class="btnrow"><button class="btn" data-auth="up">Create account</button><button class="btn ghost" data-auth="in">Sign in</button></div></div>';
+    if (!AUTH) return '<div class="acct"><span class="kick rust">Members</span><h2>Join Delicious Deals</h2><p class="sub">Create a free account to rate dishes, comment and add photos. One account, one vote per dish.</p><div class="btnrow"><button class="btn" data-auth="up">Create account</button><button class="btn ghost" data-auth="in">Sign in</button></div></div>';
     var v = VOTES || {}, next = v.next_at && !v.remaining ? new Date(v.next_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
     function stat(n, l) { return '<div class="stat"><b>' + (n == null ? '—' : n) + '</b><span>' + l + '</span></div>'; }
     return '<div class="acct"><span class="kick rust">' + (ME && ME.is_admin ? 'Member · Admin' : 'Member') + '</span><h2>' + esc(ME ? ME.username : 'Your account') + '</h2><p class="sub">' + esc(AUTH.user.email) + '</p>' +
@@ -232,14 +232,14 @@ window.KORD_BUILD = '20261130-180321';
       if (then) then();
     });
   }
-  /* KORD Index of a restaurant = the sum of every rating its dishes have received (average rating x number of votes). */
+  /* Delicious Deals Index of a restaurant = the sum of every rating its dishes have received (average rating x number of votes). */
   function standings(t) {
     if (SERVER && STAND[t.id]) return STAND[t.id].filter(function (r) { return SPOTS[r.place_id]; }).map(function (r) { return { sp: SPOTS[r.place_id], votes: +r.votes, avg: +r.avg, idx: +r.idx }; });
     var out = [];
     t.spots.forEach(function (sp) { var n = 0, sum = 0; ratedItems(sp.id).forEach(function (x) { n += x.n; sum += x.avg * x.n; }); if (n) out.push({ sp: sp, votes: n, avg: sum / n, idx: Math.round(sum) }); });
     return out.sort(function (a, b) { return b.idx - a.idx || b.avg - a.avg; });
   }
-  var INDEXHELP = 'The KORD Index is the total of every rating a restaurant\'s dishes have received: its average rating multiplied by its number of votes. A place climbs by being rated well and by being rated often, so one perfect score cannot beat a kitchen that many students love.';
+  var INDEXHELP = 'The Delicious Deals Index is the total of every rating a restaurant\'s dishes have received: its average rating multiplied by its number of votes. A place climbs by being rated well and by being rated often, so one perfect score cannot beat a kitchen that many students love.';
   function myRate(id, item) { return (U.items[id] || {})[item] || 0; }
   function itemScore(id, item) {
     var m = myRate(id, item), c = (COMMUNITY[id] || {})[item];
@@ -395,7 +395,7 @@ window.KORD_BUILD = '20261130-180321';
   }
   function spotLow(sp) { var lo = null; (sp.deals || []).forEach(function (d) { var p = priceNum(d.price || d.title); if (p != null && (lo == null || p < lo)) lo = p; }); return lo; }
   function travel(sp) { if (sp.mi == null) return ''; return sp.mi <= 0.8 ? Math.max(2, Math.round(sp.mi * 20)) + ' min walk' : Math.max(3, Math.round(sp.mi * 4)) + ' min drive'; }
-  /* Links out to a restaurant carry a KORD tag so the restaurant can see the orders KORD sends in its own analytics. */
+  /* Links out to a restaurant carry a Delicious Deals tag so the restaurant can see the orders Delicious Deals sends in its own analytics. */
   function outLink(u) { try { var x = new URL(u); if (!x.searchParams.has('utm_source')) { x.searchParams.set('utm_source', 'kord'); x.searchParams.set('utm_medium', 'app'); x.searchParams.set('utm_campaign', 'deals'); } return x.href; } catch (e) { return u; } }
   function money(n) { return '$' + (n % 1 ? n.toFixed(2) : n); }
   function tagsHtml(sp, d) {
@@ -530,7 +530,7 @@ window.KORD_BUILD = '20261130-180321';
     var list = PERKS.filter(function (k) { return (!k.town || k.town === t.id) && (!k.place_id || SPOTS[k.place_id]); }); if (!list.length) return '';
     var rated = (VOTES && VOTES.rated) || 0;
     return '<div class="sechead"><h2>Perks</h2><span>' + list.length + '</span></div><p class="sub">Rate dishes to unlock these. Show the screen at the counter to redeem.</p><div class="list">' + list.map(function (k) {
-      var mine = MYPERKS[k.id], need = Math.max(0, k.votes_required - rated), where = k.place_id ? SPOTS[k.place_id].name : 'KORD perk';
+      var mine = MYPERKS[k.id], need = Math.max(0, k.votes_required - rated), where = k.place_id ? SPOTS[k.place_id].name : 'Delicious Deals perk';
       var btn = mine && mine.redeemed_at ? '<span class="tag">Redeemed</span>' : mine ? '<button class="btn" data-redeem="' + k.id + '">Redeem</button>' :
         !AUTH ? '<button class="btn ghost" data-auth="up">Join to unlock</button>' : need ? '<span class="tag">Rate ' + need + ' more</span>' : '<button class="btn" data-unlock="' + k.id + '">Unlock</button>';
       return '<div class="perk"><span class="mid"><b>' + esc(k.title) + '</b><small>' + esc(where) + (k.votes_required ? ' · unlocks at ' + k.votes_required + ' ratings' : '') + (k.ends_at ? ' · ends ' + new Date(k.ends_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') + '</small>' + (k.description ? '<small style="display:block;margin-top:4px">' + esc(k.description) + '</small>' : '') +
@@ -581,8 +581,8 @@ window.KORD_BUILD = '20261130-180321';
       return '<div class="perk"><span class="mid"><b>' + esc(f.label) + '</b><small>' + (f.key === 'community' || f.key === 'friends' ? 'Not built yet · ' : '') + (f.enabled ? 'On' : 'Off') + '</small></span><button class="btn ' + (f.enabled ? '' : 'ghost') + '" data-flag="' + esc(f.key) + '" data-on="' + (f.enabled ? '0' : '1') + '">' + (f.enabled ? 'Turn off' : 'Turn on') + '</button></div>'; }).join('') + '</div>';
     if (ADM.tab === 'perks') {
       var t = town(), towns = '<option value="">Every school</option>' + DATA.towns.map(function (x) { return '<option value="' + esc(x.id) + '"' + (e.town === x.id ? ' selected' : '') + '>' + esc(x.school.name) + '</option>'; }).join('');
-      var places = '<option value="">KORD perk (no restaurant)</option>' + t.spots.filter(function (x) { return x.local; }).map(function (x) { return '<option value="' + esc(x.id) + '"' + (e.place_id === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('');
-      return '<div class="list">' + (d.map(function (k) { return '<div class="perk"><span class="mid"><b>' + esc(k.title) + '</b><small>' + esc(k.place_id ? nm(k.place_id) : 'KORD perk') + ' · ' + k.votes_required + ' ratings · ' + (k.active ? 'live' : 'off') + (k.ends_at ? ' · ends ' + String(k.ends_at).slice(0, 10) : '') + '</small></span><button class="lnk" data-perkedit="' + k.id + '">Edit</button><button class="lnk" data-perkdel="' + k.id + '" style="color:var(--muted)">Delete</button></div>'; }).join('') || '<div class="empty">No perks yet. Add the first one below.</div>') + '</div>' +
+      var places = '<option value="">Delicious Deals perk (no restaurant)</option>' + t.spots.filter(function (x) { return x.local; }).map(function (x) { return '<option value="' + esc(x.id) + '"' + (e.place_id === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('');
+      return '<div class="list">' + (d.map(function (k) { return '<div class="perk"><span class="mid"><b>' + esc(k.title) + '</b><small>' + esc(k.place_id ? nm(k.place_id) : 'Delicious Deals perk') + ' · ' + k.votes_required + ' ratings · ' + (k.active ? 'live' : 'off') + (k.ends_at ? ' · ends ' + String(k.ends_at).slice(0, 10) : '') + '</small></span><button class="lnk" data-perkedit="' + k.id + '">Edit</button><button class="lnk" data-perkdel="' + k.id + '" style="color:var(--muted)">Delete</button></div>'; }).join('') || '<div class="empty">No perks yet. Add the first one below.</div>') + '</div>' +
         '<div class="sechead"><h2 style="font-size:20px">' + (e.id ? 'Edit perk' : 'New perk') + '</h2></div>' + admInput('pkTitle', 'Title', e.title, 'text', 'maxlength="80"') + admInput('pkDesc', 'Description', e.description, 'text', 'maxlength="400"') +
         '<label class="field" for="pkTown">School<select id="pkTown" class="search">' + towns + '</select></label><label class="field" for="pkPlace">Restaurant at ' + esc(t.school.name) + '<select id="pkPlace" class="search">' + places + '</select></label>' +
         admInput('pkVotes', 'Ratings needed to unlock', e.votes_required == null ? 5 : e.votes_required, 'number', 'min="0" max="1000"') + admInput('pkEnds', 'Ends on (leave empty for no end)', e.ends_at ? String(e.ends_at).slice(0, 10) : '', 'date') +
@@ -710,12 +710,12 @@ window.KORD_BUILD = '20261130-180321';
     if (!st.length) return h + '<div class="empty"><b>No restaurant has been rated yet</b>Open any place, find what you ate and tap Rate.</div>';
     var top = st[0];
     h += '<button class="lead" data-spot="' + esc(top.sp.id) + '"><span class="leadno">№ 1</span><span class="kick rust">— Leading the table —</span><span class="leadname">' + esc(top.sp.name) + '</span><span class="kick">' + esc(top.sp.category) + '</span>' +
-      '<span class="leadrule"><span class="kick rust">KORD Index</span></span><span class="leadidx">' + top.idx + '</span><span class="leadstats"><span><span class="kick">Avg</span><b>' + top.avg.toFixed(2) + '</b></span><span><span class="kick">Votes</span><b>' + top.votes + '</b></span></span></button>' +
-      '<button class="lnk" id="indexHelp" style="align-self:center">? How the KORD Index works</button>';
+      '<span class="leadrule"><span class="kick rust">Delicious Deals Index</span></span><span class="leadidx">' + top.idx + '</span><span class="leadstats"><span><span class="kick">Avg</span><b>' + top.avg.toFixed(2) + '</b></span><span><span class="kick">Votes</span><b>' + top.votes + '</b></span></span></button>' +
+      '<button class="lnk" id="indexHelp" style="align-self:center">? How the Delicious Deals Index works</button>';
     if (st.length > 1) h += '<div class="sechead"><h2>The full card</h2><span>' + st.length + ' kitchens</span></div><div class="list">' + st.map(function (r, i) {
       return '<button class="row" data-spot="' + esc(r.sp.id) + '"><span class="rank">' + (i + 1) + '</span><span class="mid"><h3>' + esc(r.sp.name) + '</h3><p>' + esc(r.sp.category) + ' · ★ ' + r.avg.toFixed(2) + ' · ' + r.votes + ' vote' + (r.votes > 1 ? 's' : '') + '</p></span><span class="end"><b>' + r.idx + '</b>Index</span></button>';
     }).join('') + '</div>';
-    return h + '<div class="acct" style="border-width:1px"><span class="kick rust">The formula</span><h2 style="font-size:22px">KORD Index = average rating × number of votes</h2><p class="sub">' + INDEXHELP + '</p><p class="note">Example: 10 votes averaging 8.1 gives an Index of 81.</p></div>';
+    return h + '<div class="acct" style="border-width:1px"><span class="kick rust">The formula</span><h2 style="font-size:22px">Delicious Deals Index = average rating × number of votes</h2><p class="sub">' + INDEXHELP + '</p><p class="note">Example: 10 votes averaging 8.1 gives an Index of 81.</p></div>';
   }
   function viewBestDishes(seg) {
     var t = town(), rows = [];
@@ -733,7 +733,7 @@ window.KORD_BUILD = '20261130-180321';
       h += ranked.length ? '<div class="list">' + ranked.map(function (r, i) { return bestRow(r, i); }).join('') + '</div>' : '<div class="empty"><b>No dish has ' + MINVOTES + ' votes yet</b>Rate what you ate to get the standings started.</div>';
       if (waiting.length) h += '<div class="sechead"><h2>Needs more votes</h2><span>' + waiting.length + '</span></div><p class="sub">A dish joins the standings once ' + MINVOTES + ' students have rated it.</p><div class="list">' + waiting.slice(0, 40).map(function (r) { return bestRow(r, null); }).join('') + '</div>';
     }
-    return h + '<p class="note">' + (SERVER ? 'Scores combine ratings from every student using KORD at this school.' : 'For now this counts ratings made on this phone. Ratings from every student combine here once the shared ratings server is connected.') + '</p>';
+    return h + '<p class="note">' + (SERVER ? 'Scores combine ratings from every student using Delicious Deals at this school.' : 'For now this counts ratings made on this phone. Ratings from every student combine here once the shared ratings server is connected.') + '</p>';
   }
   function viewYou() {
     var mine = [];
@@ -744,14 +744,14 @@ window.KORD_BUILD = '20261130-180321';
       '<div class="btnrow" style="margin-top:8px"><label class="btn ghost" for="avatarFile">Add a photo</label><input id="avatarFile" type="file" accept="image/*" hidden></div></div></div>' +
       (SERVER ? '' : '<label class="field" for="nameIn">Your name<input id="nameIn" type="text" maxlength="30" autocomplete="nickname" placeholder="What should we call you?" value="' + esc(U.name) + '"></label>') +
       (U.orders.length ? '<div class="sechead"><h2>Your demo orders</h2><span>' + U.orders.length + '</span></div><div class="lines">' + U.orders.slice(0, 8).map(function (o, oi) {
-        return '<div class="line"><span class="mid"><b>' + esc(o.name) + '</b><small>' + esc(o.no) + ' · ' + o.lines.reduce(function (a, l) { return a + l.qty; }, 0) + ' items · KORD fee ' + usd(o.fee) + '</small><br><button class="lnk" data-rateorder="' + oi + '">Rate what you got</button></span><b>' + usd(o.total) + '</b></div>';
-      }).join('') + '</div><p class="note">KORD fees across these demo orders: ' + usd(U.orders.reduce(function (a, o) { return a + o.fee; }, 0)) + '</p>' : '') +
+        return '<div class="line"><span class="mid"><b>' + esc(o.name) + '</b><small>' + esc(o.no) + ' · ' + o.lines.reduce(function (a, l) { return a + l.qty; }, 0) + ' items · Delicious Deals fee ' + usd(o.fee) + '</small><br><button class="lnk" data-rateorder="' + oi + '">Rate what you got</button></span><b>' + usd(o.total) + '</b></div>';
+      }).join('') + '</div><p class="note">Delicious Deals fees across these demo orders: ' + usd(U.orders.reduce(function (a, o) { return a + o.fee; }, 0)) + '</p>' : '') +
       '<div class="sechead"><h2>Dishes you rated</h2><span>' + mine.length + '</span></div>';
     h += mine.length ? '<div class="list">' + mine.map(function (m) {
       return '<button class="row" data-spot="' + esc(m.sp.id) + '">' + logo(m.sp) + '<span class="mid"><h3>' + esc(m.item) + '</h3><p>' + esc(m.sp.name) + '</p></span><span class="end"><span class="mystars">' + m.r + '</span> / 10</span></button>';
     }).join('') + '</div>' : '<div class="empty"><b>Nothing rated yet</b>Open any place, find what you ordered and tap Rate.</div>';
     h += merchHtml() + (ME && ME.is_admin ? '<button class="btn bigbtn" id="adminBtn">Admin dashboard</button>' : '');
-    h += '<div class="btnrow"><button class="btn ghost" id="creditsBtn">Sources and credits</button><a class="btn ghost" target="_blank" rel="noopener" href="privacy.html">Privacy</a><a class="btn ghost" target="_blank" rel="noopener" href="terms.html">Terms</a><a class="btn ghost" target="_blank" rel="noopener" href="rules.html">Community rules</a></div><p class="note">KORD version ' + esc(window.KORD_BUILD || 'preview') + '</p>';
+    h += '<div class="btnrow"><button class="btn ghost" id="creditsBtn">Sources and credits</button><a class="btn ghost" target="_blank" rel="noopener" href="privacy.html">Privacy</a><a class="btn ghost" target="_blank" rel="noopener" href="terms.html">Terms</a><a class="btn ghost" target="_blank" rel="noopener" href="rules.html">Community rules</a></div><p class="note">Delicious Deals version ' + esc(window.KORD_BUILD || 'preview') + '</p>';
     return h + '<p class="note">' + (SERVER ? 'Your ratings, comments and dish photos are shared with other students at your school. Points, badges and your profile photo stay on this phone.' : 'Your profile and ratings are saved on this phone.') + '</p>';
   }
 
@@ -808,7 +808,7 @@ window.KORD_BUILD = '20261130-180321';
       '<div><div class="sechead"><h2 style="font-size:18px">Deals and places</h2></div><p class="sub">Every deal links to the page it came from: open a restaurant and tap Source under the deal. Places come from each school\'s local business listings and the restaurants\' own websites. Researched ' + esc(DATA.researchedOn || '') + '. Deals change, so confirm before you go.</p></div>' +
       '<div><div class="sechead"><h2 style="font-size:18px">Menus</h2></div><p class="sub">Dish names and prices were read from each restaurant\'s own menu or ordering page.</p></div>' +
       '<div><div class="sechead"><h2 style="font-size:18px">Distances</h2></div><p class="sub">Addresses were located with the U.S. Census Bureau Geocoder and OpenStreetMap Nominatim. Map data © OpenStreetMap contributors (ODbL).</p></div>' +
-      '<div><div class="sechead"><h2 style="font-size:18px">Names and trademarks</h2></div><p class="sub">Restaurant and school names belong to their owners. KORD is independent and is not affiliated with, sponsored by or endorsed by any restaurant or school listed.</p></div>' +
+      '<div><div class="sechead"><h2 style="font-size:18px">Names and trademarks</h2></div><p class="sub">Restaurant and school names belong to their owners. Delicious Deals is independent and is not affiliated with, sponsored by or endorsed by any restaurant or school listed.</p></div>' +
       '<div><div class="sechead"><h2 style="font-size:18px">Fonts</h2></div><p class="sub">Fraunces and Inter, used under the SIL Open Font License 1.1.</p></div>' +
       '<div><div class="sechead"><h2 style="font-size:18px">Food photos</h2><span>' + c.length + '</span></div><p class="sub">Deal photos show an example of that kind of food. They are public domain or Creative Commons Attribution works from Wikimedia Commons, resized and cropped to fit. A restaurant\'s own photos and logo appear only with its permission.</p></div>' +
       '<ul class="credits">' + c.map(function (x) {
@@ -830,7 +830,7 @@ window.KORD_BUILD = '20261130-180321';
     var el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; document.body.appendChild(el);
     setTimeout(function () { el.remove(); }, 2600);
   }
-  /* Give points once per key (so re-rating the same dish does not farm points). KORD Plus doubles them. */
+  /* Give points once per key (so re-rating the same dish does not farm points). Delicious Deals Plus doubles them. */
   function award(n, why, key) {
     if (key) { if (U.awarded[key]) return 0; U.awarded[key] = 1; }
     var before = level().name, got = n * (U.plus ? 2 : 1);
@@ -844,9 +844,9 @@ window.KORD_BUILD = '20261130-180321';
     var now = new Date(), today = dayKey(now), y = new Date(now.getTime() - 864e5);
     if (U.streak.last === today) return;
     U.streak = { last: today, n: U.streak.last === dayKey(y) ? U.streak.n + 1 : 1 };
-    award(5 + (U.streak.n % 7 === 0 ? 25 : 0), U.streak.n > 1 ? U.streak.n + '-day streak' : U.life ? 'Welcome back' : 'Welcome to KORD');
+    award(5 + (U.streak.n % 7 === 0 ? 25 : 0), U.streak.n > 1 ? U.streak.n + '-day streak' : U.life ? 'Welcome back' : 'Welcome to Delicious Deals');
   }
-  var PERKS = [{ id: 'waiver', cost: 100, name: 'No KORD fee on your next order', sub: 'Skips the service fee once.' }, { id: 'credit', cost: 250, name: '$1 off your next order', sub: 'Taken off the total at checkout.' }];
+  var PERKS = [{ id: 'waiver', cost: 100, name: 'No Delicious Deals fee on your next order', sub: 'Skips the service fee once.' }, { id: 'credit', cost: 250, name: '$1 off your next order', sub: 'Taken off the total at checkout.' }];
   function badgeList() {
     var places = {}; Object.keys(U.items).forEach(function (k) { places[k] = 1; });
     return [['First bite', 'Rate 1 dish', U.stats.ratings >= 1], ['Critic', 'Rate 10 dishes', U.stats.ratings >= 10], ['Explorer', 'Rate at 5 places', Object.keys(places).length >= 5],
@@ -854,23 +854,23 @@ window.KORD_BUILD = '20261130-180321';
   }
   function rewardsHtml() {
     var lv = level(), pct = lv.next ? Math.min(100, Math.round((U.life - lv.at) / (lv.next[0] - lv.at) * 100)) : 100;
-    var h = '<div class="rewards"><div class="lvl"><span>' + esc(lv.name) + (U.plus ? ' · KORD Plus' : '') + '</span><span>' + (U.streak.n > 1 ? U.streak.n + '-day streak' : 'Open KORD daily for a streak') + '</span></div>' +
+    var h = '<div class="rewards"><div class="lvl"><span>' + esc(lv.name) + (U.plus ? ' · Delicious Deals Plus' : '') + '</span><span>' + (U.streak.n > 1 ? U.streak.n + '-day streak' : 'Open Delicious Deals daily for a streak') + '</span></div>' +
       '<div class="big">' + U.pts + ' <small>points</small></div><div class="bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="lvl"><span>' + (lv.next ? (lv.next[0] - U.life) + ' points to ' + esc(lv.next[1]) : 'Top level reached') + '</span><span>' + (U.waivers ? U.waivers + ' fee waiver' + (U.waivers > 1 ? 's' : '') + ' ready' : '') + (U.credits ? ' ' + U.credits + ' × $1 off ready' : '') + '</span></div></div>';
     h += '<div class="sechead"><h2>Spend your points</h2></div><div class="list">' + PERKS.map(function (k) {
       return '<div class="perk"><span class="mid"><b>' + esc(k.name) + '</b><small>' + k.cost + ' points · ' + esc(k.sub) + '</small></span><button class="btn" data-perk="' + k.id + '"' + (U.pts < k.cost ? ' disabled' : '') + '>Redeem</button></div>';
     }).join('') + '</div>';
-    h += '<div class="plus"><span class="demo" style="background:var(--ink);color:var(--bg)">Demo membership</span><h3>KORD Plus · ' + usd(PLUS_PRICE) + ' a month</h3><p>No KORD fee on any order, double points on everything, and a Plus badge on your comments.</p>' +
-      '<button class="btn" id="plusBtn">' + (U.plus ? 'Leave KORD Plus' : 'Try KORD Plus (demo, no charge)') + '</button></div>';
+    h += '<div class="plus"><span class="demo" style="background:var(--ink);color:var(--bg)">Demo membership</span><h3>Delicious Deals Plus · ' + usd(PLUS_PRICE) + ' a month</h3><p>No Delicious Deals fee on any order, double points on everything, and a Plus badge on your comments.</p>' +
+      '<button class="btn" id="plusBtn">' + (U.plus ? 'Leave Delicious Deals Plus' : 'Try Delicious Deals Plus (demo, no charge)') + '</button></div>';
     h += '<div class="sechead"><h2>Badges</h2><span>' + badgeList().filter(function (b) { return b[2]; }).length + ' of ' + badgeList().length + '</span></div><div class="badges">' + badgeList().map(function (b) { return '<div class="bdg' + (b[2] ? '' : ' off') + '"><b>' + esc(b[0]) + '</b>' + esc(b[1]) + '</div>'; }).join('') + '</div>';
-    h += '<div class="sechead"><h2>How to earn</h2></div><ul class="earn"><li>Rate a dish you ate: 10 points</li><li>Post a comment: 5 points (up to 3 a day)</li><li>Add a photo of a dish: 10 points</li><li>Place an order: 20 points</li><li>Open KORD each day: 5 points, plus 25 every 7th day in a row</li></ul>';
+    h += '<div class="sechead"><h2>How to earn</h2></div><ul class="earn"><li>Rate a dish you ate: 10 points</li><li>Post a comment: 5 points (up to 3 a day)</li><li>Add a photo of a dish: 10 points</li><li>Place an order: 20 points</li><li>Open Delicious Deals each day: 5 points, plus 25 every 7th day in a row</li></ul>';
     if (U.ledger.length) h += '<div class="sechead"><h2>Recent points</h2></div><div class="lines">' + U.ledger.slice(0, 5).map(function (l) { return '<div class="line"><span class="mid"><b>' + esc(l.why) + '</b><small>' + ago(l.at) + '</small></span><b>+' + l.n + '</b></div>'; }).join('') + '</div>';
     return h;
   }
   /* ---- Demo ordering. No payment is taken and no restaurant is contacted. ---- */
   var TAX = 0.0725, CART = { place: null, lines: [] };
   U.orders = U.orders || [];
-  function kordFee(sub) { return sub <= 0 ? 0 : sub < 10 ? 0.5 : 1; }   /* KORD's cut per order */
+  function kordFee(sub) { return sub <= 0 ? 0 : sub < 10 ? 0.5 : 1; }   /* Delicious Deals's cut per order */
   function usd(n) { return '$' + n.toFixed(2); }
   /* What is in a dish, read from the restaurant's own description: "Turkey, Swiss, lettuce & mayo on rye" becomes a list
      the student can untick. Nothing is guessed: a dish with no description has no list. */
@@ -909,7 +909,7 @@ window.KORD_BUILD = '20261130-180321';
     adds.forEach(function (a, i) { if ((S.add || {})[i]) { extra += priceNum(a.p) || 0; bits.push('Add ' + a.n.toLowerCase()); } });
     return { unit: price == null ? null : Math.round((price + extra) * 100) / 100, extra: extra, text: bits.join(', '), need: need };
   }
-  function cartTotals(lines) { var sub = 0; lines.forEach(function (l) { sub += l.price * l.qty; }); var tax = Math.round(sub * TAX * 100) / 100, base = kordFee(sub), why = U.plus ? 'KORD Plus' : U.waivers > 0 ? 'reward' : '', fee = why ? 0 : base, off = U.credits > 0 && sub > 0 ? 1 : 0; return { sub: sub, tax: tax, fee: fee, feeWhy: base && why, off: off, total: Math.max(0, sub + tax + fee - off), count: lines.reduce(function (a, l) { return a + l.qty; }, 0) }; }
+  function cartTotals(lines) { var sub = 0; lines.forEach(function (l) { sub += l.price * l.qty; }); var tax = Math.round(sub * TAX * 100) / 100, base = kordFee(sub), why = U.plus ? 'Delicious Deals Plus' : U.waivers > 0 ? 'reward' : '', fee = why ? 0 : base, off = U.credits > 0 && sub > 0 ? 1 : 0; return { sub: sub, tax: tax, fee: fee, feeWhy: base && why, off: off, total: Math.max(0, sub + tax + fee - off), count: lines.reduce(function (a, l) { return a + l.qty; }, 0) }; }
   function paintCart() {
     var bar = document.getElementById('cartBar'); if (!bar) return;
     var show = CART.lines.length && CART.place === S.open && S.step !== 'checkout' && S.step !== 'done', t = cartTotals(CART.lines);
@@ -929,7 +929,7 @@ window.KORD_BUILD = '20261130-180321';
       ['ASAP (15 to 20 min)', 'In 30 min', 'In 1 hour'].map(function (o) { return '<button class="opt" data-pick="' + esc(o) + '" aria-pressed="' + (S.pick === o) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>' +
       '<label class="field" for="ordName">Name for the order<input id="ordName" type="text" maxlength="30" placeholder="Your name" value="' + esc(U.name) + '"></label>' +
       '<div class="totals"><div><span>Subtotal</span><span>' + usd(t.sub) + '</span></div><div><span>Estimated tax</span><span>' + usd(t.tax) + '</span></div>' +
-      '<div><span>KORD service fee' + (t.feeWhy ? ' (waived: ' + t.feeWhy + ')' : '') + '</span><span>' + usd(t.fee) + '</span></div>' + (t.off ? '<div class="fee"><span>Reward: $1 off</span><span>-' + usd(t.off) + '</span></div>' : '') + '<div class="grand"><span>Total</span><span>' + usd(t.total) + '</span></div></div>' +
+      '<div><span>Delicious Deals service fee' + (t.feeWhy ? ' (waived: ' + t.feeWhy + ')' : '') + '</span><span>' + usd(t.fee) + '</span></div>' + (t.off ? '<div class="fee"><span>Reward: $1 off</span><span>-' + usd(t.off) + '</span></div>' : '') + '<div class="grand"><span>Total</span><span>' + usd(t.total) + '</span></div></div>' +
       '<div class="paycard"><span>Demo card ending 4242</span><span class="demo">Demo</span></div>' +
       '<button class="btn hot bigbtn" id="placeOrder">Place demo order · ' + usd(t.total) + '</button>' +
       '<p class="note">This is a demo. Nothing is charged and ' + esc(sp.name) + ' is not sent this order.</p>';
@@ -947,7 +947,7 @@ window.KORD_BUILD = '20261130-180321';
     body.innerHTML = '<div class="done"><span class="tick">✓</span><h2>Order ' + o.no + ' placed</h2><span class="demo">Demo: nothing was charged or sent</span>' +
       '<p class="sub">Pickup ' + esc(o.pick.toLowerCase().replace('asap', 'ASAP')) + ' at ' + esc(sp.name) + (sp.address ? ', ' + esc(sp.address.split(',')[0]) : '') + '</p></div>' +
       '<div class="lines">' + o.lines.map(function (l) { return '<div class="line"><b>' + l.qty + '×</b><span class="mid"><b>' + esc(l.n) + '</b><small>' + esc([l.opt, l.note].filter(Boolean).join(' · ')) + '</small></span><b>' + usd(l.price * l.qty) + '</b></div>'; }).join('') + '</div>' +
-      '<div class="totals"><div><span>Food and tax, paid to ' + esc(sp.name) + '</span><span>' + usd(o.sub + o.tax) + '</span></div><div class="fee"><span>KORD keeps (service fee)</span><span>' + usd(o.fee) + '</span></div><div class="grand"><span>Student paid</span><span>' + usd(o.total) + '</span></div></div>' +
+      '<div class="totals"><div><span>Food and tax, paid to ' + esc(sp.name) + '</span><span>' + usd(o.sub + o.tax) + '</span></div><div class="fee"><span>Delicious Deals keeps (service fee)</span><span>' + usd(o.fee) + '</span></div><div class="grand"><span>Student paid</span><span>' + usd(o.total) + '</span></div></div>' +
       '<div class="sechead"><h2>How was it?</h2></div><p class="sub">Once you have eaten, give each thing a score from 1 to 10. It helps the next student, and earns you 10 points.</p>' +
       o.lines.filter(function (l, i, a) { return a.findIndex(function (z) { return z.n === l.n; }) === i; }).map(function (l) { return '<div class="yours rateline"><b>' + esc(l.n) + '</b>' + miniStars(sp.id, l.n) + '</div>'; }).join('') +
       '<p class="note" style="text-align:center">You earned ' + earned + ' points for ordering. You can also rate later from the You tab.</p><button class="btn bigbtn" id="doneBtn">Done</button>';
@@ -1150,7 +1150,7 @@ window.KORD_BUILD = '20261130-180321';
     if (t.dataset.follow) { if (needAccount('follow people')) return; var fl = t.dataset.follow.split('|');
       return api('rpc/' + (fl[1] === '1' ? 'follow_user' : 'unfollow_user'), { p_user: fl[0] }).then(function () { profileSheet(fl[0]); }).catch(function (e) { toast(/switched off/.test(e.message) ? 'Following is switched off right now.' : 'Could not do that. Try again.'); }); }
     if (t.dataset.user) return profileSheet(t.dataset.user);
-    if (t.id === 'indexHelp') return infoSheet('The formula', 'How the KORD Index works', '<p class="sub">' + INDEXHELP + '</p><p class="sub"><b>KORD Index = average rating × number of votes.</b> Ten votes averaging 8.1 gives an Index of 81.</p>');
+    if (t.id === 'indexHelp') return infoSheet('The formula', 'How the Delicious Deals Index works', '<p class="sub">' + INDEXHELP + '</p><p class="sub"><b>Delicious Deals Index = average rating × number of votes.</b> Ten votes averaging 8.1 gives an Index of 81.</p>');
     if (t.dataset.unlock) { api('rpc/unlock_perk', { p_perk: +t.dataset.unlock }).then(function () { toast('Perk unlocked'); loadExtras(render); }).catch(function (e) { toast(/not enough/.test(e.message) ? 'Rate a few more dishes to unlock this.' : 'Could not unlock that perk.'); }); return; }
     if (t.dataset.redeem) { var pk = PERKS.filter(function (k) { return String(k.id) === t.dataset.redeem; })[0]; if (!pk) return;
       return infoSheet('Redeem', pk.title, '<p class="sub">Only tap the button when you are at the counter. A perk can be redeemed once and this cannot be undone.</p><button class="btn bigbtn" data-redeemgo="' + pk.id + '">Redeem now</button>'); }
@@ -1216,7 +1216,7 @@ window.KORD_BUILD = '20261130-180321';
       return fillMenu(S.open);
     }
     if (t.id === 'creditsBtn') return creditsSheet();
-    if (t.id === 'plusBtn') { U.plus = !U.plus; save('kord.user', U); toast(U.plus ? 'KORD Plus is on (demo, nothing charged)' : 'KORD Plus is off'); return render(); }
+    if (t.id === 'plusBtn') { U.plus = !U.plus; save('kord.user', U); toast(U.plus ? 'Delicious Deals Plus is on (demo, nothing charged)' : 'Delicious Deals Plus is off'); return render(); }
     if (t.dataset.food) { S.food = t.dataset.food; return render(); }
     if (t.dataset.sec) { S.sec = t.dataset.sec; S.item = null; return fillMenu(S.open); }
     if (t.dataset.dish) return openItem(S.open, t.dataset.dish);
@@ -1336,7 +1336,7 @@ window.KORD_BUILD = '20261130-180321';
     if (SERVER && !authFromLink()) loadMe(function () { if (!S.open && !S.auth) render(); });
     loadScores(function () { if (!S.open) render(); });
   }).catch(function () {
-    document.getElementById('view').innerHTML = '<div class="empty"><b>Could not load the deals</b>Check your connection and reopen KORD.</div>';
+    document.getElementById('view').innerHTML = '<div class="empty"><b>Could not load the deals</b>Check your connection and reopen Delicious Deals.</div>';
   });
 })();
 

@@ -228,7 +228,7 @@ async function openFirstDeal(p) {
   pts = parseInt(await p.locator('.rewards .big').innerText(), 10);
   check(pts === 70, 'order should add 20 points to 50, got ' + pts);
   await p.click('#plusBtn');
-  check((await p.locator('.rewards').innerText()).includes('KORD Plus'), 'Plus membership did not switch on');
+  check((await p.locator('.rewards').innerText()).includes('Delicious Deals Plus'), 'Plus membership did not switch on');
   check(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'sideways scroll on the rewards page');
   await p.context().close();
 
