@@ -526,6 +526,10 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
 .addmore { border-top: 1px solid var(--line); padding-top: 10px; }
 .addmore summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--muted); padding: 6px 0; }
 .addmore .addrow { margin-top: 6px; }
+.tick { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.4; cursor: pointer; }
+.tick input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--ink); }
+.repset { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.lnk.small { font-size: 12.5px; font-weight: 500; color: var(--muted); align-self: flex-start; }
 .acct { background: var(--card); border: 2px solid var(--ink); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
 .acct h2 { font-size: 30px; overflow-wrap: anywhere; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 3px double var(--ink); border-bottom: 1px solid var(--line); }
@@ -653,6 +657,7 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
       ME = r[0] || { username: 'Student' }; VOTES = r[1] || null;
       U.items = {}; (r[2] || []).forEach(function (x) { (U.items[x.place_id] = U.items[x.place_id] || {})[x.dish] = +x.stars; });
       U.name = ME.username; save('kord.user', U);
+      if (ME.agreed === false && S.auth !== 'agree') setTimeout(function () { if (AUTH && ME && ME.agreed === false) authSheet('agree'); }, 0);
     }).catch(function () {}).then(function () { if (then) then(); });
   }
   function loadVotes(then) { if (!SERVER || !AUTH) return; api('rpc/my_votes', {}).then(function (v) { VOTES = v; if (then) then(); }).catch(function () {}); }
@@ -665,20 +670,25 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
   function authSheet(mode, note, err) {
     if (S.open) S.back = { id: S.open, item: S.item, sec: S.sec };
     clearInterval(POLL); S.open = null; S.auth = mode;
-    var T = { up: ['Become a member', 'Join Delicious Deals'], 'in': ['Members', 'Sign in'], forgot: ['Members', 'Forgot password'], newpass: ['Members', 'Set a new password'], sent: ['Check your email', 'Verify your email'], del: ['Danger zone', 'Delete your account'] }[mode];
+    var T = { up: ['Become a member', 'Join Delicious Deals'], 'in': ['Members', 'Sign in'], forgot: ['Members', 'Forgot password'], newpass: ['Members', 'Set a new password'], sent: ['Check your email', 'Verify your email'], del: ['Danger zone', 'Delete your account'], agree: ['One quick thing', 'Please confirm'] }[mode];
     var h = '<div><span class="kick rust">' + T[0] + '</span><h2 style="margin-top:6px">' + T[1] + '</h2>' + (note ? '<p class="sub" style="margin-top:8px">' + esc(note) + '</p>' : '') + '</div>';
-    if (err) h += '<p class="autherr" role="alert">' + esc(err) + '</p>';
+    if (err) h += '<p class="autherr" role="alert" tabindex="-1">' + esc(err) + '</p>';
     var email = '<label class="field" for="auEmail">Email<input id="auEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" value="' + esc(S.authEmail || '') + '"></label>';
     if (mode === 'up') h += '<label class="field" for="auName">Display name<input id="auName" type="text" maxlength="30" autocomplete="nickname" value="' + esc(S.authName || '') + '"></label>' + email +
-      '<label class="field" for="auPass">Password<input id="auPass" type="password" autocomplete="new-password" minlength="8"></label><p class="note">Use at least 8 characters.</p>' +
-      '<button class="btn bigbtn" id="auGo">Create account</button><p class="sub" style="text-align:center">Already have an account? <button class="lnk" data-auth="in">Sign in</button></p>' +
-      '<p class="note" style="text-align:center">By creating an account you agree to our <a target="_blank" rel="noopener" href="terms.html">Terms</a> and <a target="_blank" rel="noopener" href="privacy.html">Privacy Policy</a>.</p>';
+      '<label class="field" for="auPass">Password<input id="auPass" type="password" autocomplete="new-password" minlength="8" required aria-describedby="auPassHint"></label><p class="note" id="auPassHint">Use at least 8 characters.</p>' +
+      '<label class="tick" for="auAge"><input id="auAge" type="checkbox" required' + (S.authAge ? ' checked' : '') + '> <span>I am 13 or older. (Required)</span></label>' +
+      '<label class="tick" for="auAgree"><input id="auAgree" type="checkbox" required' + (S.authAgree ? ' checked' : '') + '> <span>I agree to the <a target="_blank" rel="noopener" href="terms.html">Terms of Service</a> and <a target="_blank" rel="noopener" href="privacy.html">Privacy Policy</a>. (Required)</span></label>' +
+      '<button class="btn bigbtn" id="auGo">Create account</button><p class="sub" style="text-align:center">Already have an account? <button class="lnk" data-auth="in">Sign in</button></p>';
     else if (mode === 'in') h += email + '<label class="field" for="auPass">Password<input id="auPass" type="password" autocomplete="current-password"></label>' +
       '<button class="btn bigbtn" id="auGo">Sign in</button><p class="sub" style="text-align:center"><button class="lnk" data-auth="forgot">Forgot your password?</button></p>' +
       '<p class="sub" style="text-align:center">New here? <button class="lnk" data-auth="up">Create an account</button></p>';
     else if (mode === 'forgot') h += '<p class="sub">Enter your email and we will send you a link to reset your password.</p>' + email + '<button class="btn bigbtn" id="auGo">Send reset link</button><p class="sub" style="text-align:center">Remember it? <button class="lnk" data-auth="in">Sign in</button></p>';
     else if (mode === 'newpass') h += '<label class="field" for="auPass">New password<input id="auPass" type="password" autocomplete="new-password" minlength="8"></label><p class="note">Use at least 8 characters.</p><button class="btn bigbtn" id="auGo">Save new password</button>';
     else if (mode === 'sent') h += '<button class="btn bigbtn" data-auth="in">Go to sign in</button>';
+    else if (mode === 'agree') h += '<p class="sub">Before you carry on, please confirm two things. You only need to do this once.</p>' +
+      '<label class="tick" for="auAge"><input id="auAge" type="checkbox" required> <span>I am 13 or older. (Required)</span></label>' +
+      '<label class="tick" for="auAgree"><input id="auAgree" type="checkbox" required> <span>I agree to the <a target="_blank" rel="noopener" href="terms.html">Terms of Service</a> and <a target="_blank" rel="noopener" href="privacy.html">Privacy Policy</a>. (Required)</span></label>' +
+      '<button class="btn bigbtn" id="auGo">Continue</button><p class="sub" style="text-align:center"><button class="lnk" id="signOut">Sign out instead</button></p>';
     else if (mode === 'del') h += '<p class="sub">This permanently removes your account, your ratings, your comments and your photos. It cannot be undone.</p><label class="field" for="auConfirm">Type DELETE to confirm<input id="auConfirm" type="text" autocapitalize="characters" autocomplete="off"></label><button class="btn bigbtn" id="auGo" style="background:var(--hot);color:#fff">Delete my account for good</button>';
     document.getElementById('sheetRoot').innerHTML = '<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="' + T[1] + '"><div class="sheethead"><button class="x" data-close aria-label="Close">×</button></div><div class="sheetbody authbody" id="sheetBody">' + h + '</div></div></div>';
     var first = document.querySelector('#sheetBody input'); if (first && !('ontouchstart' in window)) first.focus();
@@ -696,7 +706,14 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
     var mode = S.auth, btn = document.getElementById('auGo'), val = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
     var email = val('auEmail').trim(), pass = val('auPass'), name = val('auName').trim(), here = location.origin + location.pathname;
     S.authEmail = email; S.authName = name;
-    function fail(m) { authSheet(mode, '', m); }
+    var age = document.getElementById('auAge'), agr = document.getElementById('auAgree'); S.authAge = !!(age && age.checked); S.authAgree = !!(agr && agr.checked);
+    function fail(m) { authSheet(mode, '', m); var er = document.querySelector('.autherr'); if (er) er.focus(); }
+    if (mode === 'agree') {
+      if (!S.authAge) return fail('You must be 13 or older to use Delicious Deals. Tick the first box to confirm.');
+      if (!S.authAgree) return fail('Tick the second box to agree to the Terms of Service and Privacy Policy.');
+      btn.disabled = true;
+      return api('rpc/accept_terms', {}).then(function () { if (ME) ME.agreed = true; S.auth = null; document.getElementById('sheetRoot').innerHTML = ''; render(); }).catch(function () { fail('Could not save that. Please try again.'); });
+    }
     if (mode === 'del') {
       if (val('auConfirm').trim() !== 'DELETE') return fail('Type DELETE in capital letters to confirm.');
       btn.disabled = true; btn.textContent = 'Deleting…';
@@ -711,10 +728,12 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
     if ((mode === 'up' || mode === 'newpass') && pass.length < 8) return fail('Use a password with at least 8 characters.');
     if (mode === 'in' && !pass) return fail('Enter your password.');
     if (mode === 'up' && !/^[A-Za-z0-9_ .-]{2,30}$/.test(name)) return fail('Pick a display name of 2 to 30 letters or numbers.');
+    if (mode === 'up' && !S.authAge) return fail('You must be 13 or older to make an account. Tick the box to confirm.');
+    if (mode === 'up' && !S.authAgree) return fail('Tick the box to agree to the Terms of Service and Privacy Policy.');
     btn.disabled = true; btn.textContent = 'One moment…';
     if (mode === 'up') return api('rpc/username_taken', { p_username: name }).then(function (taken) {
       if (taken) { fail('That display name is taken. Try another.'); return; }
-      return authCall('signup?redirect_to=' + encodeURIComponent(here), { email: email, password: pass, data: { username: name } }).then(function (j) {
+      return authCall('signup?redirect_to=' + encodeURIComponent(here), { email: email, password: pass, data: { username: name, age_ok: 'true', terms_ok: 'true' } }).then(function (j) {
         if (j.access_token) { setSession(j); return authDone('Welcome to Delicious Deals, ' + name); }
         authSheet('sent', 'We sent a link to ' + email + '. Open it to verify your email, then sign in. It can take a minute, and it may land in spam.');
       });
@@ -762,7 +781,7 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
   }
   function loadComments(id) {
     if (!SERVER) return;
-    api('dish_comments?select=id,dish,name,body,created_at&order=created_at.desc&limit=80&place_id=eq.' + encodeURIComponent(id)).then(function (rows) {
+    api('dish_comments?select=*&order=created_at.desc&limit=80&place_id=eq.' + encodeURIComponent(id)).then(function (rows) {
       CMTS[id] = rows || [];
       if (S.open === id) paintComments(id);
     }).catch(function () {});
@@ -773,7 +792,7 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
   function loadPhotos(then) {
     var t = DATA && town(); if (!SERVER || !t) return;
     var q = '&order=created_at.desc&limit=600&town=eq.' + encodeURIComponent(t.id);
-    api('dish_photos?select=id,place_id,dish,path,featured,likes' + q).catch(function () { return api('dish_photos?select=id,place_id,dish,path' + q); }).then(function (rows) {
+    api('dish_photos?select=*' + q).then(function (rows) {
       HASPHOTOS = true;
       t.spots.forEach(function (sp) { delete PHOTOS[sp.id]; });
       (rows || []).forEach(function (r) { var a = (PHOTOS[r.place_id] = PHOTOS[r.place_id] || {}); (a[r.dish] = a[r.dish] || []).push(r); });
@@ -1139,7 +1158,7 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
       var b0 = document.getElementById('admBody'); if (b0 && ADM.tab === 'overview' && ADM.data) b0.innerHTML = adminBody();
     });
     if (ADM.data == null) {
-      var call = { overview: api('rpc/admin_stats', {}), flags: api('feature_flags?select=key,label,enabled&order=key.asc'), perks: api('rpc/admin_perks', {}), merch: api('merch?select=*&order=sort.asc,id.desc'), reports: api('rpc/admin_reports', {}), admins: api('rpc/admin_log_recent', {}) }[ADM.tab], want = ADM.tab;
+      var call = { overview: api('rpc/admin_stats', {}), flags: api('feature_flags?select=key,label,enabled&order=key.asc'), perks: api('rpc/admin_perks', {}), merch: api('merch?select=*&order=sort.asc,id.desc'), reports: Promise.all([api('rpc/admin_reports', {}), quiet(api('rpc/admin_open_reports', {}))]).then(function (r) { var d0 = r[0] || {}; d0.other = r[1] || []; return d0; }), admins: api('rpc/admin_log_recent', {}) }[ADM.tab], want = ADM.tab;
       call.then(function (d) { if (ADM.tab !== want) return; ADM.data = d || []; var b = document.getElementById('admBody'); if (b) b.innerHTML = adminBody(); })
         .catch(function (e) { var b = document.getElementById('admBody'); if (b) b.innerHTML = '<p class="autherr">' + (/not admin/.test(e.message) ? 'This account is not an admin.' : 'Could not load this. If the stage 2 database script has not been run yet, run it first.') + '</p>'; });
     }
@@ -1172,7 +1191,8 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
     if (ADM.tab === 'reports') {
       var cs = d.comments || [], ps = d.photos || [], os = d.posts || [];
       function acts(kind, x) { return '<div class="btnrow" style="margin-top:8px">' + (x.hidden ? '' : '<button class="btn sm" data-mod="' + kind + '|' + x.id + '|hide">Hide</button>') + '<button class="btn ghost sm" data-mod="' + kind + '|' + x.id + '|show">Keep it</button><button class="btn ghost sm" data-mod="' + kind + '|' + x.id + '|delete">Delete</button>' + (kind === 'photo' && !x.hidden ? '<button class="btn ghost sm" data-mod="photo|' + x.id + '|' + (x.featured ? 'unfeature' : 'feature') + '">' + (x.featured ? 'Unfeature' : 'Feature') + '</button>' : '') + '</div>'; }
-      return (cs.length || ps.length || os.length ? '' : '<div class="empty"><b>Nothing reported</b>Reported posts, comments and photos show up here.</div>') +
+      var gen = (d.other || []).map(function (x) { var pr = String(x.ref).split('|'); return '<div class="dish"><span class="kick rust">' + esc(x.kind) + ' report</span><p style="margin:6px 0 0"><b>' + esc(SPOTS[pr[0]] ? SPOTS[pr[0]].name + (pr[1] ? ' · ' + pr[1] : '') : x.ref) + '</b></p>' + (x.reason ? '<p style="margin:4px 0 0">' + esc(x.reason) + '</p>' : '') + '<p class="note" style="margin:4px 0 0">From ' + esc(x.by_name || 'a member') + ' · ' + ago(x.created_at) + '</p><div class="btnrow" style="margin-top:8px"><button class="btn sm" data-repdone="' + x.id + '">Mark as handled</button></div></div>'; }).join('');
+      return gen + (cs.length || ps.length || os.length || gen ? '' : '<div class="empty"><b>Nothing reported</b>Reported posts, comments and photos show up here.</div>') +
         os.map(function (x) { return '<div class="dish"><span class="kick rust">Wire post · ' + x.reports + ' report' + (x.reports > 1 ? 's' : '') + (x.hidden ? ' · hidden' : '') + '</span><p style="margin:6px 0 0"><b>' + esc(x.name) + '</b></p><p style="margin:4px 0 0">' + esc(x.body) + '</p>' + (x.photo_path ? '<img alt="" style="width:100%;border-radius:8px;margin-top:8px" src="' + esc(photoUrl(x.photo_path)) + '">' : '') + acts('post', x) + '</div>'; }).join('') +
         cs.map(function (c) { return '<div class="dish"><span class="kick rust">Comment · ' + c.reports + ' report' + (c.reports > 1 ? 's' : '') + (c.hidden ? ' · hidden' : '') + '</span><p style="margin:6px 0 0"><b>' + esc(c.name) + '</b> on ' + esc(c.dish) + ' at ' + esc(nm(c.place_id)) + '</p><p style="margin:4px 0 0">' + esc(c.body) + '</p>' + acts('comment', c) + '</div>'; }).join('') +
         ps.map(function (x) { return '<div class="dish"><span class="kick rust">Photo · ' + x.reports + ' report' + (x.reports > 1 ? 's' : '') + (x.hidden ? ' · hidden' : '') + '</span><p style="margin:6px 0 8px">' + esc(x.dish) + ' at ' + esc(nm(x.place_id)) + '</p><img alt="" style="width:100%;border-radius:8px" src="' + esc(photoUrl(x.path)) + '">' + acts('photo', x) + '</div>'; }).join('');
@@ -1261,7 +1281,7 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
       var me = AUTH && AUTH.user.id === u.id;
       function stat(n, l) { return '<div class="stat"><b>' + (n == null ? '—' : n) + '</b><span>' + l + '</span></div>'; }
       var h = '<div class="stats">' + stat(u.rated, 'Dishes rated') + stat(u.highest, 'Highest rating given') + stat(u.followers, 'Followers') + stat(u.following, 'Following') + '</div>';
-      if (!me) h += '<div class="btnrow">' + (u.is_blocked ? '' : flag('friends') ? '<button class="btn' + (u.is_following ? ' ghost' : '') + '" data-follow="' + esc(u.id) + '|' + (u.is_following ? '0' : '1') + '">' + (u.is_following ? 'Following ✓' : 'Follow') + '</button>' : '') + '<button class="btn ghost" data-block="' + esc(u.id) + '|' + (u.is_blocked ? '0' : '1') + '">' + (u.is_blocked ? 'Unblock' : 'Block') + '</button></div>';
+      if (!me) h += '<div class="btnrow">' + (u.is_blocked ? '' : flag('friends') ? '<button class="btn' + (u.is_following ? ' ghost' : '') + '" data-follow="' + esc(u.id) + '|' + (u.is_following ? '0' : '1') + '">' + (u.is_following ? 'Following ✓' : 'Follow') + '</button>' : '') + '<button class="btn ghost" data-block="' + esc(u.id) + '|' + (u.is_blocked ? '0' : '1') + '">' + (u.is_blocked ? 'Unblock' : 'Block') + '</button><button class="lnk" data-reportmember="' + esc(u.id) + '">Report</button></div>';
       else h += '<button class="lnk" id="seeHall" style="align-self:flex-start">See the full Hall</button>';
       var bt = (u.been_there || []).filter(function (x) { return SPOTS[x.place_id]; }), tt = (u.top_tasted || []).filter(function (x) { return SPOTS[x.place_id]; });
       h += '<div class="sechead"><h2>Been there</h2><span>' + bt.length + '</span></div>' + (bt.length ? '<div class="list">' + bt.map(function (x) { return '<button class="row" data-spot="' + esc(x.place_id) + '"><span class="mid"><h3>' + esc(SPOTS[x.place_id].name) + '</h3><p>' + x.dishes + ' dish' + (x.dishes > 1 ? 'es' : '') + ' rated</p></span><span class="end"><b>' + (+x.avg).toFixed(1) + '</b>avg</span></button>'; }).join('') + '</div>' : '<p class="note">No restaurants rated yet.</p>');
@@ -1551,7 +1571,7 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
     var m = Math.max(0, Math.round((Date.now() - new Date(ts).getTime()) / 60000));
     return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' hr ago' : Math.round(m / 1440) + ' d ago';
   }
-  function cmtHtml(c, withDish) { return '<div class="cmt"><b>' + esc(c.name || 'Student') + '</b>' + (withDish ? ' on ' + esc(c.dish) : '') + ' <small>' + ago(c.created_at) + '</small><p>' + esc(c.body) + '</p>' + (withDish ? '' : '<button class="rm" data-report="' + esc(cmtKey(c)) + '">Report</button>') + '</div>'; }
+  function cmtHtml(c, withDish) { return '<div class="cmt"><b>' + esc(c.name || 'Student') + '</b>' + (withDish ? ' on ' + esc(c.dish) : '') + ' <small>' + ago(c.created_at) + '</small><p>' + esc(c.body) + '</p>' + (withDish ? '' : c.mine && c.id != null ? '<button class="rm" data-cmtdel="' + c.id + '">Delete my comment</button>' : '<button class="rm" data-report="' + esc(cmtKey(c)) + '">Report comment</button>') + '</div>'; }
   function cmtListHtml(id, dish) { var a = cmtsFor(id, dish); return a.length ? a.slice(0, 30).map(function (c) { return cmtHtml(c); }).join('') : '<p class="note">No comments yet. Be the first to say if it is worth it.</p>'; }
   function sayingHtml(id) { if (SERVER && !flag('comments')) return ''; var a = cmtsFor(id).slice(0, 2); return a.length ? '<div class="saying"><b>Students are saying</b>' + a.map(function (c) { return cmtHtml(c, true); }).join('') + '</div>' : ''; }
   function paintComments(id) {
@@ -1608,10 +1628,11 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
     else h += '<p class="note">No set price on the menu for this one, so order it at the restaurant.</p>';
     if (notToday) h += '<button class="btn ghost bigbtn" id="backItem2">See what you can order today</button>';
     var photoBox = !SERVER || !HASPHOTOS || !flag('photos') ? '' : '<div class="pbig">' + pics.slice(0, 8).map(function (r) {
-        return '<figure><img alt="Student photo of ' + esc(m.n) + '" loading="lazy" src="' + esc(photoUrl(r.path)) + '"><span class="pact"><button class="rm" data-like="' + r.id + '"' + (U.liked['ph' + r.id] ? ' disabled' : '') + '>' + (U.liked['ph' + r.id] ? 'You said it looks right' : 'Looks right') + (likes(r) ? ' · ' + likes(r) : '') + '</button><button class="rm" data-report="ph' + r.id + '">Report photo</button></span></figure>';
+        return '<figure><img alt="Student photo of ' + esc(m.n) + '" loading="lazy" src="' + esc(photoUrl(r.path)) + '"><span class="pact"><button class="rm" data-like="' + r.id + '"' + (U.liked['ph' + r.id] ? ' disabled' : '') + '>' + (U.liked['ph' + r.id] ? 'You said it looks right' : 'Looks right') + (likes(r) ? ' · ' + likes(r) : '') + '</button>' + (r.mine ? '<button class="rm" data-photodel="' + r.id + '">Delete my photo</button>' : '<button class="rm" data-report="ph' + r.id + '">Report photo</button>') + '</span></figure>';
       }).join('') + '</div><label class="btn ghost sm" for="phFile" id="phLabel">' + (pics.length ? 'Add your photo' : 'Add a photo of this') + '</label><input id="phFile" type="file" accept="image/*" hidden data-id="' + esc(id) + '" data-dish="' + esc(m.n) + '">';
     h += '<div class="dfoot"><span class="dmeta">' + (sc ? '<b>' + sc.avg.toFixed(1) + '</b>/ 10 · ' + sc.n + ' vote' + (sc.n === 1 ? '' : 's') : 'Not rated yet') + (nc ? ' · ' + nc + ' comment' + (nc > 1 ? 's' : '') : '') + '</span>' +
       '<button class="lnk" id="rateToggle" aria-expanded="' + !!S.rateOpen + '">' + (S.rateOpen ? 'Hide' : mine ? 'You gave it ' + mine : nc ? 'Read comments or rate it' : 'Already had it? Rate it') + '</button></div>';
+    h += SERVER ? '<button class="lnk small" id="reportItem" data-ref="' + esc(id + '|' + m.n) + '" data-kind="' + (m.s === 'Deals' ? 'deal' : 'listing') + '">Report a problem with this ' + (m.s === 'Deals' ? 'deal' : 'dish') + ' or its ratings</button>' : '';
     if (S.rateOpen) h += '<div class="dishbody"><div class="yours"><span class="kick">Your score, 1 to 10</span>' + miniStars(id, m.n) + '</div>' + photoBox + (SERVER && !flag('comments') ? '' : '<div class="cmts" id="cmtList">' + cmtListHtml(id, m.n) + '</div>' +
       '<div class="addrow"><input class="search" id="cmtIn" type="text" maxlength="280" placeholder="Worth it? Tell other students" aria-label="Write a comment"><button class="btn" id="cmtBtn" data-id="' + esc(id) + '">Post</button></div>') +
       (SERVER ? '' : '<p class="note">Comments stay on this phone until the shared server is connected.</p>') + '</div>';
@@ -1710,8 +1731,9 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
   document.addEventListener('click', function (e) {
     if (e.target.closest('#phLabel') && needAccount('add photos')) { e.preventDefault(); return; }
     var t = e.target.closest('button, a, [data-close]'); if (!t) return;
-    if (t.matches('[data-close]') && (e.target === t || t.classList.contains('x'))) { S.auth = null; S.back = null; closeSheet(); return render(); }
-    if (t.dataset.order && SERVER) api('rpc/log_order', { p_device: U.device, p_town: S.town, p_place: t.dataset.order }).catch(function () {});
+    if (t.matches('[data-close]') && (e.target === t || t.classList.contains('x'))) {
+      if (S.auth === 'agree') return;   /* this one has to be answered */ S.auth = null; S.back = null; closeSheet(); return render(); }
+    if (t.dataset.order && SERVER) api('rpc/log_order', { p_device: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : U.device, p_town: S.town, p_place: t.dataset.order }).catch(function () {});
     if (t.dataset.auth) return authSheet(t.dataset.auth);
     if (t.dataset.best) { S.best = t.dataset.best; return render(); }
     if (t.dataset.wire) { S.wire = t.dataset.wire; render(); return loadWire(render); }
@@ -1738,6 +1760,17 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
       }).catch(function (e) { toast(/already/.test(e.message) ? 'This perk was already redeemed.' : /switched off/.test(e.message) ? 'Redeeming is switched off right now.' : 'Could not redeem. Try again.'); t.disabled = false; });
       return; }
     if (t.dataset.coverclear) { var cc = t.dataset.coverclear; return api('rpc/admin_clear_place_photo', { p_place: cc }).then(function () { delete COVERS[cc]; toast('Photo removed'); render(); if (S.open === cc) spotSheet(cc); }).catch(function () { toast('Could not remove it.'); }); }
+    if (t.id === 'reportItem' || t.dataset.reportmember) {
+      if (needAccount('report things')) return;
+      S.rep = t.dataset.reportmember ? { kind: 'member', ref: t.dataset.reportmember } : { kind: t.dataset.kind, ref: t.dataset.ref };
+      var kinds = S.rep.kind === 'member' ? [['member', 'This member is breaking the rules']] : [[S.rep.kind, 'The price, deal or menu details are wrong'], ['ratings', 'The ratings look fake or unfair'], ['copyright', 'A photo here is mine or should not be here'], ['other', 'Something else']];
+      return infoSheet('Report', 'What is wrong?', '<fieldset class="repset"><legend class="kick">Pick one</legend>' + kinds.map(function (k, i) { return '<label class="tick" for="rep' + i + '"><input type="radio" name="repKind" id="rep' + i + '" value="' + k[0] + '"' + (i ? '' : ' checked') + '> <span>' + k[1] + '</span></label>'; }).join('') + '</fieldset>' +
+        '<label class="field" for="repWhy">Tell us more (optional)<textarea id="repWhy" maxlength="500"></textarea></label><button class="btn bigbtn" id="repSend">Send report</button><p class="note">Reports go to the people who run Delicious Deals. To report a copyright problem formally, see the <a target="_blank" rel="noopener" href="copyright.html">Copyright and reporting page</a>.</p>');
+    }
+    if (t.id === 'repSend') { var rk = document.querySelector('input[name="repKind"]:checked'), rw = document.getElementById('repWhy'); t.disabled = true;
+      return api('rpc/report_content', { p_kind: rk ? rk.value : 'other', p_ref: S.rep.ref, p_reason: rw ? rw.value.trim() : '' }).then(function () { closeSheet(); render(); toast('Report sent. Thank you.'); })
+        .catch(function (e) { t.disabled = false; toast(/slow down/.test(e.message) ? 'That is enough reports for today.' : 'Could not send the report. Please email us instead.'); }); }
+    if (t.dataset.repdone) return admDo(api('rpc/admin_resolve_report', { p_id: +t.dataset.repdone }), 'Marked as handled');
     if (t.id === 'adminBtn') return adminSheet('overview');
     if (t.dataset.adm) return adminSheet(t.dataset.adm);
     if (t.dataset.flag) return admDo(api('rpc/admin_set_flag', { p_key: t.dataset.flag, p_enabled: t.dataset.on === '1' }), 'Saved');
@@ -1777,6 +1810,11 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
       if (pk && U.pts >= pk.cost) { U.pts -= pk.cost; if (pk.id === 'waiver') U.waivers++; else U.credits++; save('kord.user', U); toast('Redeemed: ' + pk.name); }
       return render();
     }
+    if (t.dataset.cmtdel) return api('rpc/delete_comment', { p_comment: +t.dataset.cmtdel }).then(function () { toast('Comment deleted'); loadComments(S.open); if (CMTS[S.open]) CMTS[S.open] = CMTS[S.open].filter(function (c) { return String(c.id) !== t.dataset.cmtdel; }); fillMenu(S.open); }).catch(function () { toast('Could not delete that. If the database has not been updated yet, try later.'); });
+    if (t.dataset.photodel) return api('rpc/delete_photo', { p_photo: +t.dataset.photodel }).then(function (path) {
+      if (path) fresh().then(function (tok) { fetch(SERVER.url + '/storage/v1/object/dish-photos', { method: 'DELETE', headers: { apikey: SERVER.key, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({ prefixes: [path] }) }).catch(function () {}); });
+      toast('Photo deleted'); loadPhotos(function () { if (S.open) fillMenu(S.open); });
+    }).catch(function () { toast('Could not delete that. If the database has not been updated yet, try later.'); });
     if (t.dataset.like) {
       if (needAccount('vote on photos')) return;
       var lk = 'ph' + t.dataset.like; if (U.liked[lk]) return;

@@ -239,11 +239,17 @@ async function openFirstDeal(p) {
     // an account is required: both phones start on the welcome screen with no way in but signing up or in
     check(await a.locator('.welcome').count() === 1 && await a.locator('.tile').count() === 0 && await a.locator('#exploreBtn').count() === 0, 'the app can be entered without an account');
     await a.click('[data-auth="up"] >> nth=0');
-    await a.fill('#auName', 'Alex'); await a.fill('#auEmail', 'alex@test.dev'); await a.fill('#auPass', 'short'); await a.click('#auGo');
+    check(!(await a.isChecked('#auAge')) && !(await a.isChecked('#auAgree')), 'the age and terms boxes should start unticked');
+    await a.fill('#auName', 'Alex'); await a.fill('#auEmail', 'alex@test.dev'); await a.fill('#auPass', 'password1'); await a.click('#auGo');
+    check(await a.locator('.autherr', { hasText: '13 or older' }).count() === 1 && await a.locator('.tile').count() === 0, 'an account could be made without confirming age');
+    await a.check('#auAge'); await a.fill('#auPass', 'password1'); await a.click('#auGo');
+    check(await a.locator('.autherr', { hasText: 'agree to the Terms' }).count() === 1 && await a.locator('.tile').count() === 0, 'an account could be made without agreeing to the terms');
+    check(await a.locator('#sheetBody a[href="terms.html"]').count() === 1 && await a.locator('#sheetBody a[href="privacy.html"]').count() === 1, 'sign-up does not link to the Terms and Privacy Policy');
+    await a.fill('#auName', 'Alex'); await a.check('#auAge'); await a.check('#auAgree'); await a.fill('#auEmail', 'alex@test.dev'); await a.fill('#auPass', 'short'); await a.click('#auGo');
     check(await a.locator('.autherr', { hasText: '8 characters' }).count() === 1, 'short password was not refused with a clear message');
     await a.fill('#auPass', 'password1'); await a.click('#auGo'); await a.waitForSelector('.tile');
     await b.click('[data-auth="up"] >> nth=0');
-    await b.fill('#auName', 'Alex'); await b.fill('#auEmail', 'blake@test.dev'); await b.fill('#auPass', 'password1'); await b.click('#auGo');
+    await b.fill('#auName', 'Alex'); await b.check('#auAge'); await b.check('#auAgree'); await b.fill('#auEmail', 'blake@test.dev'); await b.fill('#auPass', 'password1'); await b.click('#auGo');
     await b.waitForSelector('.autherr');
     check(await b.locator('.autherr', { hasText: 'taken' }).count() === 1, 'a display name already in use was accepted');
     await b.fill('#auName', 'Blake'); await b.fill('#auPass', 'password1'); await b.click('#auGo'); await b.waitForSelector('.tile');
@@ -378,6 +384,16 @@ async function openFirstDeal(p) {
     await b.click('[data-tab="you"]'); await b.waitForTimeout(600);
     check(await b.locator('.perk', { hasText: 'KORD tee' }).locator('a[href="https://example.com/tee"]').count() === 1, 'merch item does not show with its link');
     await a.click('#adminBtn'); await a.click('[data-adm="flags"]'); await a.waitForSelector('[data-flag="comments"]'); await a.click('[data-flag="comments"]'); await a.waitForSelector('[data-flag="comments"][data-on="0"]'); await a.click('.x');
+    // ---- own content and reports: delete your own comment, report someone else's, report a listing
+    await a.click('[data-tab="deals"]'); await a.waitForTimeout(400); await openHero(a); await a.click('#rateToggle'); await a.waitForSelector('.cmt');
+    check(await a.locator('.cmt:has-text("Phone A says") [data-cmtdel]').count() === 1 && await a.locator('.cmt:has-text("Phone B agrees") [data-report]').count() === 1, 'own comment should offer Delete and another member\'s should offer Report');
+    await a.click('.cmt:has-text("Phone A says") [data-cmtdel]'); await a.waitForTimeout(900);
+    check(await a.locator('.cmt:has-text("Phone A says")').count() === 0, 'deleting your own comment did not remove it');
+    check(await call(a, 'delete_comment', { p_comment: 2 }) && await b.evaluate(async () => (await (await fetch('http://localhost:8799/rest/v1/dish_comments?place_id=eq.athens--the-pigskin-bar-and-grille', { headers: { apikey: 'dev' } })).json()).some((c) => /Phone B agrees/.test(c.body))), 'a member could delete someone else\'s comment by calling the server directly');
+    await a.click('#reportItem'); await a.waitForSelector('#repSend'); await a.fill('#repWhy', 'Price on the sign is different'); await a.click('#repSend'); await a.waitForTimeout(700);
+    await a.click('[data-tab="you"]'); await a.waitForTimeout(500); await a.click('#adminBtn'); await a.click('[data-adm="reports"]'); await a.waitForSelector('[data-repdone]');
+    check(await a.locator('#admBody', { hasText: 'Price on the sign is different' }).count() === 1, 'a reported listing does not reach the admin dashboard');
+    await a.click('[data-repdone]'); await a.waitForTimeout(700); check(await a.locator('[data-repdone]').count() === 0, 'a handled report is still listed'); await a.click('.x');
     // ---- accounts: profile stats, the 12-hour limit (the test server allows 3), sign out and in, deleting an account
     await a.click('[data-tab="you"]'); await a.waitForTimeout(900);
     check(await a.locator('.acct h2', { hasText: 'Alex' }).count() === 1, 'profile does not show the account name');
@@ -416,7 +432,7 @@ async function openFirstDeal(p) {
     await b.fill('#auConfirm', 'DELETE'); await b.click('#auGo'); await b.waitForSelector('.welcome');
     await b.click('[data-auth="in"]'); await b.fill('#auEmail', 'blake@test.dev'); await b.fill('#auPass', 'password1'); await b.click('#auGo'); await b.waitForSelector('.autherr');
     check(await b.locator('.autherr', { hasText: 'do not match' }).count() === 1, 'a deleted account can still sign in');
-    await b.click('#sheetBody [data-auth="up"]'); await b.fill('#auName', 'Casey'); await b.fill('#auEmail', 'casey-verify@test.dev'); await b.fill('#auPass', 'password1'); await b.click('#auGo');
+    await b.click('#sheetBody [data-auth="up"]'); await b.fill('#auName', 'Casey'); await b.check('#auAge'); await b.check('#auAgree'); await b.fill('#auEmail', 'casey-verify@test.dev'); await b.fill('#auPass', 'password1'); await b.click('#auGo');
     await b.waitForSelector('h2:has-text("Verify your email")');
     await b.screenshot({ path: `${out}/c-verify.png` });
     { // a brand-new visitor: only the welcome screen, and an unverified sign-up does not get in
@@ -424,7 +440,7 @@ async function openFirstDeal(p) {
       await w.goto(url); await w.waitForSelector('.welcome'); await w.screenshot({ path: `${out}/f-welcome.png` });
       check(await w.locator('.tile').count() === 0 && await w.locator('#exploreBtn').count() === 0, 'a new visitor can get past the welcome screen without an account');
       check(await w.locator('.welcome img').count() === 0 && await w.locator('.mast h1', { hasText: 'Delicious Deals' }).count() === 1, 'welcome screen should show the working name and no food photos');
-      await w.click('[data-auth="up"] >> nth=0'); await w.fill('#auName', 'Wendy'); await w.fill('#auEmail', 'wendy-verify@test.dev'); await w.fill('#auPass', 'password1'); await w.click('#auGo');
+      await w.click('[data-auth="up"] >> nth=0'); await w.fill('#auName', 'Wendy'); await w.check('#auAge'); await w.check('#auAgree'); await w.fill('#auEmail', 'wendy-verify@test.dev'); await w.fill('#auPass', 'password1'); await w.click('#auGo');
       await w.waitForSelector('h2:has-text("Verify your email")'); await w.click('.x'); await w.reload(); await w.waitForSelector('.welcome');
       check(await w.locator('.tile').count() === 0, 'an unverified account got into the app');
       await w.close();

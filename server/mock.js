@@ -16,6 +16,7 @@ const flags = [['comments', 'Comments on dishes'], ['photos', 'Student photos'],
 const flagOn = (k) => (flags.find((f) => f.key === k) || { enabled: true }).enabled;
 const perks = [], unlocks = [], merch = [], log = [], views = new Set();
 const covers = new Map();
+const reports = [];
 const posts = [], follows = new Set(), blocks = new Set(), notes = [];
 const rated = (uid, town) => [...ratings.values()].filter((r) => r.uid === uid && (!town || r.town === town));
 const board = (town) => [...users.values()].map((u) => ({ user_id: u.id, username: u.username, rated: rated(u.id, town).length })).filter((x) => x.rated).sort((x, y) => y.rated - x.rated).map((x, i) => ({ pos: i + 1, ...x }));
@@ -53,7 +54,7 @@ http.createServer(async (req, res) => {
       if (!/^\S+@\S+\.\S+$/.test(b.email || '')) return send(res, 400, { msg: 'Unable to validate email address: invalid format' });
       if ((b.password || '').length < 8) return send(res, 422, { msg: 'Password should be at least 8 characters.', error_code: 'weak_password' });
       if ([...users.values()].some((u) => u.email === b.email)) return send(res, 422, { msg: 'User already registered', error_code: 'user_already_exists' });
-      const u = { id: crypto.randomUUID(), email: b.email, password: b.password, username: (b.data && b.data.username) || 'Student', is_admin: users.size === 0, confirmed: !/verify/.test(b.email) };
+      const u = { id: crypto.randomUUID(), email: b.email, password: b.password, username: (b.data && b.data.username) || 'Student', agreed: !!(b.data && b.data.age_ok === 'true' && b.data.terms_ok === 'true'), is_admin: users.size === 0, confirmed: !/verify/.test(b.email) };
       users.set(u.id, u);
       return send(res, 200, u.confirmed ? session(u) : { id: u.id, email: u.email });
     }
@@ -95,10 +96,10 @@ http.createServer(async (req, res) => {
     return send(res, 200, [...agg.values()].map((a) => ({ place_id: a.place_id, dish: a.dish, avg: Math.round((a.sum / a.n) * 100) / 100, n: a.n })));
   }
   if (req.method === 'GET' && url.pathname === '/rest/v1/dish_photos') {
-    return send(res, 200, photos.filter((c) => c.town === eq('town') && (c.reports || []).length < 2).slice().reverse().map((c) => ({ id: c.id, place_id: c.place_id, dish: c.dish, path: c.path, featured: !!c.featured, likes: (c.likers || []).length })));
+    return send(res, 200, photos.filter((c) => c.town === eq('town') && (c.reports || []).length < 2).slice().reverse().map((c) => ({ id: c.id, place_id: c.place_id, dish: c.dish, path: c.path, featured: !!c.featured, likes: (c.likers || []).length, mine: !!me && c.uid === me.id })));
   }
   if (req.method === 'GET' && url.pathname === '/rest/v1/dish_comments') {
-    return send(res, 200, comments.filter((c) => c.place_id === eq('place_id') && (c.reports || []).length < 3).slice().reverse().slice(0, 80));
+    return send(res, 200, comments.filter((c) => c.place_id === eq('place_id') && (c.reports || []).length < 3).slice().reverse().slice(0, 80).map((c) => ({ id: c.id, town: c.town, place_id: c.place_id, dish: c.dish, name: c.name, body: c.body, created_at: c.created_at, mine: !!me && c.uid === me.id })));
   }
   if (url.pathname === '/_clicks') return send(res, 200, clicks);
   if (req.method === 'GET' && url.pathname === '/rest/v1/feature_flags') return send(res, 200, flags);
@@ -137,6 +138,10 @@ http.createServer(async (req, res) => {
     }
     if (!me) return send(res, 400, { message: 'sign in' });
     if (fn === 'accept_rules') { me.rules = true; return send(res, 204); }
+    if (fn === 'accept_terms') { me.agreed = true; return send(res, 204); }
+    if (fn === 'delete_comment') { const i = comments.findIndex((c) => c.id === b.p_comment && c.uid === me.id); if (i >= 0) comments.splice(i, 1); return send(res, 204); }
+    if (fn === 'delete_photo') { const i = photos.findIndex((c) => c.id === b.p_photo && c.uid === me.id); if (i < 0) return send(res, 200, null); const pth = photos[i].path; photos.splice(i, 1); return send(res, 200, pth); }
+    if (fn === 'report_content') { reports.push({ id: reports.length + 1, kind: b.p_kind, ref: b.p_ref, reason: b.p_reason || '', created_at: new Date().toISOString(), by_name: me.username, resolved: false }); return send(res, 204); }
     if (fn === 'add_post') {
       if (!flagOn('community')) return send(res, 400, { message: 'switched off' });
       if (!me.rules) return send(res, 400, { message: 'accept rules' });
@@ -162,7 +167,7 @@ http.createServer(async (req, res) => {
     }
     if (fn === 'my_notifications') return send(res, 200, notes.filter((n) => n.user_id === me.id).slice().reverse());
     if (fn === 'friends_activity') return send(res, 200, [...ratings.values()].filter((r) => follows.has(me.id + '>' + r.uid)).map((r) => ({ user_id: r.uid, username: users.get(r.uid).username, place_id: r.place_id, dish: r.dish, stars: r.stars, at: new Date().toISOString() })));
-    if (fn === 'my_profile') return send(res, 200, { id: me.id, username: me.username, town: null, is_admin: me.is_admin, rules: !!me.rules });
+    if (fn === 'my_profile') return send(res, 200, { id: me.id, username: me.username, town: null, is_admin: me.is_admin, rules: !!me.rules, agreed: !!me.agreed });
     if (fn === 'set_profile') { me.town = b.p_town; return send(res, 204); }
     if (fn === 'my_votes') {
       const mine = [...ratings.values()].filter((r) => r.uid === me.id), rc = recent(me.id);
@@ -197,6 +202,8 @@ http.createServer(async (req, res) => {
       if (fn === 'admin_stats') { log.shift(); return send(res, 200, { users: users.size, active_7d: new Set(votes.map((v) => v.uid)).size, ratings: ratings.size, ratings_7d: votes.length, comments: comments.length, photos: photos.length, views_30d: views.size, order_clicks_30d: clicks.length, perk_unlocks: unlocks.length, perk_redemptions: unlocks.filter((u) => u.redeemed_at).length, open_reports: comments.filter((c) => (c.reports || []).length).length + photos.filter((c) => (c.reports || []).length).length, vote_cap: cap, top_dishes: [], top_viewed: [] }); }
       if (fn === 'admin_set_place_photo') { if (!files.has(b.p_path) || !b.p_path.startsWith(me.id + '/')) return send(res, 400, { message: 'bad input' }); covers.set(b.p_place, b.p_path); return send(res, 204); }
       if (fn === 'admin_clear_place_photo') { covers.delete(b.p_place); return send(res, 204); }
+      if (fn === 'admin_open_reports') { log.shift(); return send(res, 200, reports.filter((r) => !r.resolved)); }
+      if (fn === 'admin_resolve_report') { const r = reports.find((x) => x.id === b.p_id); if (r) r.resolved = true; return send(res, 204); }
       if (fn === 'admin_set_flag') { const f = flags.find((x) => x.key === b.p_key); if (f) f.enabled = !!b.p_enabled; return send(res, 204); }
       if (fn === 'admin_set_vote_cap') { cap = +b.p_cap; return send(res, 204); }
       if (fn === 'admin_perks') { log.shift(); return send(res, 200, perks); }
