@@ -1,4 +1,4 @@
-window.KORD_BUILD = '20261207-005316';
+window.KORD_BUILD = '20261207-005634';
 (function () {
   'use strict';
   var APPNAME = 'Delicious Deals';   /* working name shown on the welcome and school screens; change it here */
