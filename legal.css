@@ -19,6 +19,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9A3015; outline-offs
 table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
 th, td { text-align: left; vertical-align: top; border: 1px solid #D9D0C5; padding: 8px 10px; }
 th { background: #F6F1EA; }
+.wrap:focus-visible { outline: 3px solid #9A3015; outline-offset: 2px; }
 code { background: #F6F1EA; padding: 1px 5px; border-radius: 4px; font-size: .92em; overflow-wrap: anywhere; }
 footer { border-top: 1px solid #16100C; padding-top: 16px; padding-bottom: 40px; font-size: 14px; }
 footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }

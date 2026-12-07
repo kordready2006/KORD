@@ -36,6 +36,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9A3015; outline-offs
 table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
 th, td { text-align: left; vertical-align: top; border: 1px solid #D9D0C5; padding: 8px 10px; }
 th { background: #F6F1EA; }
+.wrap:focus-visible { outline: 3px solid #9A3015; outline-offset: 2px; }
 code { background: #F6F1EA; padding: 1px 5px; border-radius: 4px; font-size: .92em; overflow-wrap: anywhere; }
 footer { border-top: 1px solid #16100C; padding-top: 16px; padding-bottom: 40px; font-size: 14px; }
 footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
@@ -87,7 +88,7 @@ PRIVACY = f"""
 <p>{NAME} is run by {WHO}. It lists food deals and menus near three Ohio campuses and lets members rate dishes, comment, post and add photos. Contact: {EMAIL}.</p>
 
 <h2>What we collect, and why</h2>
-<div class="wrap"><table>
+<div class="wrap" tabindex="0" role="region" aria-label="What we collect"><table>
 <tr><th>What</th><th>When</th><th>Why</th><th>Who can see it</th></tr>
 <tr><td>Email address and password</td><td>When you create an account</td><td>To sign you in and to send verification and password-reset emails</td><td>Only us. Your password is stored by Supabase in hashed form; we cannot read it</td></tr>
 <tr><td>Display name</td><td>When you create an account</td><td>Shown beside what you post</td><td>Everyone</td></tr>
@@ -201,7 +202,7 @@ COOKIES = f"""
 <p><strong>{NAME} does not set any cookies.</strong> It uses no analytics, advertising or tracking tools, and loads nothing from other companies' servers except our own database host. It does keep a few items in your browser's storage so the app works. They are listed below.</p>
 
 <h2>What is stored in your browser</h2>
-<div class="wrap"><table>
+<div class="wrap" tabindex="0" role="region" aria-label="What is stored in your browser"><table>
 <tr><th>Name</th><th>Type</th><th>What it holds</th><th>Why</th><th>How long</th></tr>
 <tr><td><code>kord.auth</code></td><td>Local storage</td><td>Your sign-in session: access token, refresh token, account ID, email</td><td>Keeps you signed in. Strictly necessary</td><td>Until you sign out or delete your account</td></tr>
 <tr><td><code>kord.prefs</code></td><td>Local storage</td><td>The school and tab you last used</td><td>Opens the app where you left it</td><td>Until you sign out or clear site data</td></tr>

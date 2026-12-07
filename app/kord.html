@@ -540,6 +540,17 @@ main.nopad { padding-bottom: 28px; }
 .sitefoot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .sitefoot a { color: var(--ink); }
 .sitefoot p { color: var(--muted); margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.btn:focus-visible, .tab:focus-visible, .opt:focus-visible, .chip:focus-visible, .tens button:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; box-shadow: 0 0 0 2px var(--bg); }
+.rm, .lnk { min-height: 24px; min-width: 24px; display: inline-flex; align-items: center; }
+.cmt .rm, .pbig .rm, .post .rm { padding: 3px 0; }
+.tens button { min-height: 28px; }
+h1, h2, h3, h4, .dtitle, .pname, .iname { overflow-wrap: anywhere; }
+.bdg.off { opacity: 1; background: none; border: 1px dashed var(--muted); box-shadow: none; color: var(--muted); }
+.bdg.off b { color: var(--muted); }
+.bstate { display: block; margin-top: 4px; font: 600 9px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.bdg:not(.off) .bstate { color: var(--mint); }
+@media (max-width: 360px) { .tens { grid-template-columns: repeat(5, 1fr); } .cattiles { grid-template-columns: 1fr; } .stats.three .stat b { font-size: 22px; } }
 .acct { background: var(--card); border: 2px solid var(--ink); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
 .acct h2 { font-size: 30px; overflow-wrap: anywhere; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 3px double var(--ink); border-bottom: 1px solid var(--line); }
@@ -578,7 +589,7 @@ main.nopad { padding-bottom: 28px; }
 
 <header class="top"><div class="wrap" id="top"><div class="brand"><i></i>Delicious Deals</div></div></header>
 <nav class="days" id="daysNav" aria-label="Day of the week" hidden><div class="wrap" id="days"></div></nav>
-<a class="skip" href="#view">Skip to content</a>
+<a class="skip" id="skipLink" href="#view">Skip to content</a>
 <main class="wrap" id="view" tabindex="-1"><div class="empty"><b>Loading…</b>Getting today's deals.</div></main>
 <nav class="tabs" id="tabs" aria-label="Sections" hidden><div class="wrap">
   <button class="tab" data-tab="deals"><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 6v2m0 3v2m0 3v2"/></svg>Deals</button>
@@ -686,13 +697,13 @@ main.nopad { padding-bottom: 28px; }
     var T = { up: ['Become a member', 'Join Delicious Deals'], 'in': ['Members', 'Sign in'], forgot: ['Members', 'Forgot password'], newpass: ['Members', 'Set a new password'], sent: ['Check your email', 'Verify your email'], del: ['Danger zone', 'Delete your account'], agree: ['One quick thing', 'Please confirm'] }[mode];
     var h = '<div><span class="kick rust">' + T[0] + '</span><h2 style="margin-top:6px">' + T[1] + '</h2>' + (note ? '<p class="sub" style="margin-top:8px">' + esc(note) + '</p>' : '') + '</div>';
     if (err) h += '<p class="autherr" role="alert" tabindex="-1">' + esc(err) + '</p>';
-    var email = '<label class="field" for="auEmail">Email<input id="auEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" value="' + esc(S.authEmail || '') + '"></label>';
-    if (mode === 'up') h += '<label class="field" for="auName">Display name<input id="auName" type="text" maxlength="30" autocomplete="nickname" value="' + esc(S.authName || '') + '"></label>' + email +
+    var email = '<label class="field" for="auEmail">Email<input id="auEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" required value="' + esc(S.authEmail || '') + '"></label>';
+    if (mode === 'up') h += '<label class="field" for="auName">Display name<input id="auName" type="text" maxlength="30" autocomplete="nickname" required value="' + esc(S.authName || '') + '"></label>' + email +
       '<label class="field" for="auPass">Password<input id="auPass" type="password" autocomplete="new-password" minlength="8" required aria-describedby="auPassHint"></label><p class="note" id="auPassHint">Use at least 8 characters.</p>' +
       '<label class="tick" for="auAge"><input id="auAge" type="checkbox" required' + (S.authAge ? ' checked' : '') + '> <span>I am 13 or older. (Required)</span></label>' +
       '<label class="tick" for="auAgree"><input id="auAgree" type="checkbox" required' + (S.authAgree ? ' checked' : '') + '> <span>I agree to the <a target="_blank" rel="noopener" href="terms.html">Terms of Service</a> and <a target="_blank" rel="noopener" href="privacy.html">Privacy Policy</a>. (Required)</span></label>' +
       '<button class="btn bigbtn" id="auGo">Create account</button><p class="sub" style="text-align:center">Already have an account? <button class="lnk" data-auth="in">Sign in</button></p>';
-    else if (mode === 'in') h += email + '<label class="field" for="auPass">Password<input id="auPass" type="password" autocomplete="current-password"></label>' +
+    else if (mode === 'in') h += email + '<label class="field" for="auPass">Password<input id="auPass" type="password" autocomplete="current-password" required></label>' +
       '<button class="btn bigbtn" id="auGo">Sign in</button><p class="sub" style="text-align:center"><button class="lnk" data-auth="forgot">Forgot your password?</button></p>' +
       '<p class="sub" style="text-align:center">New here? <button class="lnk" data-auth="up">Create an account</button></p>';
     else if (mode === 'forgot') h += '<p class="sub">Enter your email and we will send you a link to reset your password.</p>' + email + '<button class="btn bigbtn" id="auGo">Send reset link</button><p class="sub" style="text-align:center">Remember it? <button class="lnk" data-auth="in">Sign in</button></p>';
@@ -863,8 +874,8 @@ main.nopad { padding-bottom: 28px; }
   function spotScore(id) { var r = ratedItems(id), t = 0; if (!r.length) return null; r.forEach(function (x) { t += x.avg; }); return t / r.length; }
   function miniStars(id, item) {
     var r = myRate(id, item), h = '';
-    for (var i = 1; i <= 10; i++) h += '<button class="' + (i === r ? 'mine' : i < r ? 'on' : '') + '" data-rate="' + i + '" data-id="' + esc(id) + '" data-item="' + esc(item) + '" aria-label="' + i + ' out of 10 for ' + esc(item) + '">' + i + '</button>';
-    return '<span class="tens" role="group">' + h + '</span>';
+    for (var i = 1; i <= 10; i++) h += '<button class="' + (i === r ? 'mine' : i < r ? 'on' : '') + '" data-rate="' + i + '" data-id="' + esc(id) + '" data-item="' + esc(item) + '" aria-pressed="' + (i === r) + '" aria-label="' + i + ' out of 10 for ' + esc(item) + (i === r ? ', your score. Press again to remove it' : '') + '">' + i + '</button>';
+    return '<span class="tens" role="group" aria-label="Your score for ' + esc(item) + ', from 1 to 10">' + h + '</span>';
   }
 
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } }
@@ -1032,7 +1043,8 @@ main.nopad { padding-bottom: 28px; }
     else if (!d && placePhoto(sp.id)) { ph = placePhoto(sp.id); kind = 'Student photo'; }
     else if (d && sp.local && (ph = stock(d.title, sp.category, sp.id + d.title))) kind = 'Example photo';
     else ph = street(sp);
-    return { has: !!ph, html: ph ? '<img alt="" loading="lazy" src="' + esc(ph) + '">' + (kind ? '<span class="ptag">' + kind + '</span>' : '') : sp.logo ? '<span class="logotile"><img alt="" loading="lazy" src="' + esc(sp.logo) + '"></span>' : '<span class="mono"><span class="emo" aria-hidden="true">' + (TILE[sp.category] || TILE.Other)[1] + '</span>' + esc(sp.name) + '</span>' };
+    var alt = kind === 'Example photo' ? 'Example photo of this kind of food, not from ' + sp.name : kind === 'Student photo' ? 'Student photo' + (d ? ' of ' + d.title : '') + ' at ' + sp.name : 'Photo of ' + sp.name;
+    return { has: !!ph, html: ph ? '<img alt="' + esc(alt) + '" loading="lazy" src="' + esc(ph) + '">' + (kind ? '<span class="ptag">' + kind + '</span>' : '') : sp.logo ? '<span class="logotile"><img alt="" loading="lazy" src="' + esc(sp.logo) + '"></span>' : '<span class="mono"><span class="emo" aria-hidden="true">' + (TILE[sp.category] || TILE.Other)[1] + '</span>' + esc(sp.name) + '</span>' };
   }
   function metaLine(sp) { var sc = spotScore(sp.id), tr = travel(sp); return [sc ? '<span class="score">★ ' + sc.toFixed(1) + '</span>' : '', esc(tr), esc(sp.category)].filter(Boolean).join(' · '); }
   function ticket(x, hero, dayLabel) {
@@ -1205,9 +1217,9 @@ main.nopad { padding-bottom: 28px; }
       function acts(kind, x) { return '<div class="btnrow" style="margin-top:8px">' + (x.hidden ? '' : '<button class="btn sm" data-mod="' + kind + '|' + x.id + '|hide">Hide</button>') + '<button class="btn ghost sm" data-mod="' + kind + '|' + x.id + '|show">Keep it</button><button class="btn ghost sm" data-mod="' + kind + '|' + x.id + '|delete">Delete</button>' + (kind === 'photo' && !x.hidden ? '<button class="btn ghost sm" data-mod="photo|' + x.id + '|' + (x.featured ? 'unfeature' : 'feature') + '">' + (x.featured ? 'Unfeature' : 'Feature') + '</button>' : '') + '</div>'; }
       var gen = (d.other || []).map(function (x) { var pr = String(x.ref).split('|'); return '<div class="dish"><span class="kick rust">' + esc(x.kind) + ' report</span><p style="margin:6px 0 0"><b>' + esc(SPOTS[pr[0]] ? SPOTS[pr[0]].name + (pr[1] ? ' · ' + pr[1] : '') : x.ref) + '</b></p>' + (x.reason ? '<p style="margin:4px 0 0">' + esc(x.reason) + '</p>' : '') + '<p class="note" style="margin:4px 0 0">From ' + esc(x.by_name || 'a member') + ' · ' + ago(x.created_at) + '</p><div class="btnrow" style="margin-top:8px"><button class="btn sm" data-repdone="' + x.id + '">Mark as handled</button></div></div>'; }).join('');
       return gen + (cs.length || ps.length || os.length || gen ? '' : '<div class="empty"><b>Nothing reported</b>Reported posts, comments and photos show up here.</div>') +
-        os.map(function (x) { return '<div class="dish"><span class="kick rust">Wire post · ' + x.reports + ' report' + (x.reports > 1 ? 's' : '') + (x.hidden ? ' · hidden' : '') + '</span><p style="margin:6px 0 0"><b>' + esc(x.name) + '</b></p><p style="margin:4px 0 0">' + esc(x.body) + '</p>' + (x.photo_path ? '<img alt="" style="width:100%;border-radius:8px;margin-top:8px" src="' + esc(photoUrl(x.photo_path)) + '">' : '') + acts('post', x) + '</div>'; }).join('') +
+        os.map(function (x) { return '<div class="dish"><span class="kick rust">Wire post · ' + x.reports + ' report' + (x.reports > 1 ? 's' : '') + (x.hidden ? ' · hidden' : '') + '</span><p style="margin:6px 0 0"><b>' + esc(x.name) + '</b></p><p style="margin:4px 0 0">' + esc(x.body) + '</p>' + (x.photo_path ? '<img alt="Photo attached to the reported post" style="width:100%;border-radius:8px;margin-top:8px" src="' + esc(photoUrl(x.photo_path)) + '">' : '') + acts('post', x) + '</div>'; }).join('') +
         cs.map(function (c) { return '<div class="dish"><span class="kick rust">Comment · ' + c.reports + ' report' + (c.reports > 1 ? 's' : '') + (c.hidden ? ' · hidden' : '') + '</span><p style="margin:6px 0 0"><b>' + esc(c.name) + '</b> on ' + esc(c.dish) + ' at ' + esc(nm(c.place_id)) + '</p><p style="margin:4px 0 0">' + esc(c.body) + '</p>' + acts('comment', c) + '</div>'; }).join('') +
-        ps.map(function (x) { return '<div class="dish"><span class="kick rust">Photo · ' + x.reports + ' report' + (x.reports > 1 ? 's' : '') + (x.hidden ? ' · hidden' : '') + '</span><p style="margin:6px 0 8px">' + esc(x.dish) + ' at ' + esc(nm(x.place_id)) + '</p><img alt="" style="width:100%;border-radius:8px" src="' + esc(photoUrl(x.path)) + '">' + acts('photo', x) + '</div>'; }).join('');
+        ps.map(function (x) { return '<div class="dish"><span class="kick rust">Photo · ' + x.reports + ' report' + (x.reports > 1 ? 's' : '') + (x.hidden ? ' · hidden' : '') + '</span><p style="margin:6px 0 8px">' + esc(x.dish) + ' at ' + esc(nm(x.place_id)) + '</p><img alt="Reported photo of ' + esc(x.dish) + '" style="width:100%;border-radius:8px" src="' + esc(photoUrl(x.path)) + '">' + acts('photo', x) + '</div>'; }).join('');
     }
     return admInput('admEmail', 'Find an account by email', ADM.q || '', 'email') + '<button class="btn" id="admFind">Search</button>' +
       (ADM.found ? '<div class="list" style="margin-top:12px">' + (ADM.found.map(function (u) { return '<div class="perk"><span class="mid"><b>' + esc(u.username) + (u.is_admin ? ' · Admin' : '') + '</b><small>' + esc(u.email) + '</small></span><button class="btn ' + (u.is_admin ? 'ghost' : '') + ' sm" data-setadmin="' + esc(u.id) + '|' + (u.is_admin ? '0' : '1') + '">' + (u.is_admin ? 'Remove admin' : 'Make admin') + '</button></div>'; }).join('') || '<div class="empty">No account matches that email.</div>') + '</div>' : '') +
@@ -1226,7 +1238,7 @@ main.nopad { padding-bottom: 28px; }
   function postHtml(x) {
     var mine = AUTH && AUTH.user.id === x.user_id;
     return '<div class="dish post"><div class="dtop"><button class="lnk who2" data-user="' + esc(x.user_id) + '">' + esc(x.username) + '</button><span class="kick">' + ago(x.created_at) + '</span></div><p class="pbody">' + esc(x.body) + '</p>' +
-      (x.photo_path ? '<img class="pimg" alt="" loading="lazy" src="' + esc(photoUrl(x.photo_path)) + '">' : '') +
+      (x.photo_path ? '<img class="pimg" alt="Photo posted by ' + esc(x.username) + '" loading="lazy" src="' + esc(photoUrl(x.photo_path)) + '">' : '') +
       '<div class="pact" style="margin-top:10px">' + (mine ? '<button class="rm" data-postdel="' + x.id + '">Delete</button>' : '<button class="rm" data-postreport="' + x.id + '">Report</button><button class="rm" data-block="' + esc(x.user_id) + '|1">Block ' + esc(x.username) + '</button>') + '</div></div>';
   }
   function viewWire() {
@@ -1250,7 +1262,7 @@ main.nopad { padding-bottom: 28px; }
         (WIRE.friends.length ? '<div class="sechead"><h2>Their posts</h2></div><div class="dishes">' + WIRE.friends.map(postHtml).join('') + '</div>' : '');
     }
     if (!flag('community')) return h + '<div class="empty"><b>The Wire is taking a break</b>Check back soon.</div>';
-    h += AUTH ? '<div class="dish compose"><label class="field" for="postIn">Post to ' + esc(t.school.name) + '<textarea id="postIn" maxlength="500" placeholder="Found something good? Tell campus.">' + esc(S.draft || '') + '</textarea></label><div class="btnrow" style="justify-content:space-between;align-items:center"><label class="lnk" for="postFile" id="postFileLabel">' + (POSTFILE ? 'Photo added ✓' : 'Add a photo') + '</label><button class="btn" id="postBtn">Post</button></div></div>' :
+    h += AUTH ? '<div class="dish compose"><label class="field" for="postIn">Post to ' + esc(t.school.name) + '<textarea id="postIn" maxlength="500" placeholder="Found something good? Tell campus.">' + esc(S.draft || '') + '</textarea></label><div class="btnrow" style="justify-content:space-between;align-items:center"><button type="button" class="lnk" data-file="postFile" id="postFileLabel">' + (POSTFILE ? 'Photo added ✓' : 'Add a photo') + '</button><button class="btn" id="postBtn">Post</button></div></div>' :
       '<div class="acct"><p class="sub" style="margin:0">Create a free account to post on The Wire.</p><div class="btnrow"><button class="btn" data-auth="up">Create account</button><button class="btn ghost" data-auth="in">Sign in</button></div></div>';
     if (!WIRE.campus) return h + (WIRE.campus === null ? '<p class="note">Loading…</p>' : '<div class="empty"><b>The Wire is not switched on yet</b>The community database script has not been run.</div>');
     return h + (WIRE.campus.length ? '<div class="dishes">' + WIRE.campus.map(postHtml).join('') + '</div>' : '<div class="empty"><b>Quiet on the wire</b>Be the first to post at ' + esc(t.school.name) + '.</div>');
@@ -1350,7 +1362,7 @@ main.nopad { padding-bottom: 28px; }
     mine.sort(function (a, b) { return b.r - a.r || a.item.localeCompare(b.item); });
     var h = accountHtml() + rewardsHtml() + '<div class="sechead"><h2>Your profile</h2></div><div class="me"><span class="avatar">' + (U.avatar ? '<img alt="" src="' + esc(U.avatar) + '">' : esc(U.name ? initials(U.name) : '?')) + '</span>' +
       '<div><h2>' + esc(U.name || 'Your profile') + '</h2><p class="sub">' + esc(town().school.name) + '</p>' +
-      '<div class="btnrow" style="margin-top:8px"><label class="btn ghost" for="avatarFile">Add a photo</label><input id="avatarFile" type="file" accept="image/*" hidden></div></div></div>' +
+      '<div class="btnrow" style="margin-top:8px"><button type="button" class="btn ghost" data-file="avatarFile">Add a profile photo</button><input id="avatarFile" type="file" accept="image/*" hidden></div></div></div>' +
       (SERVER ? '' : '<label class="field" for="nameIn">Your name<input id="nameIn" type="text" maxlength="30" autocomplete="nickname" placeholder="What should we call you?" value="' + esc(U.name) + '"></label>') +
       (U.orders.length ? '<div class="sechead"><h2>Your demo orders</h2><span>' + U.orders.length + '</span></div><div class="lines">' + U.orders.slice(0, 8).map(function (o, oi) {
         return '<div class="line"><span class="mid"><b>' + esc(o.name) + '</b><small>' + esc(o.no) + ' · ' + o.lines.reduce(function (a, l) { return a + l.qty; }, 0) + ' items · Delicious Deals fee ' + usd(o.fee) + '</small><br><button class="lnk" data-rateorder="' + oi + '">Rate what you got</button></span><b>' + usd(o.total) + '</b></div>';
@@ -1371,7 +1383,7 @@ main.nopad { padding-bottom: 28px; }
       document.documentElement.style.removeProperty('--sc');
       document.getElementById('top').innerHTML = '<div class="mast"><div class="mastline"><span class="kick">For college students</span><span class="kick">Ohio</span></div><h1 class="longname">' + APPNAME + '</h1><span class="kick">— The cheap food near your campus, found for you —</span><div class="rule"></div></div>';
       document.getElementById('tabs').hidden = true; document.getElementById('daysNav').hidden = true;
-      var w = document.getElementById('view'); w.className = 'wrap nopad';
+      var w = document.getElementById('view'); w.className = 'wrap nopad'; w.__drawn = null;
       /* real numbers and real deals from the data, so the pitch is true */
       var nPlaces = 0, nDeals = 0, samples = [];
       DATA.towns.forEach(function (tw) {
@@ -1401,12 +1413,14 @@ main.nopad { padding-bottom: 28px; }
     document.getElementById('tabs').hidden = picking;
     document.getElementById('daysNav').hidden = picking || S.tab !== 'deals';
     var v = document.getElementById('view'); v.className = 'wrap' + (picking ? ' nopad' : '');
-    if (picking) { v.innerHTML = viewPick(); return; }
+    if (picking) { v.innerHTML = viewPick(); v.__drawn = null; return; }
     document.getElementById('days').innerHTML = DAYS.map(function (d) {
-      return '<button class="day" data-day="' + d + '" aria-pressed="' + (S.day === d) + '" aria-label="' + DAYNAME[d] + '"><small>' + (d === TODAY ? 'Today' : '') + '</small>' + d + '</button>';
+      return '<button class="day" data-day="' + d + '" aria-pressed="' + (S.day === d) + '" aria-label="' + (d === TODAY ? 'Today ' : '') + d + ', ' + DAYNAME[d] + '"><small>' + (d === TODAY ? 'Today ' : '') + '</small>' + d + '</button>';
     }).join('');
     document.querySelectorAll('.tab').forEach(function (b) { if (b.dataset.tab === S.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    v.innerHTML = S.tab === 'places' ? viewPlaces() : S.tab === 'best' ? viewBest() : S.tab === 'wire' ? viewWire() : S.tab === 'you' ? viewYou() : viewDeals();
+    var hadFocus = describe(document.activeElement), page = S.tab === 'places' ? viewPlaces() : S.tab === 'best' ? viewBest() : S.tab === 'wire' ? viewWire() : S.tab === 'you' ? viewYou() : viewDeals();
+    if (v.__drawn !== page) { v.innerHTML = page; v.__drawn = page; }
+    refocus(hadFocus);
     save('kord.prefs', { town: S.town, tab: S.tab });
   }
 
@@ -1471,7 +1485,7 @@ main.nopad { padding-bottom: 28px; }
     }).join('') + '</div>';
     h += '<div class="plus"><span class="demo" style="background:var(--ink);color:var(--bg)">Demo membership</span><h3>Delicious Deals Plus · ' + usd(PLUS_PRICE) + ' a month</h3><p>No Delicious Deals fee on any order, double points on everything, and a Plus badge on your comments.</p>' +
       '<button class="btn" id="plusBtn">' + (U.plus ? 'Leave Delicious Deals Plus' : 'Try Delicious Deals Plus (demo, no charge)') + '</button></div>';
-    h += '<div class="sechead"><h2>Badges</h2><span>' + badgeList().filter(function (b) { return b[2]; }).length + ' of ' + badgeList().length + '</span></div><div class="badges">' + badgeList().map(function (b) { return '<div class="bdg' + (b[2] ? '' : ' off') + '"><b>' + esc(b[0]) + '</b>' + esc(b[1]) + '</div>'; }).join('') + '</div>';
+    h += '<div class="sechead"><h2>Badges</h2><span>' + badgeList().filter(function (b) { return b[2]; }).length + ' of ' + badgeList().length + '</span></div><div class="badges">' + badgeList().map(function (b) { return '<div class="bdg' + (b[2] ? '' : ' off') + '"><b>' + esc(b[0]) + '</b>' + esc(b[1]) + '<span class="bstate">' + (b[2] ? 'Earned' : 'Locked') + '</span></div>'; }).join('') + '</div>';
     h += '<div class="sechead"><h2>How to earn</h2></div><ul class="earn"><li>Rate a dish you ate: 10 points</li><li>Post a comment: 5 points (up to 3 a day)</li><li>Add a photo of a dish: 10 points</li><li>Place an order: 20 points</li><li>Open Delicious Deals each day: 5 points, plus 25 every 7th day in a row</li></ul>';
     if (U.ledger.length) h += '<div class="sechead"><h2>Recent points</h2></div><div class="lines">' + U.ledger.slice(0, 5).map(function (l) { return '<div class="line"><span class="mid"><b>' + esc(l.why) + '</b><small>' + ago(l.at) + '</small></span><b>+' + l.n + '</b></div>'; }).join('') + '</div>';
     return h;
@@ -1536,7 +1550,7 @@ main.nopad { padding-bottom: 28px; }
       }).join('') + '</div>' +
       '<div><span class="lab" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Pickup time</span><div class="opts" style="margin-top:6px">' +
       ['ASAP (15 to 20 min)', 'In 30 min', 'In 1 hour'].map(function (o) { return '<button class="opt" data-pick="' + esc(o) + '" aria-pressed="' + (S.pick === o) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>' +
-      '<label class="field" for="ordName">Name for the order<input id="ordName" type="text" maxlength="30" placeholder="Your name" value="' + esc(U.name) + '"></label>' +
+      '<label class="field" for="ordName">Name for the order<input id="ordName" type="text" maxlength="30" autocomplete="given-name" placeholder="Your name" value="' + esc(U.name) + '"></label>' +
       '<div class="totals"><div><span>Subtotal</span><span>' + usd(t.sub) + '</span></div><div><span>Estimated tax</span><span>' + usd(t.tax) + '</span></div>' +
       '<div><span>Delicious Deals service fee' + (t.feeWhy ? ' (waived: ' + t.feeWhy + ')' : '') + '</span><span>' + usd(t.fee) + '</span></div>' + (t.off ? '<div class="fee"><span>Reward: $1 off</span><span>-' + usd(t.off) + '</span></div>' : '') + '<div class="grand"><span>Total</span><span>' + usd(t.total) + '</span></div></div>' +
       '<div class="paycard"><span>Demo card ending 4242</span><span class="demo">Demo</span></div>' +
@@ -1641,14 +1655,18 @@ main.nopad { padding-bottom: 28px; }
     if (notToday) h += '<button class="btn ghost bigbtn" id="backItem2">See what you can order today</button>';
     var photoBox = !SERVER || !HASPHOTOS || !flag('photos') ? '' : '<div class="pbig">' + pics.slice(0, 8).map(function (r) {
         return '<figure><img alt="Student photo of ' + esc(m.n) + '" loading="lazy" src="' + esc(photoUrl(r.path)) + '"><span class="pact"><button class="rm" data-like="' + r.id + '"' + (U.liked['ph' + r.id] ? ' disabled' : '') + '>' + (U.liked['ph' + r.id] ? 'You said it looks right' : 'Looks right') + (likes(r) ? ' · ' + likes(r) : '') + '</button>' + (r.mine ? '<button class="rm" data-photodel="' + r.id + '">Delete my photo</button>' : '<button class="rm" data-report="ph' + r.id + '">Report photo</button>') + '</span></figure>';
-      }).join('') + '</div><label class="btn ghost sm" for="phFile" id="phLabel">' + (pics.length ? 'Add your photo' : 'Add a photo of this') + '</label><input id="phFile" type="file" accept="image/*" hidden data-id="' + esc(id) + '" data-dish="' + esc(m.n) + '">';
+      }).join('') + '</div><button type="button" class="btn ghost sm" data-file="phFile" id="phLabel">' + (pics.length ? 'Add your photo' : 'Add a photo of this') + '</button><input id="phFile" type="file" accept="image/*" hidden data-id="' + esc(id) + '" data-dish="' + esc(m.n) + '">';
     h += '<div class="dfoot"><span class="dmeta">' + (sc ? '<b>' + sc.avg.toFixed(1) + '</b>/ 10 · ' + sc.n + ' vote' + (sc.n === 1 ? '' : 's') : 'Not rated yet') + (nc ? ' · ' + nc + ' comment' + (nc > 1 ? 's' : '') : '') + '</span>' +
       '<button class="lnk" id="rateToggle" aria-expanded="' + !!S.rateOpen + '">' + (S.rateOpen ? 'Hide' : mine ? 'You gave it ' + mine : nc ? 'Read comments or rate it' : 'Already had it? Rate it') + '</button></div>';
     h += SERVER ? '<button class="lnk small" id="reportItem" data-ref="' + esc(id + '|' + m.n) + '" data-kind="' + (m.s === 'Deals' ? 'deal' : 'listing') + '">Report a problem with this ' + (m.s === 'Deals' ? 'deal' : 'dish') + ' or its ratings</button>' : '';
     if (S.rateOpen) h += '<div class="dishbody"><div class="yours"><span class="kick">Your score, 1 to 10</span>' + miniStars(id, m.n) + '</div>' + photoBox + (SERVER && !flag('comments') ? '' : '<div class="cmts" id="cmtList">' + cmtListHtml(id, m.n) + '</div>' +
       '<div class="addrow"><input class="search" id="cmtIn" type="text" maxlength="280" placeholder="Worth it? Tell other students" aria-label="Write a comment"><button class="btn" id="cmtBtn" data-id="' + esc(id) + '">Post</button></div>') +
       (SERVER ? '' : '<p class="note">Comments stay on this phone until the shared server is connected.</p>') + '</div>';
-    body.innerHTML = h + '</div></div>'; body.scrollTop = keep;
+    h += '</div></div>';
+    /* nothing changed since the last draw: leave the screen alone, so a tap or key press in progress is not lost */
+    if (body.__drawn === h && body.querySelector('.itemview')) { paintCart(); return; }
+    var hadFocus = describe(document.activeElement);
+    body.innerHTML = h; body.__drawn = h; body.scrollTop = keep; refocus(hadFocus);
     var again = document.getElementById('cmtIn'); if (again && draft) again.value = draft;
     paintCart();
   }
@@ -1701,18 +1719,20 @@ main.nopad { padding-bottom: 28px; }
     var full = MENUS && MENUS[id];
     if (MENUS && !full) h += '<p class="note">We do not have ' + esc(sp.name) + '\'s full menu yet, only its deals. Tap Website below to see everything they serve.</p>';
     h += '<details class="addmore"><summary>Ate something that is not listed?</summary><p class="note">Add it here so you and other students can rate it.</p><div class="addrow"><input class="search" id="addItem" type="text" maxlength="60" placeholder="Name of the dish" aria-label="Add a dish"><button class="btn ghost" id="addItemBtn" data-id="' + esc(id) + '">Add</button></div></details>';
-    box.innerHTML = h;
+    if (box.__drawn === h && box.firstChild) return;
+    var hadFocus = describe(document.activeElement);
+    box.innerHTML = h; box.__drawn = h; refocus(hadFocus);
     var again = document.getElementById('cmtIn'); if (again && draft) again.value = draft;
   }
   function spotSheet(id, deal) {
     var sp = SPOTS[id]; if (!sp) return;
     var web = safeUrl(sp.website);
     var bph = sp.photo || coverUrl(sp.id) || placePhoto(sp.id) || street(sp), btag = !sp.photo && !coverUrl(sp.id) && placePhoto(sp.id) ? '<span class="ptag">Student photo</span>' : '';
-    var banner = bph ? '<div class="banner"><img alt="" src="' + esc(bph) + '">' + btag + '</div>' : '';
+    var banner = bph ? '<div class="banner"><img alt="Photo of ' + esc(sp.name) + '" src="' + esc(bph) + '">' + btag + '</div>' : '';
     var h = '<div class="spothead">' + (sp.logo ? logo(sp, 'big') : '') + '<div><span class="kick rust">' + esc(sp.category) + (sp.price ? ' · ' + esc(sp.price) : '') + '</span><h2>' + esc(sp.name) + '</h2>' + tagsHtml(sp) + '</div></div>';
     if (sp.address) h += '<p class="sub" style="margin-top:-6px">' + esc(sp.address) + (travel(sp) ? ' · about ' + travel(sp) + ' from campus' : '') + '</p>';
     h += banner;
-    if (ME && ME.is_admin && HASCOVERS) h += '<div class="btnrow admrow"><label class="btn ghost sm" for="coverFile" id="coverLabel">' + (COVERS[id] ? 'Admin: change photo' : 'Admin: add a photo of this restaurant') + '</label><input id="coverFile" type="file" accept="image/*" hidden data-id="' + esc(id) + '">' + (COVERS[id] ? '<button class="lnk" data-coverclear="' + esc(id) + '" style="color:var(--muted)">Remove photo</button>' : '') + '</div>';
+    if (ME && ME.is_admin && HASCOVERS) h += '<div class="btnrow admrow"><button type="button" class="btn ghost sm" data-file="coverFile" id="coverLabel">' + (COVERS[id] ? 'Admin: change photo' : 'Admin: add a photo of this restaurant') + '</button><input id="coverFile" type="file" accept="image/*" hidden data-id="' + esc(id) + '">' + (COVERS[id] ? '<button class="lnk" data-coverclear="' + esc(id) + '" style="color:var(--muted)">Remove photo</button>' : '') + '</div>';
     /* Order of the page: the deal you tapped, then the whole menu, then the restaurant's details. Food first. */
     if (deal) S.feat = { id: id, deal: deal };
     var fd = S.feat && S.feat.id === id ? (sp.deals || []).filter(function (x) { return x.title === S.feat.deal; })[0] : null;
@@ -1753,6 +1773,7 @@ main.nopad { padding-bottom: 28px; }
     if (t.matches('[data-close]') && (e.target === t || t.classList.contains('x'))) {
       if (S.auth === 'agree') return;   /* this one has to be answered */ S.auth = null; S.back = null; closeSheet(); return render(); }
     if (t.dataset.order && SERVER) api('rpc/log_order', { p_device: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : U.device, p_town: S.town, p_place: t.dataset.order }).catch(function () {});
+    if (t.dataset.file) { var fi = document.getElementById(t.dataset.file); if (fi) fi.click(); return; }
     if (t.dataset.auth) return authSheet(t.dataset.auth);
     if (t.dataset.best) { S.best = t.dataset.best; return render(); }
     if (t.dataset.wire) { S.wire = t.dataset.wire; render(); return loadWire(render); }
@@ -1947,7 +1968,34 @@ main.nopad { padding-bottom: 28px; }
       fr.readAsDataURL(t.files[0]);
     }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && S.auth && e.target.closest && e.target.closest('.authbody') && document.getElementById('auGo')) { e.preventDefault(); return authGo(); } if (e.key === 'Escape') { closeSheet(); if (DATA) render(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && S.auth && e.target.closest && e.target.closest('.authbody') && document.getElementById('auGo')) { e.preventDefault(); return authGo(); } if (e.key === 'Escape' && S.auth !== 'agree' && document.querySelector('.sheet')) { S.auth = null; S.back = null; closeSheet(); if (DATA) render(); } });
+
+  /* Dialog behaviour for the sheets, and keeping keyboard focus when a screen is redrawn. */
+  var opener = null, lastSel = '', lastAt = 0, wasOpen = false;
+  /* Called after any redraw with the description of what had focus before it: puts focus back on the same control. */
+  function refocus(sel) {
+    if (!sel || (document.activeElement && document.activeElement !== document.body && document.contains(document.activeElement))) return;
+    try { var el = document.querySelector(sel); if (el && !el.disabled) el.focus({ preventScroll: true }); } catch (err) {}
+  }
+  function describe(el) {
+    if (!el || !el.getAttribute) return '';
+    if (el.id) return '#' + (window.CSS && CSS.escape ? CSS.escape(el.id) : el.id);
+    for (var i = 0; i < el.attributes.length; i++) { var a = el.attributes[i]; if (/^data-/.test(a.name) && a.name !== 'data-close') return el.tagName.toLowerCase() + '[' + a.name + '="' + String(a.value).replace(/["\\]/g, '\\$&') + '"]'; }
+    return el.classList && el.classList.contains('x') ? '.sheet .x' : '';
+  }
+  document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('button, a, summary, input'); lastSel = describe(t); lastAt = Date.now(); }, true);
+  new MutationObserver(function () {
+    var sheet = document.querySelector('#sheetRoot .sheet'), open = !!sheet;
+    ['top', 'daysNav', 'view', 'tabs', 'siteFoot', 'skipLink'].forEach(function (id) { var el = id === 'top' ? document.querySelector('header.top') : document.getElementById(id); if (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } });
+    if (open && !wasOpen) { opener = lastSel; var x = sheet.querySelector('.x'); if (x && !sheet.contains(document.activeElement)) x.focus({ preventScroll: true }); }
+    if (!open && wasOpen && opener) { var back = null; try { back = document.querySelector(opener); } catch (err) {} if (back) back.focus({ preventScroll: true }); opener = null; }
+    wasOpen = open;
+    /* a redraw replaced the control that was just used: put focus back on its replacement */
+    if ((document.activeElement === document.body || !document.activeElement) && lastSel && Date.now() - lastAt < 1500) {
+      var again = null; try { again = (sheet || document).querySelector(lastSel); } catch (err2) {}
+      if (again && !again.disabled) again.focus({ preventScroll: true }); else if (sheet) { var x2 = sheet.querySelector('.x'); if (x2) x2.focus({ preventScroll: true }); }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
 
   /* Self-update: if a newer build is live than the one running, drop saved copies and reload once. */
   if (window.KORD_BUILD) fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {

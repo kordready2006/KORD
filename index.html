@@ -557,6 +557,17 @@ main.nopad { padding-bottom: 28px; }
 .sitefoot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .sitefoot a { color: var(--ink); }
 .sitefoot p { color: var(--muted); margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.btn:focus-visible, .tab:focus-visible, .opt:focus-visible, .chip:focus-visible, .tens button:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; box-shadow: 0 0 0 2px var(--bg); }
+.rm, .lnk { min-height: 24px; min-width: 24px; display: inline-flex; align-items: center; }
+.cmt .rm, .pbig .rm, .post .rm { padding: 3px 0; }
+.tens button { min-height: 28px; }
+h1, h2, h3, h4, .dtitle, .pname, .iname { overflow-wrap: anywhere; }
+.bdg.off { opacity: 1; background: none; border: 1px dashed var(--muted); box-shadow: none; color: var(--muted); }
+.bdg.off b { color: var(--muted); }
+.bstate { display: block; margin-top: 4px; font: 600 9px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.bdg:not(.off) .bstate { color: var(--mint); }
+@media (max-width: 360px) { .tens { grid-template-columns: repeat(5, 1fr); } .cattiles { grid-template-columns: 1fr; } .stats.three .stat b { font-size: 22px; } }
 .acct { background: var(--card); border: 2px solid var(--ink); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
 .acct h2 { font-size: 30px; overflow-wrap: anywhere; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 3px double var(--ink); border-bottom: 1px solid var(--line); }
@@ -595,7 +606,7 @@ main.nopad { padding-bottom: 28px; }
 
 <header class="top"><div class="wrap" id="top"><div class="brand"><i></i>Delicious Deals</div></div></header>
 <nav class="days" id="daysNav" aria-label="Day of the week" hidden><div class="wrap" id="days"></div></nav>
-<a class="skip" href="#view">Skip to content</a>
+<a class="skip" id="skipLink" href="#view">Skip to content</a>
 <main class="wrap" id="view" tabindex="-1"><div class="empty"><b>Loading…</b>Getting today's deals.</div></main>
 <nav class="tabs" id="tabs" aria-label="Sections" hidden><div class="wrap">
   <button class="tab" data-tab="deals"><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 6v2m0 3v2m0 3v2"/></svg>Deals</button>
@@ -609,6 +620,6 @@ main.nopad { padding-bottom: 28px; }
 <div id="sheetRoot"></div>
 <input id="postFile" type="file" accept="image/*" hidden>
 
-<script src="app.js?v=20261207-005634"></script>
+<script src="app.js?v=20261207-012006"></script>
 </body>
 </html>
