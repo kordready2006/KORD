@@ -532,6 +532,14 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
 .tick input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--ink); }
 .repset { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; margin: 0; }
 .lnk.small { font-size: 12.5px; font-weight: 500; color: var(--muted); align-self: flex-start; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 60; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 0 0 8px 0; font-weight: 600; }
+.skip:focus { left: 0; }
+main { padding-bottom: 28px; }
+main.nopad { padding-bottom: 28px; }
+.sitefoot { border-top: 1px solid var(--ink); padding-top: 16px; padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); font-size: 13.5px; }
+.sitefoot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.sitefoot a { color: var(--ink); }
+.sitefoot p { color: var(--muted); margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; }
 .acct { background: var(--card); border: 2px solid var(--ink); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
 .acct h2 { font-size: 30px; overflow-wrap: anywhere; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 3px double var(--ink); border-bottom: 1px solid var(--line); }
@@ -570,7 +578,8 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
 
 <header class="top"><div class="wrap" id="top"><div class="brand"><i></i>Delicious Deals</div></div></header>
 <nav class="days" id="daysNav" aria-label="Day of the week" hidden><div class="wrap" id="days"></div></nav>
-<main class="wrap" id="view"><div class="empty"><b>Loading…</b>Getting today's deals.</div></main>
+<a class="skip" href="#view">Skip to content</a>
+<main class="wrap" id="view" tabindex="-1"><div class="empty"><b>Loading…</b>Getting today's deals.</div></main>
 <nav class="tabs" id="tabs" aria-label="Sections" hidden><div class="wrap">
   <button class="tab" data-tab="deals"><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 6v2m0 3v2m0 3v2"/></svg>Deals</button>
   <button class="tab" data-tab="places"><svg viewBox="0 0 24 24"><path d="M4 10h16l-1.2-5H5.2zM5 10v9h14v-9M9 19v-5h6v5"/></svg>Places</button>
@@ -578,6 +587,8 @@ span.opt.ing[aria-pressed="true"]::before { content: ""; }
   <button class="tab" data-tab="wire"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Wire</button>
   <button class="tab" data-tab="you"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>You</button>
 </div></nav>
+<footer class="wrap sitefoot" id="siteFoot"><nav aria-label="Legal pages"><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="rules.html">Community Rules</a></li><li><a href="copyright.html">Copyright and Reporting</a></li><li><a href="about.html">About and Contact</a></li></ul></nav>
+<p>Delicious Deals is independent. It is not affiliated with, sponsored by or endorsed by Ohio University, Miami University, The Ohio State University or any restaurant listed. Deals change: confirm with the restaurant before you go.</p></footer>
 <div id="sheetRoot"></div>
 <input id="postFile" type="file" accept="image/*" hidden>
 

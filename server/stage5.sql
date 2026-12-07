@@ -35,8 +35,9 @@ end $$;
 -- ---------- age and terms ----------
 alter table profiles add column if not exists terms_accepted_at timestamptz;
 alter table profiles add column if not exists age_confirmed boolean not null default false;
+-- A member's school is no longer readable through the public key: nothing in the app needs it.
 revoke all on profiles from anon, authenticated;
-grant select (id, username, town, created_at) on profiles to anon, authenticated;
+grant select (id, username, created_at) on profiles to anon, authenticated;
 
 -- New accounts: the sign-up form sends age_ok and terms_at; they are copied onto the profile.
 create or replace function handle_new_user() returns trigger language plpgsql security definer set search_path = public as $$
