@@ -971,7 +971,7 @@ main.nopad { padding-bottom: 28px; }
   function hook(d) {
     var p = priceNum(d.price || d.title), k = kind(d), t = d.title.toLowerCase(), bits = [];
     if (d.days.length === 1) bits.push(d.days[0] === TODAY && S.day === TODAY ? 'Today only' : DAYNAME[d.days[0]] + 's only');
-    if (k === 'meal') bits.push('Full meal under $' + (p <= 5 ? 5 : p <= 8 ? 8 : p <= 10 ? 10 : 12));
+    if (k === 'meal') bits.push('Under $' + (p <= 5 ? 5 : p <= 8 ? 8 : p <= 10 ? 10 : 12));
     else if (k === 'bite' && p <= 1.5 && /wing/.test(t)) bits.push('Fill up: 8 wings for ' + money(Math.round(p * 8 * 100) / 100));
     else if (k === 'bite' && p <= 2.5 && /taco/.test(t)) bits.push('Fill up: 3 tacos for ' + money(Math.round(p * 3 * 100) / 100));
     else if (k === 'bite' && p <= 2 && /slice/.test(t)) bits.push('Fill up: 2 slices for ' + money(Math.round(p * 2 * 100) / 100));
@@ -1009,7 +1009,6 @@ main.nopad { padding-bottom: 28px; }
   function money(n) { return '$' + (n % 1 ? n.toFixed(2) : n); }
   function tagsHtml(sp, d) {
     var h = '';
-    if (sp.signature) h += '<span class="tag sig">Student favorite</span>';
     if (d && (sp.category === 'Healthy & Bowls' || /salad|\bbowl|veggie|wrap\b/i.test(d.title))) h += '<span class="tag light">Lighter pick</span>';
     if (d && d.studentOnly) h += '<span class="tag stu">Show student ID</span>';
     if (!sp.local) h += '<span class="tag">Chain</span>';
@@ -1095,7 +1094,7 @@ main.nopad { padding-bottom: 28px; }
       for (var k = 1; k < 7; k++) { var dn = DAYS[(di + k) % 7]; byPrice(dealsFor(t, dn).filter(function (x) { return x.sp.local && x.d.days.indexOf(S.day) < 0; })).forEach(function (x) { var key = x.sp.id + '|' + x.d.title; if (!got[key] && later.length < 14) { got[key] = 1; later.push({ x: x, day: dn }); } }); }
       if (later.length) h += '<div class="sechead"><h2>Later this week</h2><span>' + later.length + '</span></div><p class="sub">Deals coming up on other days.</p><div class="list rail">' + later.map(function (l) { return ticket(l.x, false, DAYNAME[l.day]); }).join('') + '</div>';
       var cheap = (t.cheap || []).filter(function (c) { return SPOTS[c.id]; });
-      if (cheap.length >= 3) h += '<div class="sechead"><h2>Cheap any day</h2><span>' + Math.min(15, cheap.length) + '</span></div><p class="sub">Full meals for $9 or less on the regular menu. No deal needed. Small pictures are examples.</p><div class="list">' + cheap.slice(0, 15).map(function (c) {
+      if (cheap.length >= 3) h += '<div class="sechead"><h2>Cheap any day</h2><span>' + Math.min(15, cheap.length) + '</span></div><p class="sub">Menu items priced at $9 or less. No deal needed. Small pictures are examples, and prices can change.</p><div class="list">' + cheap.slice(0, 15).map(function (c) {
         var cp = dishCover(c.id, c.n), cu = cp ? photoUrl(cp.path) : stock(c.n, SPOTS[c.id].category, c.id + c.n);
         return '<button class="row" data-spot="' + esc(c.id) + '">' + (cu ? '<span class="lg thumb has"><img alt="" loading="lazy" class="cover" src="' + esc(cu) + '"></span>' : '') + '<span class="mid"><h3>' + esc(c.n) + '</h3><p>' + esc(SPOTS[c.id].name) + (travel(SPOTS[c.id]) ? ' · ' + travel(SPOTS[c.id]) : '') + '</p>' + (c.d ? '<p class="quote">' + esc(c.d) + '</p>' : '') + '</span><span class="end"><b>' + usd(c.p) + '</b></span></button>';
       }).join('') + '</div>';
@@ -1107,7 +1106,7 @@ main.nopad { padding-bottom: 28px; }
         var cp = dishCover(r.sp.id, r.x.item), cu = cp ? photoUrl(cp.path) : r.sp.local ? stock(r.x.item, r.sp.category, r.sp.id + r.x.item) : '';
         return '<button class="row" data-spot="' + esc(r.sp.id) + '"><span class="rank">' + (i + 1) + '</span>' + (cu ? '<span class="lg thumb has"><img alt="" loading="lazy" class="cover" src="' + esc(cu) + '"></span>' : '') + '<span class="mid"><h3>' + esc(r.x.item) + '</h3><p>' + esc(r.sp.name) + '</p></span><span class="end"><b>' + r.x.avg.toFixed(1) + '</b>' + r.x.n + ' vote' + (r.x.n > 1 ? 's' : '') + '</span></button>';
       }).join('') + '</div><button class="lnk" data-tab="best" style="align-self:flex-start">See the full standings</button>';
-      if (pop.length) h += '<div class="sechead"><h2>Popular near campus</h2><span>' + pop.length + '</span></div><p class="sub" style="margin-top:-8px">Local favorites in ' + esc(t.name) + '.</p><div class="rail" style="display:flex">' + pop.map(placeCard).join('') + '</div>';
+      if (pop.length) h += '<div class="sechead"><h2>Local spots near campus</h2><span>' + pop.length + '</span></div><p class="sub" style="margin-top:-8px">Independent places in ' + esc(t.name) + '.</p><div class="rail" style="display:flex">' + pop.map(placeCard).join('') + '</div>';
     }
     h += sec('Chain deals nearby', 'Fast food and national chains, lowest price first.', chain);
     return h + '<p class="note">Deals change. Each one links to where we found it, so check before you go. Photos marked Example show that kind of food, not the restaurant\'s own plate. Add your own from any dish.</p>';
@@ -1383,12 +1382,12 @@ main.nopad { padding-bottom: 28px; }
       samples.sort(function (x, y) { return x.p - y.p; });
       var kinds = {}; samples = samples.filter(function (x) { var k = stockKey(x.d.title, ''); if (kinds[k]) return false; kinds[k] = 1; return true; });
       w.innerHTML = '<div class="welcome"><span class="kick rust">Broke and hungry? Same.</span><h2>There is cheap food all around your campus. You just do not know where yet.</h2>' +
-        '<p class="sub">Every bar, pizza shop and taco spot near your school runs deals for students. They are buried on websites, chalkboards and Instagram stories. We dug them all up and put them in one place, by day, cheapest first.</p><button class="btn bigbtn" data-auth="up">Create my free account</button>' +
+        '<p class="sub">Plenty of bars, pizza shops and taco spots near campus run cheap deals. They are scattered across websites, chalkboards and Instagram stories. We collect the ones we can find and put them in one place, by day, cheapest first.</p><button class="btn bigbtn" data-auth="up">Create my free account</button>' +
         '<div class="stats three"><div class="stat"><b>' + DATA.towns.length + '</b><span>Ohio campuses</span></div><div class="stat"><b>' + nPlaces + '</b><span>Places to eat</span></div><div class="stat"><b>' + nDeals + '</b><span>Deals, $12 or less</span></div></div>' +
         '<div class="schoolrow">' + DATA.towns.map(function (tw) { return '<span class="badge" style="--c:' + hex(tw.school.color) + ';--i:' + hex(tw.school.ink) + '" title="' + esc(tw.school.name) + '">' + esc(tw.school.abbr) + '</span>'; }).join('') + '</div>' +
-        '<p class="note" style="text-align:center;margin-top:-4px">Is your school here? Then there is a deal near you today.</p>' +
+        '<p class="note" style="text-align:center;margin-top:-4px">Is your school here? Tap in to see what is on today.</p>' +
         (samples.length ? '<div class="lines">' + samples.slice(0, 4).map(function (x) { return '<div class="line"><span class="mid"><b>' + esc(x.d.title) + '</b><small>near ' + esc(x.tw.school.name) + '</small></span><b style="color:var(--hot)">' + esc(stubText(x.d)) + '</b></div>'; }).join('') + '</div>' : '') +
-        '<div class="sechead"><h2>Why make an account</h2></div><ol class="steps"><li><b>It is free</b>No card, no catch. Takes 20 seconds.</li><li><b>Rate what you eat</b>Score any dish 1 to 10 so the next student knows if it is worth it.</li><li><b>Earn free stuff</b>Your ratings unlock perks at places around campus.</li><li><b>See what your friends eat</b>Follow people and climb your school\'s leaderboard.</li></ol>' +
+        '<div class="sechead"><h2>Why make an account</h2></div><ol class="steps"><li><b>It is free</b>No card needed.</li><li><b>Rate what you eat</b>Score any dish 1 to 10 so the next student knows if it is worth it. Only rate what you actually ate.</li><li><b>Unlock perks</b>Ratings count toward perks when a restaurant offers one.</li><li><b>See what your friends eat</b>Follow people and climb your school\'s leaderboard.</li></ol>' +
         '<button class="btn bigbtn" data-auth="up">Create my free account</button><button class="btn ghost bigbtn" data-auth="in">I already have one</button>' +
         '<p class="note" style="text-align:center">By continuing you agree to our <a target="_blank" rel="noopener" href="terms.html">Terms</a>, <a target="_blank" rel="noopener" href="privacy.html">Privacy Policy</a> and <a target="_blank" rel="noopener" href="rules.html">Community Rules</a>.</p></div>';
       return;
@@ -1615,7 +1614,7 @@ main.nopad { padding-bottom: 28px; }
       '<div id="menuBox" class="itemview"><div class="dish open">' +
       '<span class="kick rust">' + esc(m.s === 'Deals' ? 'Deal at ' + sp.name : sp.name) + '</span><h2 class="iname">' + esc(m.n) + '</h2>' +
       (price != null ? '<span class="iprice">' + usd(price) + '</span>' : '') + (m.d ? '<p class="ddesc">' + esc(m.d) + '</p>' : '') +
-      (dl ? '<p class="note runs">Runs ' + esc(runs) + '.' + (notToday ? ' Today is ' + DAYNAME[TODAY] + ', so it cannot be ordered right now.' : '') + '</p>' : '');
+      (dl ? '<p class="note runs">Runs ' + esc(runs) + '. ' + checked(dl) + (notToday ? ' Today is ' + DAYNAME[TODAY] + ', so it cannot be ordered right now.' : '') + '</p>' : '');
     if (pics.length) h += '<div class="pstrip">' + pics.slice(0, 6).map(function (r) { return '<img alt="Student photo of ' + esc(m.n) + '" loading="lazy" src="' + esc(photoUrl(r.path)) + '">'; }).join('') + '</div>';
     if (parts.length) h += '<div class="igroup"><span class="lab">What is in it' + (price != null ? ' · tap to leave something off' : '') + '</span><div class="opts">' + parts.map(function (x) {
       var off = !!(S.rm || {})[x];
@@ -1655,6 +1654,13 @@ main.nopad { padding-bottom: 28px; }
   }
   /* after adding something, land on the menu itself rather than back at the top of the restaurant page */
   function toMenu() { var mb = document.getElementById('menuBox'), bd = document.getElementById('sheetBody'); if (mb && bd) bd.scrollTop = Math.max(0, mb.offsetTop - bd.offsetTop - 70); }
+  /* When a deal was last checked against its source, and a reminder that restaurants change them. */
+  function checked(d) {
+    /* researchedOn is the day we collected the deal; sourceDate is the date printed on the page it came from, when it has one */
+    var u = safeUrl(d.sourceUrl), yr = parseInt(String(d.sourceDate || '').slice(0, 4), 10), old = yr && yr < new Date().getFullYear() - 1;
+    return 'We collected this on ' + esc(DATA.researchedOn || 'an unknown date') + (u ? ' from <a target="_blank" rel="noopener" href="' + esc(u) + '">' + esc(domain(u)) + '</a>' : '') +
+      (d.sourceDate ? ' (that page is dated ' + esc(d.sourceDate) + ')' : ' (that page shows no date)') + '. ' + (old ? '<strong>That is an old source, so this deal may have ended.</strong> ' : '') + 'Confirm with the restaurant before you go.';
+  }
   function openItem(id, name, rate) { S.item = name; S.rm = {}; S.add = {}; S.ch = {}; S.note = ''; S.qty = 1; S.rateOpen = !!rate; itemView(id); var b = document.getElementById('sheetBody'); if (b) b.scrollTop = 0; }
   /* Refresh after new scores arrive, but never while someone is typing: a redraw would close the phone keyboard. */
   function softFill(id) { var el = document.activeElement; if (S.open !== id || S.step === 'checkout' || S.step === 'done' || (el && /^(cmtIn|ordNote|addItem|menuSearch)$/.test(el.id))) return; fillMenu(id); }
@@ -1711,7 +1717,7 @@ main.nopad { padding-bottom: 28px; }
     if (deal) S.feat = { id: id, deal: deal };
     var fd = S.feat && S.feat.id === id ? (sp.deals || []).filter(function (x) { return x.title === S.feat.deal; })[0] : null;
     if (fd) { var fp = priceNum(fd.price || fd.title), fnow = fd.days.indexOf(TODAY) >= 0;
-      h += '<div class="featured"><span class="kick rust">' + (fnow ? 'Today\'s deal' : 'Deal · ' + fd.days.map(function (d) { return DAYNAME[d] + 's'; }).join(', ')) + '</span><h3>' + esc(fd.title) + '</h3><p>' + esc(fd.details) + '</p>' +
+      h += '<div class="featured"><span class="kick rust">' + (fnow ? 'Today\'s deal' : 'Deal · ' + fd.days.map(function (d) { return DAYNAME[d] + 's'; }).join(', ')) + '</span><h3>' + esc(fd.title) + '</h3><p>' + esc(fd.details) + '</p><p class="note" style="margin:0">' + checked(fd) + '</p>' +
         '<button class="btn hot bigbtn" data-dish="' + esc(fd.title) + '">' + (fp != null && fnow ? 'Order this deal' : 'See this deal') + '</button></div>'; }
     var hasMenu = !MENUS || !!MENUS[id];
     h += '<div><div class="sechead"><h2>' + (fd ? 'Add more to your order' : 'The menu') + '</h2></div><p class="sub" id="menuNote">Tap Order on anything to see what is in it and make it yours.</p></div><div id="menuBox"></div>';
