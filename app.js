@@ -1,4 +1,4 @@
-window.KORD_BUILD = '20261208-003922';
+window.KORD_BUILD = '20261208-004517';
 (function () {
   'use strict';
   var APPNAME = 'Delicious Deals';   /* working name shown on the welcome and school screens; change it here */
@@ -29,10 +29,17 @@ window.KORD_BUILD = '20261208-003922';
   /* Shared server (Supabase REST). Phones read two summary views and call three functions; see server/schema.sql. */
   function api(path, body) {
     if (!SERVER) return Promise.reject(new Error('no server'));
-    return fresh().then(function (tok) {
+    function send(tok) {
       var h = { apikey: SERVER.key, Authorization: 'Bearer ' + (tok || SERVER.key) };
       if (body) h['Content-Type'] = 'application/json';
       return fetch(SERVER.url + '/rest/v1/' + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined });
+    }
+    return fresh().then(function (tok) {
+      return send(tok).then(function (r) {
+        /* Public lists (scores, comments, photos) are readable with the public key. If the signed-in role has not been
+           granted a list, read it the public way rather than showing nothing. */
+        return !body && tok && (r.status === 401 || r.status === 403) ? send('') : r;
+      });
     }).then(function (r) {
       return r.text().then(function (t) { if (!r.ok) throw new Error(t || r.status); return t ? JSON.parse(t) : null; });
     });

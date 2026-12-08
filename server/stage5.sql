@@ -15,7 +15,8 @@ create or replace view dish_photos as
          (select count(*) from photo_likes l where l.photo_id = p.id)::int as likes,
          (p.device = auth.uid()) as mine
   from photos p where not p.hidden;
-grant select on dish_comments, dish_photos to anon, authenticated;
+-- Signed-in accounts read the same public lists as signed-out visitors (dish_scores was only granted to signed-out ones).
+grant select on dish_scores, dish_comments, dish_photos to anon, authenticated;
 
 create or replace function delete_comment(p_comment bigint) returns void language plpgsql security definer set search_path = public as $$
 begin
